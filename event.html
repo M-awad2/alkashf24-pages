@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>فعالية في تطبيق الكشف</title>
+<meta name="description" content="افتح هذه الفعالية في تطبيق الكشف: كل كشف صفحة، وكل مشاركة سطر، وكل تأكيد ختم.">
+<!-- صفحة رابط مشاركة: لا تُفهرس ولا تُسرّب معرّف الفعالية أو كودها عبر Referer -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta property="og:type" content="website">
+<meta property="og:title" content="فعالية في تطبيق الكشف">
+<meta property="og:description" content="افتح الفعالية في تطبيق الكشف للمساهمة أو الانضمام أو متابعة التقدم.">
+<meta property="og:locale" content="ar_SD">
+<style>
+  :root{--green:#0E7A6E;--deep:#073D37;--sand:#F7F1E6;--bg:#F3F6F4;--ink:#10201D;--muted:#5F716D;--border:#E3ECE8}
+  *{box-sizing:border-box}
+  body{font-family:system-ui,"Segoe UI",Tahoma,sans-serif;background:var(--bg);color:var(--ink);margin:0;line-height:1.8}
+  main{max-width:520px;margin:auto;padding:32px 16px 48px}
+  .card{background:#fff;border:1px solid var(--border);border-radius:20px;padding:28px 22px;text-align:center;box-shadow:0 8px 28px rgba(7,61,55,.08)}
+  .logo{width:72px;height:72px;margin:0 auto 14px;border-radius:22px;background:linear-gradient(135deg,var(--green),var(--deep));color:#fff;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:900}
+  h1{font-size:22px;margin:0 0 6px;color:var(--deep)}
+  .tagline{color:var(--muted);font-size:14px;margin:0 0 8px}
+  .event-title{font-size:19px;font-weight:800;margin:14px 0 4px;word-break:break-word}
+  .event-meta{color:var(--muted);font-size:14px;margin:0}
+  .code{display:inline-block;background:var(--sand);border:1px dashed #C99A2C;border-radius:12px;padding:6px 16px;margin:14px 0 4px;font-weight:800;letter-spacing:1px}
+  .btn{display:block;width:100%;padding:15px;border-radius:14px;font-size:16px;font-weight:800;text-decoration:none;margin-top:14px;border:0;cursor:pointer;font-family:inherit}
+  .btn-primary{background:var(--green);color:#fff}
+  .btn-primary:hover,.btn-primary:focus{background:var(--deep)}
+  .btn-secondary{background:#fff;color:var(--green);border:1.5px solid var(--green)}
+  .btn[aria-disabled="true"]{opacity:.55;cursor:not-allowed}
+  .note{color:var(--muted);font-size:13px;margin-top:16px}
+  .error{background:#FEF2F2;border:1px solid #FECACA;color:#991B1B;border-radius:14px;padding:14px;margin-top:16px;font-size:14px}
+  footer{text-align:center;color:var(--muted);font-size:13px;margin-top:22px}
+  footer a{color:var(--green)}
+  [hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <div class="card">
+    <div class="logo" aria-hidden="true">ك</div>
+    <h1>الكشف</h1>
+    <p class="tagline">كل كشف صفحة، وكل مشاركة سطر، وكل تأكيد ختم.</p>
+
+    <p class="event-title" id="eventTitle" hidden></p>
+    <p class="event-meta" id="eventMeta" hidden></p>
+    <div><span class="code" id="eventCode" hidden></span></div>
+
+    <a class="btn btn-primary" id="openApp" href="#" hidden>افتح الفعالية في التطبيق</a>
+    <!--
+      زر التحميل: لا يوجد رابط متجر منشور بعد، فلا نضع رابطًا مخترعًا.
+      بعد نشر التطبيق على Google Play ضع رابط صفحة المتجر هنا مكان
+      href="#" وأزل aria-disabled وملاحظة «قريبًا».
+    -->
+    <a class="btn btn-secondary" id="downloadApp" href="#" aria-disabled="true">حمّل تطبيق الكشف (قريبًا على المتجر)</a>
+
+    <p class="note" id="hint">إذا لم يفتح التطبيق، تأكد من تثبيته على هاتفك ثم اضغط الزر مرة أخرى. يمكنك أيضًا فتح التطبيق وإدخال كود الانضمام إن وُجد.</p>
+    <div class="error" id="error" role="alert" hidden></div>
+  </div>
+
+  <footer>
+    <a href="privacy.html">سياسة الخصوصية</a> ·
+    <a href="delete-account.html">حذف الحساب</a>
+  </footer>
+</main>
+
+<script>
+(function () {
+  'use strict';
+  // نفس قاعدة التحقق في التطبيق (utils/eventShare.ts isSafeRouteId):
+  // معرّف آمن فقط، حتى لا تتحول الصفحة إلى محوّل روابط مفتوح.
+  var SAFE_ID = /^[A-Za-z0-9_-]{1,128}$/;
+  var params = new URLSearchParams(window.location.search);
+  var id = (params.get('id') || '').trim();
+  var title = (params.get('title') || '').trim().slice(0, 120);
+  var code = (params.get('code') || '').trim().slice(0, 32);
+
+  var openBtn = document.getElementById('openApp');
+  var errorBox = document.getElementById('error');
+
+  if (title) {
+    var titleEl = document.getElementById('eventTitle');
+    titleEl.textContent = title; // textContent فقط: لا حقن HTML من الرابط
+    titleEl.hidden = false;
+    document.title = title + ' — الكشف';
+  }
+  if (code) {
+    var codeEl = document.getElementById('eventCode');
+    codeEl.textContent = 'كود الانضمام: ' + code;
+    codeEl.hidden = false;
+  }
+
+  if (!SAFE_ID.test(id)) {
+    errorBox.textContent = 'رابط الفعالية غير مكتمل أو غير صحيح. اطلب من المنظم إعادة إرسال الرابط، أو افتح تطبيق الكشف وأدخل كود الانضمام.';
+    errorBox.hidden = false;
+    document.getElementById('hint').hidden = true;
+    return;
+  }
+
+  var deepLink = 'alkashf24://event/' + encodeURIComponent(id);
+  openBtn.href = deepLink;
+  openBtn.hidden = false;
+
+  // محاولة فتح تلقائية واحدة فقط على الهاتف، والزر يبقى هو الأساس
+  // (المتصفحات قد تمنع الفتح التلقائي، ولا نكرر المحاولة حتى لا نزعج).
+  if (/Android|iPhone|iPad/i.test(navigator.userAgent)) {
+    window.setTimeout(function () { window.location.href = deepLink; }, 600);
+  }
+})();
+</script>
+</body>
+</html>
