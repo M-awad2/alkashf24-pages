@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ختم إغلاق الكشف</title>
+<meta name="description" content="إغلاق موثق لفعالية في تطبيق الكشف: ما جُمع وما صُرف وما تبقى، دون أسماء أو هواتف أو إيصالات.">
+<!-- صفحة مشاركة قد تحمل كود وصول في الرابط: لا فهرسة ولا تسريب Referer -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ختم إغلاق الكشف">
+<meta property="og:description" content="إغلاق موثق: ما جُمع وما صُرف وما تبقى، بأرقام مؤكدة فقط.">
+<meta property="og:locale" content="ar_SD">
+<style>
+  :root{--green:#0E7A6E;--deep:#073D37;--sand:#F7F1E6;--gold:#C99A2C;--bg:#F3F6F4;--ink:#10201D;--muted:#5F716D;--border:#E3ECE8;--red:#991B1B;--red-bg:#FEF2F2;--ok-bg:#ECFDF5}
+  *{box-sizing:border-box}
+  body{font-family:system-ui,"Segoe UI",Tahoma,sans-serif;background:var(--bg);color:var(--ink);margin:0;line-height:1.8}
+  main{max-width:520px;margin:auto;padding:32px 16px 48px}
+  .card{background:#fff;border:1px solid var(--border);border-radius:20px;padding:28px 22px;box-shadow:0 8px 28px rgba(7,61,55,.08)}
+  .head{text-align:center}
+  .logo{width:72px;height:72px;margin:0 auto 14px;border-radius:22px;background:linear-gradient(135deg,var(--green),var(--deep));color:#fff;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:900}
+  h1{font-size:22px;margin:0 0 6px;color:var(--deep)}
+  h2{font-size:17px;margin:0 0 10px;color:var(--deep)}
+  .tagline{color:var(--muted);font-size:14px;margin:0 0 8px}
+  .event-title{font-size:20px;font-weight:800;margin:14px 0 4px;word-break:break-word}
+  .event-meta{color:var(--muted);font-size:14px;margin:0}
+  .seal{width:132px;height:132px;margin:22px auto 6px;border:3px double var(--gold);border-radius:50%;color:#7A5A12;background:var(--sand);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;transform:rotate(-6deg);padding:12px}
+  .seal b{font-size:17px;line-height:1.5}
+  .seal span{font-size:12px}
+  .section{border-top:1px solid var(--border);margin-top:22px;padding-top:20px}
+  .totals{display:flex;gap:10px;margin-top:6px}
+  .stat{flex:1;background:var(--bg);border:1px solid var(--border);border-radius:14px;padding:12px 6px;text-align:center}
+  .stat b{display:block;font-size:16px;color:var(--deep)}
+  .stat span{font-size:12px;color:var(--muted)}
+  .rows{margin:0;padding:0;list-style:none}
+  .rows li{display:flex;justify-content:space-between;gap:12px;padding:9px 2px;border-bottom:1px dashed var(--border);font-size:15px}
+  .rows li:last-child{border-bottom:0}
+  .rows .amt{font-weight:800;color:var(--deep);white-space:nowrap}
+  .btn{display:block;width:100%;padding:15px;border-radius:14px;font-size:16px;font-weight:800;text-decoration:none;margin-top:14px;border:0;cursor:pointer;font-family:inherit;text-align:center}
+  .btn-primary{background:var(--green);color:#fff}
+  .btn-primary:hover,.btn-primary:focus{background:var(--deep)}
+  .btn-whatsapp{background:#128C4B;color:#fff}
+  .btn-secondary{background:#fff;color:var(--green);border:1.5px solid var(--green)}
+  .btn[aria-disabled="true"]{opacity:.55;cursor:not-allowed}
+  .note{color:var(--muted);font-size:13px;margin-top:16px;text-align:center}
+  .msg{border-radius:14px;padding:14px;margin-top:16px;font-size:14px}
+  .msg.error{background:var(--red-bg);border:1px solid #FECACA;color:var(--red)}
+  .msg.ok{background:var(--ok-bg);border:1px solid #A7F3D0;color:var(--deep)}
+  .msg.info{background:var(--sand);border:1px solid #EAD9AE;color:#7A5A12}
+  footer{text-align:center;color:var(--muted);font-size:13px;margin-top:22px}
+  footer a{color:var(--green)}
+  [hidden]{display:none!important}
+  @media print{
+    body{background:#fff}
+    main{padding:0}
+    .card{box-shadow:none;border:0}
+    .no-print,footer{display:none!important}
+  }
+</style>
+</head>
+<body>
+<main>
+  <div class="card">
+    <div class="head">
+      <div class="logo" aria-hidden="true">ك</div>
+      <h1>الكشف</h1>
+      <p class="tagline">كل كشف صفحة، وكل مشاركة سطر، وكل تأكيد ختم.</p>
+
+      <p class="event-title" id="eventTitle" hidden></p>
+      <p class="event-meta" id="eventMeta" hidden></p>
+    </div>
+
+    <p class="msg info" id="loading" hidden>جارٍ تحميل ختم الإغلاق…</p>
+    <div class="msg error" id="error" role="alert" hidden></div>
+
+    <div id="closureBody" hidden>
+      <div class="seal" aria-label="ختم إغلاق موثق">
+        <b>ختم إغلاق<br>موثق</b>
+        <span id="sealDate"></span>
+      </div>
+      <p class="note">أرقام مؤكدة فقط. لا تظهر هنا أسماء مساهمين ولا هواتف ولا إيصالات.</p>
+
+      <div class="section">
+        <h2>حصيلة الكشف</h2>
+        <div class="totals">
+          <div class="stat"><b id="totalCollected">—</b><span>جُمع مؤكدًا</span></div>
+          <div class="stat"><b id="totalSpent">—</b><span>صُرف مؤكدًا</span></div>
+          <div class="stat"><b id="totalRemaining">—</b><span>المتبقي</span></div>
+        </div>
+        <ul class="rows" id="summaryRows"></ul>
+      </div>
+
+      <div class="section" id="expensesSection" hidden>
+        <h2>المصروفات المؤكدة</h2>
+        <ul class="rows" id="expenseRows"></ul>
+      </div>
+    </div>
+
+    <div class="no-print">
+      <a class="btn btn-whatsapp" id="shareWhatsapp" href="#" target="_blank" rel="noopener" hidden>مشاركة الإغلاق في واتساب</a>
+      <button class="btn btn-secondary" type="button" id="copyLink" hidden>نسخ رابط الإغلاق</button>
+      <div class="msg ok" id="copyMsg" role="status" hidden></div>
+      <button class="btn btn-secondary" type="button" id="printBtn" hidden>طباعة أو حفظ PDF</button>
+      <a class="btn btn-secondary" id="eventLink" href="#" hidden>صفحة الفعالية</a>
+      <!--
+        زر التحميل: لا يوجد رابط متجر منشور بعد، فلا نضع رابطًا مخترعًا.
+        بعد نشر التطبيق على Google Play ضع رابط صفحة المتجر هنا مكان
+        href="#" وأزل aria-disabled وملاحظة «قريبًا».
+      -->
+      <a class="btn btn-primary" id="downloadApp" href="#" aria-disabled="true">حمّل تطبيق الكشف (قريبًا على المتجر)</a>
+      <p class="note" id="shareNote" hidden>تنبيه: رابط هذه الصفحة قد يحتوي كود وصول الفعالية، فشاركه فقط مع من تريدهم أن يروا الإغلاق.</p>
+    </div>
+  </div>
+
+  <footer>
+    <a href="guest.html">الدخول بكود</a> ·
+    <a href="privacy.html">سياسة الخصوصية</a> ·
+    <a href="delete-account.html">حذف الحساب</a>
+  </footer>
+</main>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ════════════════════════════════════════════════════════════════════
+     إعداد Supabase — يُملأ قبل النشر، بنفس قيم event.html:
+     عنوان المشروع ومفتاح anon العام فقط (لا service_role أبدًا).
+     ════════════════════════════════════════════════════════════════════ */
+  var SUPABASE_URL = 'https://rqwxjgpaqihhsucdqqsx.supabase.co';      // TODO قبل النشر: عنوان مشروع Supabase
+  var SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJxd3hqZ3BhcWloaHN1Y2RxcXN4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzYzMTQ4MTMsImV4cCI6MjA5MTg5MDgxM30.9a8wIPwVq58OjTQ-Zehi75aTN0R1wliUgQV-kjXTbTo'; // TODO قبل النشر: مفتاح anon العام فقط
+
+  /* ── عقد public_closure(p_event_id text, p_code text) ───────────────
+     POST إلى {SUPABASE_URL}/rest/v1/rpc/public_closure بترويسات anon.
+     يُرجع إغلاق فعالية عامة بالمعرّف، أو خاصة بالكود الصحيح، وفقط
+     بعد إغلاقها فعلًا. مجاميع وعناوين مصروفات فقط — لا أسماء مساهمين
+     ولا هواتف ولا إيصالات، كما في ملخص الشفافية العام بالتطبيق
+     (utils/exportReport.ts). الرد المفضل jsonb واحد:
+       { ok: true, id, title, organizer_name, date, closed_at,
+         currency, collected, spent, remaining, confirmed_count,
+         pending_count, expenses: [{ title, amount }, ...] }
+     collected/spent للمؤكد فقط، وpending_count عددٌ لا يدخل المجاميع.
+     رفض متوقع: { ok: false, error: "not_closed" | "code_required"
+                 | "not_found" }
+     ──────────────────────────────────────────────────────────────────── */
+
+  var SAFE_ID = /^[A-Za-z0-9_-]{1,128}$/;
+  var params = new URLSearchParams(window.location.search);
+  var eventId = (params.get('id') || '').trim();
+  var code = (params.get('code') || '').trim().slice(0, 32);
+  if (eventId && !SAFE_ID.test(eventId)) eventId = '';
+
+  var configured = /^https:\/\//.test(SUPABASE_URL) && SUPABASE_ANON_KEY.length > 20;
+  var currency = 'جنيه';
+
+  function $(id) { return document.getElementById(id); }
+  function setMsg(el, text, kind) {
+    el.textContent = text;
+    el.className = 'msg ' + (kind || 'info');
+    el.hidden = !text;
+  }
+  function fmt(n) {
+    var v = Number(n);
+    if (!isFinite(v)) return '—';
+    return v.toLocaleString('ar-EG', { maximumFractionDigits: 2 });
+  }
+  function fmtMoney(n) { return fmt(n) + ' ' + currency; }
+  function fmtDate(value) {
+    if (!value) return '';
+    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(value));
+    if (!m) return String(value).slice(0, 40);
+    try {
+      return new Intl.DateTimeFormat('ar-EG', { dateStyle: 'full' })
+        .format(new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3])));
+    } catch (e) { return m[0]; }
+  }
+
+  function addRow(list, label, value) {
+    var li = document.createElement('li');
+    var a = document.createElement('span');
+    a.textContent = label;
+    var b = document.createElement('span');
+    b.className = 'amt';
+    b.textContent = value;
+    li.appendChild(a);
+    li.appendChild(b);
+    list.appendChild(li);
+  }
+
+  function closureUrl() {
+    // رابط المشاركة هو رابط الصفحة الحالي نفسه (بالمعرّف والكود إن وُجدا).
+    return window.location.href.split('#')[0];
+  }
+
+  function render(data) {
+    if (data.currency) currency = String(data.currency).slice(0, 20);
+    if (data.id && SAFE_ID.test(String(data.id))) eventId = String(data.id);
+
+    var titleEl = $('eventTitle');
+    titleEl.textContent = String(data.title || 'فعالية');
+    titleEl.hidden = false;
+    document.title = 'ختم إغلاق — ' + titleEl.textContent;
+
+    var metaParts = [];
+    if (data.organizer_name) metaParts.push('القائد: ' + data.organizer_name);
+    if (data.date) metaParts.push('تاريخ الفعالية: ' + fmtDate(data.date));
+    var metaEl = $('eventMeta');
+    metaEl.textContent = metaParts.join(' · ');
+    metaEl.hidden = !metaParts.length;
+
+    $('sealDate').textContent = data.closed_at
+      ? 'أُغلق في ' + fmtDate(data.closed_at) : '';
+
+    var collected = Number(data.collected) || 0;
+    var spent = Number(data.spent != null ? data.spent : data.expenses_total) || 0;
+    var remaining = data.remaining != null
+      ? Number(data.remaining) : collected - spent;
+    $('totalCollected').textContent = fmtMoney(collected);
+    $('totalSpent').textContent = fmtMoney(spent);
+    $('totalRemaining').textContent = fmtMoney(remaining);
+
+    var summary = $('summaryRows');
+    summary.textContent = '';
+    addRow(summary, 'عدد المساهمين المؤكدين', fmt(data.confirmed_count));
+    if (Number(data.pending_count) > 0) {
+      addRow(summary, 'مساهمات بقيت قيد المراجعة (لا تدخل المجاميع)',
+        fmt(data.pending_count));
+    }
+    if (Number(data.budget) > 0) {
+      addRow(summary, 'هدف الكشف', fmtMoney(data.budget));
+    }
+
+    var expenses = Array.isArray(data.expenses) ? data.expenses : [];
+    var expenseRows = $('expenseRows');
+    expenseRows.textContent = '';
+    expenses.slice(0, 100).forEach(function (ex) {
+      if (!ex) return;
+      var label = String(ex.title || ex.description || 'مصروف').slice(0, 120);
+      addRow(expenseRows, label, fmtMoney(ex.amount));
+    });
+    $('expensesSection').hidden = !expenseRows.children.length;
+
+    $('closureBody').hidden = false;
+
+    // نص مشاركة واتساب: نفس روح ملخص الشفافية العام، بلا أسماء.
+    var lines = [
+      'ختم إغلاق الكشف — ' + titleEl.textContent,
+      'جُمع مؤكدًا: ' + fmtMoney(collected),
+      'صُرف مؤكدًا: ' + fmtMoney(spent),
+      'المتبقي: ' + fmtMoney(remaining),
+      'عدد المساهمين المؤكدين: ' + fmt(data.confirmed_count),
+      'التفاصيل الموثقة: ' + closureUrl()
+    ];
+    var wa = $('shareWhatsapp');
+    wa.href = 'https://wa.me/?text=' + encodeURIComponent(lines.join('\n'));
+    wa.hidden = false;
+    $('copyLink').hidden = false;
+    $('printBtn').hidden = false;
+    $('shareNote').hidden = !code;
+
+    if (eventId) {
+      var link = $('eventLink');
+      link.href = 'event.html?id=' + encodeURIComponent(eventId) +
+        (code ? '&code=' + encodeURIComponent(code) : '');
+      link.hidden = false;
+    }
+  }
+
+  $('copyLink').addEventListener('click', function () {
+    var url = closureUrl();
+    function done() { setMsg($('copyMsg'), 'تم نسخ رابط الإغلاق.', 'ok'); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(done, function () {
+        setMsg($('copyMsg'), 'تعذّر النسخ التلقائي، انسخ الرابط من شريط العنوان.', 'info');
+      });
+    } else {
+      setMsg($('copyMsg'), 'انسخ الرابط من شريط العنوان.', 'info');
+    }
+  });
+  $('printBtn').addEventListener('click', function () { window.print(); });
+
+  if (!eventId && !code) {
+    setMsg($('error'),
+      'رابط الإغلاق غير مكتمل. اطلب من المنظم إعادة إرسال الرابط.',
+      'error');
+    return;
+  }
+  if (!configured) {
+    setMsg($('error'),
+      'عرض ختم الإغلاق من المتصفح غير مفعّل بعد. افتح الفعالية في تطبيق الكشف لعرض إغلاقها.',
+      'info');
+    return;
+  }
+
+  $('loading').hidden = false;
+  fetch(SUPABASE_URL.replace(/\/+$/, '') + '/rest/v1/rpc/public_closure', {
+    method: 'POST',
+    headers: {
+      'apikey': SUPABASE_ANON_KEY,
+      'Authorization': 'Bearer ' + SUPABASE_ANON_KEY,
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({
+      p_event_id: eventId || null,
+      p_join_code: code || null
+    })
+  }).then(function (res) {
+    return res.text().then(function (text) {
+      var data = null;
+      try { data = text ? JSON.parse(text) : null; } catch (e) { /* رد غير JSON */ }
+      if (Array.isArray(data)) data = data.length ? data[0] : null;
+      $('loading').hidden = true;
+      if (!res.ok) {
+        setMsg($('error'),
+          res.status === 404 || res.status === 501
+            ? 'خدمة الإغلاق غير مفعّلة بعد على الخادم.'
+            : 'تعذّر تحميل ختم الإغلاق. تحقق من الإنترنت ثم أعد المحاولة.',
+          'error');
+        return;
+      }
+      if (!data || data.ok === false) {
+        var kind = data ? String(data.error || '') : '';
+        setMsg($('error'),
+          kind === 'not_closed'
+            ? 'هذا الكشف لم يُغلق بعد، فلا يوجد ختم إغلاق لعرضه.'
+            : kind === 'code_required'
+              ? 'هذا إغلاق فعالية خاصة، ويحتاج رابطًا يحمل كود الوصول. اطلب الرابط الكامل من المنظم.'
+              : 'لم نجد ختم إغلاق لهذا الرابط. اطلب من المنظم إعادة إرساله.',
+          'error');
+        if (kind === 'not_closed' && eventId) {
+          var link = $('eventLink');
+          link.href = 'event.html?id=' + encodeURIComponent(eventId) +
+            (code ? '&code=' + encodeURIComponent(code) : '');
+          link.textContent = 'عرض صفحة الفعالية';
+          link.hidden = false;
+        }
+        return;
+      }
+      render(data);
+    });
+  }).catch(function () {
+    $('loading').hidden = true;
+    setMsg($('error'),
+      'تعذّر الاتصال بالخادم. تحقق من الإنترنت ثم أعد المحاولة.',
+      'error');
+  });
+})();
+</script>
+</body>
+</html>

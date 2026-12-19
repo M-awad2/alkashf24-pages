@@ -13,24 +13,54 @@
 <meta property="og:description" content="افتح الفعالية في تطبيق الكشف للمساهمة أو الانضمام أو متابعة التقدم.">
 <meta property="og:locale" content="ar_SD">
 <style>
-  :root{--green:#0E7A6E;--deep:#073D37;--sand:#F7F1E6;--bg:#F3F6F4;--ink:#10201D;--muted:#5F716D;--border:#E3ECE8}
+  :root{--green:#0E7A6E;--deep:#073D37;--sand:#F7F1E6;--gold:#C99A2C;--bg:#F3F6F4;--ink:#10201D;--muted:#5F716D;--border:#E3ECE8;--red:#991B1B;--red-bg:#FEF2F2;--ok-bg:#ECFDF5}
   *{box-sizing:border-box}
   body{font-family:system-ui,"Segoe UI",Tahoma,sans-serif;background:var(--bg);color:var(--ink);margin:0;line-height:1.8}
   main{max-width:520px;margin:auto;padding:32px 16px 48px}
-  .card{background:#fff;border:1px solid var(--border);border-radius:20px;padding:28px 22px;text-align:center;box-shadow:0 8px 28px rgba(7,61,55,.08)}
+  .card{background:#fff;border:1px solid var(--border);border-radius:20px;padding:28px 22px;box-shadow:0 8px 28px rgba(7,61,55,.08)}
+  .head{text-align:center}
   .logo{width:72px;height:72px;margin:0 auto 14px;border-radius:22px;background:linear-gradient(135deg,var(--green),var(--deep));color:#fff;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:900}
   h1{font-size:22px;margin:0 0 6px;color:var(--deep)}
+  h2{font-size:17px;margin:0 0 10px;color:var(--deep)}
   .tagline{color:var(--muted);font-size:14px;margin:0 0 8px}
-  .event-title{font-size:19px;font-weight:800;margin:14px 0 4px;word-break:break-word}
+  .event-title{font-size:20px;font-weight:800;margin:14px 0 4px;word-break:break-word}
   .event-meta{color:var(--muted);font-size:14px;margin:0}
-  .code{display:inline-block;background:var(--sand);border:1px dashed #C99A2C;border-radius:12px;padding:6px 16px;margin:14px 0 4px;font-weight:800;letter-spacing:1px}
-  .btn{display:block;width:100%;padding:15px;border-radius:14px;font-size:16px;font-weight:800;text-decoration:none;margin-top:14px;border:0;cursor:pointer;font-family:inherit}
+  .event-desc{font-size:15px;margin:12px 0 0;white-space:pre-line;word-break:break-word}
+  .code{display:inline-block;background:var(--sand);border:1px dashed var(--gold);border-radius:12px;padding:6px 16px;margin:14px 0 4px;font-weight:800;letter-spacing:1px}
+  .badge{display:inline-block;border-radius:999px;padding:2px 14px;font-size:13px;font-weight:800;margin-top:10px;background:var(--ok-bg);color:var(--deep);border:1px solid var(--border)}
+  .badge.closed{background:var(--sand);color:#7A5A12}
+  .section{border-top:1px solid var(--border);margin-top:22px;padding-top:20px}
+  .progress{height:12px;background:var(--border);border-radius:999px;overflow:hidden;margin:8px 0 6px}
+  .progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--green),var(--deep));border-radius:999px;transition:width .5s ease}
+  .progress-text{font-size:14px;color:var(--muted);margin:0;text-align:center}
+  .stats{display:flex;gap:10px;margin-top:14px}
+  .stat{flex:1;background:var(--bg);border:1px solid var(--border);border-radius:14px;padding:10px 6px;text-align:center}
+  .stat b{display:block;font-size:16px;color:var(--deep)}
+  .stat span{font-size:12px;color:var(--muted)}
+  label{display:block;font-size:14px;font-weight:700;margin:12px 0 4px}
+  input[type="text"],input[type="number"],select,textarea{width:100%;padding:12px;border:1.5px solid var(--border);border-radius:12px;font-family:inherit;font-size:16px;background:#fff;color:var(--ink)}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--green);outline-offset:1px;border-color:var(--green)}
+  textarea{resize:vertical;min-height:64px}
+  .radio-row{display:flex;gap:10px;margin-top:6px}
+  .radio-row label{flex:1;margin:0;border:1.5px solid var(--border);border-radius:12px;padding:10px;text-align:center;cursor:pointer;font-weight:700}
+  .radio-row input{accent-color:var(--green);margin-inline-end:6px}
+  .check-row{display:flex;align-items:center;gap:8px;margin-top:14px;font-weight:700;font-size:14px;cursor:pointer}
+  .check-row input{width:20px;height:20px;accent-color:var(--green)}
+  .tiers{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+  .tier{border:1.5px solid var(--green);color:var(--green);background:#fff;border-radius:999px;padding:6px 16px;font-family:inherit;font-weight:800;font-size:14px;cursor:pointer}
+  .bank{background:var(--sand);border:1px dashed var(--gold);border-radius:14px;padding:14px;margin-top:14px;font-size:14px}
+  .bank p{margin:2px 0}
+  .bank .acct{font-weight:900;letter-spacing:1px}
+  .btn{display:block;width:100%;padding:15px;border-radius:14px;font-size:16px;font-weight:800;text-decoration:none;margin-top:14px;border:0;cursor:pointer;font-family:inherit;text-align:center}
   .btn-primary{background:var(--green);color:#fff}
   .btn-primary:hover,.btn-primary:focus{background:var(--deep)}
   .btn-secondary{background:#fff;color:var(--green);border:1.5px solid var(--green)}
-  .btn[aria-disabled="true"]{opacity:.55;cursor:not-allowed}
-  .note{color:var(--muted);font-size:13px;margin-top:16px}
-  .error{background:#FEF2F2;border:1px solid #FECACA;color:#991B1B;border-radius:14px;padding:14px;margin-top:16px;font-size:14px}
+  .btn[aria-disabled="true"],.btn:disabled{opacity:.55;cursor:not-allowed}
+  .note{color:var(--muted);font-size:13px;margin-top:16px;text-align:center}
+  .msg{border-radius:14px;padding:14px;margin-top:16px;font-size:14px}
+  .msg.error{background:var(--red-bg);border:1px solid #FECACA;color:var(--red)}
+  .msg.ok{background:var(--ok-bg);border:1px solid #A7F3D0;color:var(--deep)}
+  .msg.info{background:var(--sand);border:1px solid #EAD9AE;color:#7A5A12}
   footer{text-align:center;color:var(--muted);font-size:13px;margin-top:22px}
   footer a{color:var(--green)}
   [hidden]{display:none!important}
@@ -39,14 +69,93 @@
 <body>
 <main>
   <div class="card">
-    <div class="logo" aria-hidden="true">ك</div>
-    <h1>الكشف</h1>
-    <p class="tagline">كل كشف صفحة، وكل مشاركة سطر، وكل تأكيد ختم.</p>
+    <div class="head">
+      <div class="logo" aria-hidden="true">ك</div>
+      <h1>الكشف</h1>
+      <p class="tagline">كل كشف صفحة، وكل مشاركة سطر، وكل تأكيد ختم.</p>
 
-    <p class="event-title" id="eventTitle" hidden></p>
-    <p class="event-meta" id="eventMeta" hidden></p>
-    <div><span class="code" id="eventCode" hidden></span></div>
+      <p class="event-title" id="eventTitle" hidden></p>
+      <p class="event-meta" id="eventMeta" hidden></p>
+      <div><span class="code" id="eventCode" hidden></span></div>
+      <div><span class="badge" id="statusBadge" hidden></span></div>
+    </div>
 
+    <p class="event-desc" id="eventDesc" hidden></p>
+
+    <div id="progressWrap" hidden>
+      <div class="progress" role="progressbar" aria-label="تقدم جمع المساهمات" aria-valuemin="0" aria-valuemax="100" id="progressBar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <p class="progress-text" id="progressText"></p>
+    </div>
+
+    <div class="stats" id="statsRow" hidden>
+      <div class="stat"><b id="statCollected">—</b><span>جُمع مؤكدًا</span></div>
+      <div class="stat"><b id="statCount">—</b><span>مساهم مؤكد</span></div>
+      <div class="stat"><b id="statRemaining">—</b><span>المتبقي للهدف</span></div>
+    </div>
+
+    <p class="msg info" id="loading" hidden>جارٍ تحميل تفاصيل الفعالية…</p>
+    <div class="msg error" id="error" role="alert" hidden></div>
+
+    <!-- بوابة الكود: فعالية خاصة وصل رابطها بلا كود -->
+    <form class="section" id="codeGate" hidden>
+      <h2>هذه فعالية خاصة</h2>
+      <p class="event-meta">أدخل كود الانضمام الذي أرسله المنظم لعرض الفعالية والمشاركة فيها دون حساب.</p>
+      <label for="gateCode">كود الانضمام</label>
+      <input type="text" id="gateCode" dir="ltr" autocomplete="off" maxlength="32" required>
+      <button class="btn btn-primary" type="submit" id="gateSubmit">عرض الفعالية</button>
+      <div class="msg error" id="gateError" role="alert" hidden></div>
+    </form>
+
+    <!-- تأكيد الحضور دون حساب -->
+    <form class="section" id="rsvpForm" hidden>
+      <h2>تأكيد الحضور</h2>
+      <p class="event-meta">دون حساب ودون تحميل التطبيق. يصل تأكيدك إلى المنظم مباشرة.</p>
+      <label for="rsvpName">اسمك</label>
+      <input type="text" id="rsvpName" maxlength="80" autocomplete="name" required>
+      <label>هل ستحضر؟</label>
+      <div class="radio-row">
+        <label><input type="radio" name="attending" value="yes" checked>نعم، سأحضر</label>
+        <label><input type="radio" name="attending" value="no">لن أستطيع</label>
+      </div>
+      <label for="rsvpGuests">عدد المرافقين معك</label>
+      <input type="number" id="rsvpGuests" min="0" max="50" step="1" value="0" inputmode="numeric">
+      <label for="rsvpNote">ملاحظة للمنظم (اختياري)</label>
+      <textarea id="rsvpNote" maxlength="280"></textarea>
+      <button class="btn btn-primary" type="submit" id="rsvpSubmit">إرسال التأكيد</button>
+      <div class="msg" id="rsvpMsg" role="status" hidden></div>
+    </form>
+
+    <!-- مساهمة دون حساب: إعلان تحويل يراجعه المنظم، بلا إيصال وبلا هاتف -->
+    <form class="section" id="contribForm" hidden>
+      <h2>المساهمة دون حساب</h2>
+      <p class="event-meta">حوّل المبلغ إلى حساب الفعالية ثم سجّل مساهمتك هنا، وسيؤكدها المنظم بعد مراجعتها. لا نطلب رقم هاتف ولا صورة إيصال.</p>
+      <div class="bank" id="bankInfo" hidden>
+        <p id="bankName"></p>
+        <p id="bankAccountName"></p>
+        <p>رقم الحساب: <span class="acct" id="bankAccount" dir="ltr"></span></p>
+        <p id="bankNote"></p>
+        <button class="btn btn-secondary" type="button" id="copyAccount">نسخ رقم الحساب</button>
+      </div>
+      <label for="cAmount">المبلغ (جنيه)</label>
+      <input type="number" id="cAmount" min="1" max="100000000" step="any" inputmode="decimal" required>
+      <div class="tiers" id="tiers" hidden></div>
+      <label for="cName">اسمك</label>
+      <input type="text" id="cName" maxlength="80" autocomplete="name">
+      <label class="check-row"><input type="checkbox" id="cAnon">المساهمة باسم «فاعل خير» دون إظهار اسمي</label>
+      <label for="cMethod">طريقة الدفع</label>
+      <select id="cMethod">
+        <option value="transfer">تحويل بنكي</option>
+        <option value="cash">نقدًا للمنظم</option>
+      </select>
+      <label for="cNote">ملاحظة (اختياري)</label>
+      <textarea id="cNote" maxlength="280"></textarea>
+      <button class="btn btn-primary" type="submit" id="cSubmit">تسجيل المساهمة</button>
+      <div class="msg" id="cMsg" role="status" hidden></div>
+    </form>
+
+    <a class="btn btn-secondary" id="closureLink" href="#" hidden>عرض ختم إغلاق الكشف</a>
     <a class="btn btn-primary" id="openApp" href="#" hidden>افتح الفعالية في التطبيق</a>
     <!--
       زر التحميل: لا يوجد رابط متجر منشور بعد، فلا نضع رابطًا مخترعًا.
@@ -55,11 +164,11 @@
     -->
     <a class="btn btn-secondary" id="downloadApp" href="#" aria-disabled="true">حمّل تطبيق الكشف (قريبًا على المتجر)</a>
 
-    <p class="note" id="hint">إذا لم يفتح التطبيق، تأكد من تثبيته على هاتفك ثم اضغط الزر مرة أخرى. يمكنك أيضًا فتح التطبيق وإدخال كود الانضمام إن وُجد.</p>
-    <div class="error" id="error" role="alert" hidden></div>
+    <p class="note" id="hint">يمكنك تأكيد الحضور والمساهمة من هذه الصفحة دون حساب. وللمتابعة الكاملة افتح الفعالية في التطبيق أو أدخل كود الانضمام فيه.</p>
   </div>
 
   <footer>
+    <a href="guest.html">الدخول بكود</a> ·
     <a href="privacy.html">سياسة الخصوصية</a> ·
     <a href="delete-account.html">حذف الحساب</a>
   </footer>
@@ -68,45 +177,442 @@
 <script>
 (function () {
   'use strict';
+
+  /* ════════════════════════════════════════════════════════════════════
+     إعداد Supabase — يُملأ قبل النشر (لا تنشر الصفحة قبل ملئه):
+     - SUPABASE_URL: عنوان مشروع Supabase، مثال https://xxxx.supabase.co
+     - SUPABASE_ANON_KEY: مفتاح anon العام (publishable). آمن لوضعه في
+       صفحة عامة؛ الحماية الفعلية في صلاحيات RPCs وRLS على الخادم.
+       لا تضع هنا مفتاح service_role أبدًا.
+     ما دام أحد القيمتين فارغًا تعمل الصفحة كصفحة رابط فقط (فتح التطبيق
+     والتحميل) وتختفي نماذج الضيف بدل أن تفشل بصمت.
+     ════════════════════════════════════════════════════════════════════ */
+  var SUPABASE_URL = 'https://rqwxjgpaqihhsucdqqsx.supabase.co';      // TODO قبل النشر: عنوان مشروع Supabase
+  var SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJxd3hqZ3BhcWloaHN1Y2RxcXN4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzYzMTQ4MTMsImV4cCI6MjA5MTg5MDgxM30.9a8wIPwVq58OjTQ-Zehi75aTN0R1wliUgQV-kjXTbTo'; // TODO قبل النشر: مفتاح anon العام فقط
+
+  /* ── عقد RPCs الضيف (تُنشأ على الخادم بالتوازي، وهذه الصفحة مرجعها) ──
+     كل الاستدعاءات POST إلى {SUPABASE_URL}/rest/v1/rpc/<name>
+     بترويسات apikey وAuthorization: Bearer <anon> وContent-Type: application/json.
+     الوسائط باتفاقية المشروع p_…، والرد المفضل jsonb واحد:
+       نجاح:  { "ok": true, ... }
+       رفض متوقع: { "ok": false, "error": "code_required" | "not_found"
+                    | "closed" | "invalid" }
+     الصفحة تقبل أيضًا رد جدول (مصفوفة فيها صف واحد) وأخطاء HTTP.
+
+     guest_event_view(p_event_id text, p_code text)
+       يعرض فعالية عامة بالمعرّف، أو خاصة بالكود الصحيح (أو بهما معًا).
+       لا يُرجع أبدًا هواتفًا أو إيصالات أو أسماء مساهمين. الحقول:
+       { ok, id, title, description, date, event_time, place_name,
+         organizer_name, is_public, status: "open"|"closed",
+         budget, collected, confirmed_count, pending_count,
+         attendees_count, currency, bank_name, account_name,
+         account_number, transfer_note, donation_tiers: [..],
+         has_share, share_amount, thank_message }
+       collected = المؤكد فقط، كما في ملخص الشفافية بالتطبيق.
+
+     guest_rsvp(p_event_id, p_code, p_name, p_attending boolean,
+                p_guests_count int, p_note, p_client_request_id text)
+       تأكيد حضور بلا حساب. p_client_request_id مفتاح عدم تكرار:
+       إعادة الإرسال به نفسه لا تنشئ تأكيدًا ثانيًا.
+       الرد: { ok, status }
+
+     guest_contribute(p_event_id, p_code, p_name, p_amount numeric,
+                      p_method "transfer"|"cash", p_is_anonymous boolean,
+                      p_note, p_client_request_id text)
+       تسجيل مساهمة «قيد المراجعة» يؤكدها المنظم؛ بلا هاتف وبلا إيصال.
+       عند p_is_anonymous يُرسل p_name = "فاعل خير".
+       الرد: { ok, status: "pending", duplicate?: true }
+
+     public_closure(p_event_id, p_code) — في closure.html.
+     ──────────────────────────────────────────────────────────────────── */
+
   // نفس قاعدة التحقق في التطبيق (utils/eventShare.ts isSafeRouteId):
   // معرّف آمن فقط، حتى لا تتحول الصفحة إلى محوّل روابط مفتوح.
   var SAFE_ID = /^[A-Za-z0-9_-]{1,128}$/;
   var params = new URLSearchParams(window.location.search);
-  var id = (params.get('id') || '').trim();
-  var title = (params.get('title') || '').trim().slice(0, 120);
+  var eventId = (params.get('id') || '').trim();
   var code = (params.get('code') || '').trim().slice(0, 32);
+  var titleParam = (params.get('title') || '').trim().slice(0, 120);
+  if (eventId && !SAFE_ID.test(eventId)) eventId = '';
 
-  var openBtn = document.getElementById('openApp');
-  var errorBox = document.getElementById('error');
+  var configured = /^https:\/\//.test(SUPABASE_URL) && SUPABASE_ANON_KEY.length > 20;
+  var currency = 'جنيه';
+  var currentEvent = null;
 
-  if (title) {
-    var titleEl = document.getElementById('eventTitle');
-    titleEl.textContent = title; // textContent فقط: لا حقن HTML من الرابط
+  function $(id) { return document.getElementById(id); }
+  function show(el, on) { el.hidden = !on; }
+  function setMsg(el, text, kind) {
+    el.textContent = text;
+    el.className = 'msg ' + (kind || 'info');
+    el.hidden = !text;
+  }
+  function fmt(n) {
+    var v = Number(n);
+    if (!isFinite(v)) return '—';
+    return v.toLocaleString('ar-EG', { maximumFractionDigits: 2 });
+  }
+  function fmtMoney(n) { return fmt(n) + ' ' + currency; }
+  function fmtDate(value) {
+    if (!value) return '';
+    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(value));
+    if (!m) return String(value).slice(0, 40);
+    try {
+      return new Intl.DateTimeFormat('ar-EG', { dateStyle: 'full' })
+        .format(new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3])));
+    } catch (e) { return m[0]; }
+  }
+  function newRequestId() {
+    if (window.crypto && typeof window.crypto.randomUUID === 'function') {
+      return window.crypto.randomUUID();
+    }
+    return 'guest-' + Date.now().toString(36) + '-' +
+      Math.random().toString(36).slice(2, 12);
+  }
+  // مفتاح عدم تكرار لكل نموذج: يُعاد استخدامه عند إعادة المحاولة بعد
+  // فشل شبكة، ويتغير فقط بعد نجاح مؤكد من الخادم.
+  var rsvpRequestId = newRequestId();
+  var contribRequestId = newRequestId();
+
+  function rpc(name, payload) {
+    return fetch(SUPABASE_URL.replace(/\/+$/, '') + '/rest/v1/rpc/' + name, {
+      method: 'POST',
+      headers: {
+        'apikey': SUPABASE_ANON_KEY,
+        'Authorization': 'Bearer ' + SUPABASE_ANON_KEY,
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify(payload)
+    }).then(function (res) {
+      return res.text().then(function (text) {
+        var data = null;
+        try { data = text ? JSON.parse(text) : null; } catch (e) { /* رد غير JSON */ }
+        if (Array.isArray(data)) data = data.length ? data[0] : null;
+        if (!res.ok) {
+          var err = new Error('rpc_http_' + res.status);
+          err.status = res.status;
+          err.data = data;
+          throw err;
+        }
+        return data;
+      });
+    });
+  }
+
+  // رسائل عربية عامة فقط: لا نعرض رسالة الخادم الخام للزائر.
+  function friendlyError(err) {
+    if (err && (err.status === 404 || err.status === 501)) {
+      return 'خدمة الضيف غير مفعّلة بعد على الخادم. جرّب فتح الفعالية في التطبيق.';
+    }
+    if (err && err.status === 429) {
+      return 'محاولات كثيرة في وقت قصير. انتظر قليلًا ثم أعد المحاولة.';
+    }
+    return 'تعذّر الاتصال بالخادم. تحقق من الإنترنت ثم أعد المحاولة.';
+  }
+  function errorKind(data) {
+    if (!data || typeof data !== 'object') return '';
+    if (data.ok === false) return String(data.error || 'invalid');
+    return '';
+  }
+
+  /* ── عرض الفعالية ─────────────────────────────────────────────────── */
+  function renderEvent(ev) {
+    currentEvent = ev;
+    if (ev.currency) currency = String(ev.currency).slice(0, 20);
+    if (ev.id && SAFE_ID.test(String(ev.id))) eventId = String(ev.id);
+
+    var titleEl = $('eventTitle');
+    titleEl.textContent = String(ev.title || titleParam || 'فعالية');
     titleEl.hidden = false;
-    document.title = title + ' — الكشف';
+    document.title = titleEl.textContent + ' — الكشف';
+
+    var metaParts = [];
+    if (ev.organizer_name) metaParts.push('القائد: ' + ev.organizer_name);
+    if (ev.date) metaParts.push(fmtDate(ev.date) + (ev.event_time ? ' · ' + ev.event_time : ''));
+    if (ev.place_name) metaParts.push(String(ev.place_name));
+    metaParts.push(ev.is_public === false ? 'فعالية خاصة' : 'فعالية عامة');
+    var metaEl = $('eventMeta');
+    metaEl.textContent = metaParts.join(' · ');
+    metaEl.hidden = false;
+
+    if (ev.description) {
+      var descEl = $('eventDesc');
+      descEl.textContent = String(ev.description).slice(0, 2000);
+      descEl.hidden = false;
+    }
+
+    var closed = ev.status === 'closed';
+    var badge = $('statusBadge');
+    badge.textContent = closed ? 'أُغلق هذا الكشف' : 'الكشف مفتوح للمشاركة';
+    badge.className = 'badge' + (closed ? ' closed' : '');
+    badge.hidden = false;
+
+    var collected = Number(ev.collected) || 0;
+    var budget = Number(ev.budget) || 0;
+    $('statCollected').textContent = fmtMoney(collected);
+    $('statCount').textContent = fmt(ev.confirmed_count);
+    $('statRemaining').textContent =
+      budget > 0 ? fmtMoney(Math.max(budget - collected, 0)) : '—';
+    $('statsRow').hidden = false;
+
+    if (budget > 0) {
+      var pct = Math.min(100, Math.round(collected / budget * 100));
+      $('progressFill').style.width = pct + '%';
+      $('progressBar').setAttribute('aria-valuenow', String(pct));
+      $('progressText').textContent =
+        'جُمع ' + fmtMoney(collected) + ' من هدف ' + fmtMoney(budget) +
+        ' (' + fmt(pct) + '٪)';
+      $('progressWrap').hidden = false;
+    }
+
+    // بيانات التحويل التي نشرها المنظم لاستقبال المساهمات فقط.
+    if (ev.account_number || ev.bank_name) {
+      $('bankName').textContent = ev.bank_name ? 'البنك: ' + ev.bank_name : '';
+      $('bankAccountName').textContent =
+        ev.account_name ? 'اسم الحساب: ' + ev.account_name : '';
+      $('bankAccount').textContent = ev.account_number ? String(ev.account_number) : '';
+      $('bankNote').textContent = ev.transfer_note ? String(ev.transfer_note) : '';
+      $('copyAccount').hidden = !ev.account_number;
+      $('bankInfo').hidden = false;
+    }
+
+    var tiers = Array.isArray(ev.donation_tiers) ? ev.donation_tiers : [];
+    var tiersEl = $('tiers');
+    tiersEl.textContent = '';
+    tiers.slice(0, 6).forEach(function (amount) {
+      var n = Number(amount);
+      if (!isFinite(n) || n <= 0) return;
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'tier';
+      b.textContent = fmtMoney(n);
+      b.addEventListener('click', function () { $('cAmount').value = String(n); });
+      tiersEl.appendChild(b);
+    });
+    tiersEl.hidden = !tiersEl.children.length;
+    if (ev.has_share && Number(ev.share_amount) > 0 && !$('cAmount').value) {
+      $('cAmount').value = String(Number(ev.share_amount));
+    }
+
+    $('rsvpForm').hidden = closed;
+    $('contribForm').hidden = closed;
+    if (closed) {
+      var link = $('closureLink');
+      link.href = 'closure.html?id=' + encodeURIComponent(eventId) +
+        (code ? '&code=' + encodeURIComponent(code) : '');
+      link.hidden = false;
+    }
+    updateOpenApp();
+  }
+
+  function updateOpenApp() {
+    if (!eventId) return;
+    var btn = $('openApp');
+    btn.href = 'alkashf24://event/' + encodeURIComponent(eventId);
+    btn.hidden = false;
+  }
+
+  function loadEvent() {
+    show($('loading'), true);
+    show($('error'), false);
+    rpc('guest_event_view', {
+      p_event_id: eventId || null,
+      p_join_code: code || null
+    }).then(function (data) {
+      show($('loading'), false);
+      var kind = errorKind(data);
+      if (kind === 'code_required') {
+        show($('codeGate'), true);
+        return;
+      }
+      if (kind || !data) {
+        setMsg($('error'),
+          'لم نجد هذه الفعالية، أو أن الرابط غير صحيح. اطلب من المنظم إعادة إرسال الرابط أو الكود.',
+          'error');
+        return;
+      }
+      show($('codeGate'), false);
+      renderEvent(data);
+    }).catch(function (err) {
+      show($('loading'), false);
+      if (err && (err.status === 401 || err.status === 403)) {
+        show($('codeGate'), true);
+        return;
+      }
+      setMsg($('error'), friendlyError(err), 'error');
+    });
+  }
+
+  /* ── النماذج ──────────────────────────────────────────────────────── */
+  $('codeGate').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var entered = $('gateCode').value.trim().slice(0, 32);
+    if (!entered) return;
+    code = entered;
+    setMsg($('gateError'), '', 'error');
+    show($('codeGate'), false);
+    // نعيد تحميل العرض بالكود؛ إن كان خاطئًا تعود البوابة مع رسالة.
+    show($('loading'), true);
+    rpc('guest_event_view', {
+      p_event_id: eventId || null,
+      p_join_code: code
+    }).then(function (data) {
+      show($('loading'), false);
+      if (errorKind(data) || !data) {
+        show($('codeGate'), true);
+        setMsg($('gateError'), 'الكود غير صحيح. تأكد منه وحاول مرة أخرى.', 'error');
+        return;
+      }
+      renderEvent(data);
+    }).catch(function (err) {
+      show($('loading'), false);
+      show($('codeGate'), true);
+      setMsg($('gateError'),
+        err && (err.status === 401 || err.status === 403)
+          ? 'الكود غير صحيح. تأكد منه وحاول مرة أخرى.'
+          : friendlyError(err),
+        'error');
+    });
+  });
+
+  $('rsvpForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = $('rsvpName').value.trim().slice(0, 80);
+    var attending = document.querySelector('input[name="attending"]:checked');
+    var guests = Math.max(0, Math.min(50, parseInt($('rsvpGuests').value, 10) || 0));
+    if (!name) {
+      setMsg($('rsvpMsg'), 'اكتب اسمك أولًا حتى يعرف المنظم من أكّد الحضور.', 'error');
+      return;
+    }
+    var btn = $('rsvpSubmit');
+    btn.disabled = true;
+    setMsg($('rsvpMsg'), 'جارٍ الإرسال…', 'info');
+    rpc('guest_rsvp', {
+      p_event_id: eventId || null,
+      p_join_code: code || null,
+      p_name: name,
+      p_status: (!attending || attending.value === 'yes') ? 'attending' : 'declined',
+      p_visitor_token: rsvpRequestId
+    }).then(function (data) {
+      btn.disabled = false;
+      if (errorKind(data)) {
+        setMsg($('rsvpMsg'),
+          errorKind(data) === 'closed'
+            ? 'أُغلقت هذه الفعالية، فلم يعد تأكيد الحضور متاحًا.'
+            : 'تعذّر تسجيل التأكيد. تأكد من الرابط أو الكود وحاول مرة أخرى.',
+          'error');
+        return;
+      }
+      rsvpRequestId = newRequestId();
+      setMsg($('rsvpMsg'),
+        (!attending || attending.value === 'yes')
+          ? 'تم تأكيد حضورك، أهلًا بك. وصل تأكيدك إلى المنظم.'
+          : 'تم تسجيل اعتذارك، شكرًا لإخبار المنظم.',
+        'ok');
+    }).catch(function (err) {
+      btn.disabled = false;
+      // يبقى مفتاح عدم التكرار نفسه لإعادة المحاولة دون ازدواج.
+      setMsg($('rsvpMsg'), friendlyError(err), 'error');
+    });
+  });
+
+  $('cAnon').addEventListener('change', function () {
+    $('cName').disabled = $('cAnon').checked;
+    if ($('cAnon').checked) $('cName').value = '';
+  });
+
+  $('copyAccount').addEventListener('click', function () {
+    var text = $('bankAccount').textContent.trim();
+    if (!text) return;
+    function done() { $('copyAccount').textContent = 'تم النسخ'; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () {});
+    }
+  });
+
+  $('contribForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var amount = Number($('cAmount').value);
+    var anonymous = $('cAnon').checked;
+    var name = anonymous ? 'فاعل خير' : $('cName').value.trim().slice(0, 80);
+    if (!isFinite(amount) || amount <= 0 || amount > 100000000) {
+      setMsg($('cMsg'), 'اكتب مبلغًا صحيحًا أكبر من صفر.', 'error');
+      return;
+    }
+    if (!name) {
+      setMsg($('cMsg'), 'اكتب اسمك، أو اختر المساهمة باسم «فاعل خير».', 'error');
+      return;
+    }
+    var btn = $('cSubmit');
+    btn.disabled = true;
+    setMsg($('cMsg'), 'جارٍ التسجيل…', 'info');
+    rpc('guest_contribute', {
+      p_event_id: eventId || null,
+      p_join_code: code || null,
+      p_name: name,
+      p_amount: amount,
+      p_method: $('cMethod').value === 'cash' ? 'cash' : 'transfer',
+      p_is_anonymous: anonymous,
+      p_note: $('cNote').value.trim().slice(0, 280) || null,
+      p_client_request_id: contribRequestId
+    }).then(function (data) {
+      btn.disabled = false;
+      if (errorKind(data)) {
+        setMsg($('cMsg'),
+          errorKind(data) === 'closed'
+            ? 'أُغلق هذا الكشف، فلم تعد المساهمة متاحة.'
+            : 'تعذّر تسجيل المساهمة. تأكد من الرابط أو الكود وحاول مرة أخرى.',
+          'error');
+        return;
+      }
+      contribRequestId = newRequestId();
+      var thanks = currentEvent && currentEvent.thank_message
+        ? String(currentEvent.thank_message).slice(0, 200) : '';
+      setMsg($('cMsg'),
+        (data && data.duplicate
+          ? 'مساهمتك مسجلة من قبل، لم نكررها. '
+          : 'تم تسجيل مساهمتك بمبلغ ' + fmtMoney(amount) + '. ') +
+        'ستظهر في المجموع بعد تأكيد المنظم.' + (thanks ? ' ' + thanks : ''),
+        'ok');
+    }).catch(function (err) {
+      btn.disabled = false;
+      setMsg($('cMsg'), friendlyError(err), 'error');
+    });
+  });
+
+  /* ── البدء ────────────────────────────────────────────────────────── */
+  if (titleParam) {
+    var t = $('eventTitle');
+    t.textContent = titleParam; // textContent فقط: لا حقن HTML من الرابط
+    t.hidden = false;
+    document.title = titleParam + ' — الكشف';
   }
   if (code) {
-    var codeEl = document.getElementById('eventCode');
+    var codeEl = $('eventCode');
     codeEl.textContent = 'كود الانضمام: ' + code;
     codeEl.hidden = false;
   }
+  updateOpenApp();
 
-  if (!SAFE_ID.test(id)) {
-    errorBox.textContent = 'رابط الفعالية غير مكتمل أو غير صحيح. اطلب من المنظم إعادة إرسال الرابط، أو افتح تطبيق الكشف وأدخل كود الانضمام.';
-    errorBox.hidden = false;
-    document.getElementById('hint').hidden = true;
+  if (!eventId && !code) {
+    setMsg($('error'),
+      'رابط الفعالية غير مكتمل. اطلب من المنظم إعادة إرسال الرابط، أو ادخل بكود الانضمام من صفحة «الدخول بكود» بالأسفل.',
+      'error');
+    show($('hint'), false);
     return;
   }
 
-  var deepLink = 'alkashf24://event/' + encodeURIComponent(id);
-  openBtn.href = deepLink;
-  openBtn.hidden = false;
-
-  // محاولة فتح تلقائية واحدة فقط على الهاتف، والزر يبقى هو الأساس
-  // (المتصفحات قد تمنع الفتح التلقائي، ولا نكرر المحاولة حتى لا نزعج).
-  if (/Android|iPhone|iPad/i.test(navigator.userAgent)) {
-    window.setTimeout(function () { window.location.href = deepLink; }, 600);
+  if (!configured) {
+    // قبل ملء إعداد Supabase: صفحة رابط فقط، بلا نماذج معطلة.
+    setMsg($('error'),
+      'عرض الفعالية والمشاركة من المتصفح غير مفعّلين بعد. افتح الفعالية في التطبيق، أو أدخل كود الانضمام فيه.',
+      'info');
+    return;
   }
+
+  loadEvent();
+  // ملاحظة: أُزيل الفتح التلقائي للتطبيق عند تحميل الصفحة؛ رابط الضيف
+  // يجب أن يعرض الفعالية ويسمح بالتأكيد والمساهمة دون حساب، وزر
+  // «افتح الفعالية في التطبيق» يبقى متاحًا لمن يريده.
 })();
 </script>
 </body>
