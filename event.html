@@ -71,6 +71,7 @@
   <div class="card">
     <div class="head">
       <div class="logo" aria-hidden="true">ك</div>
+      <img id="coverImage" alt="" hidden style="width:100%;border-radius:16px;margin-top:14px;max-height:240px;object-fit:cover">
       <h1>الكشف</h1>
       <p class="tagline">كل كشف صفحة، وكل مشاركة سطر، وكل تأكيد ختم.</p>
 
@@ -117,6 +118,7 @@
       <label>هل ستحضر؟</label>
       <div class="radio-row">
         <label><input type="radio" name="attending" value="yes" checked>نعم، سأحضر</label>
+        <label><input type="radio" name="attending" value="maybe">ربما</label>
         <label><input type="radio" name="attending" value="no">لن أستطيع</label>
       </div>
       <label for="rsvpGuests">عدد المرافقين معك</label>
@@ -156,7 +158,7 @@
     </form>
 
     <a class="btn btn-secondary" id="closureLink" href="#" hidden>عرض ختم إغلاق الكشف</a>
-    <a class="btn btn-primary" id="openApp" href="#" hidden>افتح الفعالية في التطبيق</a>
+    <a class="btn btn-primary" id="openApp" href="#" hidden>افتح في تطبيق الكشف</a>
     <!--
       زر التحميل: لا يوجد رابط متجر منشور بعد، فلا نضع رابطًا مخترعًا.
       بعد نشر التطبيق على Google Play ضع رابط صفحة المتجر هنا مكان
@@ -164,7 +166,7 @@
     -->
     <a class="btn btn-secondary" id="downloadApp" href="#" aria-disabled="true">حمّل تطبيق الكشف (قريبًا على المتجر)</a>
 
-    <p class="note" id="hint">يمكنك تأكيد الحضور والمساهمة من هذه الصفحة دون حساب. وللمتابعة الكاملة افتح الفعالية في التطبيق أو أدخل كود الانضمام فيه.</p>
+    <p class="note" id="hint">يمكنك تأكيد الحضور والمساهمة من هذه الصفحة دون حساب. وللمتابعة الكاملة افتح في تطبيق الكشف أو أدخل كود الانضمام فيه.</p>
   </div>
 
   <footer>
@@ -334,6 +336,7 @@
     metaEl.textContent = metaParts.join(' · ');
     metaEl.hidden = false;
 
+    if (ev.cover_image && /^https:\/\//.test(String(ev.cover_image))) { var ci=$('coverImage'); ci.src=String(ev.cover_image); ci.hidden=false; }
     if (ev.description) {
       var descEl = $('eventDesc');
       descEl.textContent = String(ev.description).slice(0, 2000);
@@ -346,10 +349,11 @@
     badge.className = 'badge' + (closed ? ' closed' : '');
     badge.hidden = false;
 
-    var collected = Number(ev.collected) || 0;
+    var totals = ev.totals || {};
+    var collected = Number(totals.collected ?? ev.collected) || 0;
     var budget = Number(ev.budget) || 0;
     $('statCollected').textContent = fmtMoney(collected);
-    $('statCount').textContent = fmt(ev.confirmed_count);
+    $('statCount').textContent = fmt(totals.confirmed_count ?? ev.confirmed_count);
     $('statRemaining').textContent =
       budget > 0 ? fmtMoney(Math.max(budget - collected, 0)) : '—';
     $('statsRow').hidden = false;
@@ -365,13 +369,16 @@
     }
 
     // بيانات التحويل التي نشرها المنظم لاستقبال المساهمات فقط.
-    if (ev.account_number || ev.bank_name) {
-      $('bankName').textContent = ev.bank_name ? 'البنك: ' + ev.bank_name : '';
-      $('bankAccountName').textContent =
-        ev.account_name ? 'اسم الحساب: ' + ev.account_name : '';
-      $('bankAccount').textContent = ev.account_number ? String(ev.account_number) : '';
-      $('bankNote').textContent = ev.transfer_note ? String(ev.transfer_note) : '';
-      $('copyAccount').hidden = !ev.account_number;
+    var accts = Array.isArray(ev.bank_accounts) ? ev.bank_accounts : [];
+    var firstAcct = accts[0] || {};
+    var acctNum = ev.account_number || firstAcct.account_number || firstAcct.number || '';
+    if (acctNum || ev.bank_name || accts.length) {
+      $('bankName').textContent = (ev.bank_name || firstAcct.bank_name) ? 'البنك: ' + (ev.bank_name || firstAcct.bank_name) : '';
+      $('bankAccountName').textContent = (ev.account_name || firstAcct.account_name || firstAcct.name) ? 'اسم الحساب: ' + (ev.account_name || firstAcct.account_name || firstAcct.name) : '';
+      $('bankAccount').textContent = acctNum ? String(acctNum) : '';
+      var extra = accts.slice(1).map(function(a){ return [a.bank_name,a.account_name||a.name,a.account_number||a.number].filter(Boolean).join(' · '); }).filter(Boolean);
+      $('bankNote').textContent = [ev.transfer_note || '', extra.join('\n')].filter(Boolean).join('\n');
+      $('copyAccount').hidden = !acctNum;
       $('bankInfo').hidden = false;
     }
 
@@ -434,7 +441,7 @@
       renderEvent(data);
     }).catch(function (err) {
       show($('loading'), false);
-      if (err && (err.status === 401 || err.status === 403)) {
+      if (err && (err.status === 401 || err.status === 403 || (err.data && err.data.code === 'P0002'))) {
         show($('codeGate'), true);
         return;
       }
@@ -467,7 +474,7 @@
       show($('loading'), false);
       show($('codeGate'), true);
       setMsg($('gateError'),
-        err && (err.status === 401 || err.status === 403)
+        err && (err.status === 401 || err.status === 403 || (err.data && err.data.code === 'P0002'))
           ? 'الكود غير صحيح. تأكد منه وحاول مرة أخرى.'
           : friendlyError(err),
         'error');
@@ -490,7 +497,7 @@
       p_event_id: eventId || null,
       p_join_code: code || null,
       p_name: name,
-      p_status: (!attending || attending.value === 'yes') ? 'attending' : 'declined',
+      p_status: (!attending || attending.value === 'yes') ? 'attending' : (attending.value === 'maybe' ? 'maybe' : 'declined'),
       p_visitor_token: rsvpRequestId
     }).then(function (data) {
       btn.disabled = false;
@@ -510,8 +517,7 @@
         'ok');
     }).catch(function (err) {
       btn.disabled = false;
-      // يبقى مفتاح عدم التكرار نفسه لإعادة المحاولة دون ازدواج.
-      setMsg($('rsvpMsg'), friendlyError(err), 'error');
+      setMsg($('rsvpMsg'), err && err.data && err.data.code === '42501' ? 'أُغلقت هذه الفعالية، فلم يعد تأكيد الحضور متاحًا.' : friendlyError(err), 'error');
     });
   });
 
@@ -565,17 +571,18 @@
         return;
       }
       contribRequestId = newRequestId();
+      var ref = data && data.transfer_reference ? String(data.transfer_reference) : '';
       var thanks = currentEvent && currentEvent.thank_message
         ? String(currentEvent.thank_message).slice(0, 200) : '';
       setMsg($('cMsg'),
         (data && data.duplicate
           ? 'مساهمتك مسجلة من قبل، لم نكررها. '
           : 'تم تسجيل مساهمتك بمبلغ ' + fmtMoney(amount) + '. ') +
-        'ستظهر في المجموع بعد تأكيد المنظم.' + (thanks ? ' ' + thanks : ''),
+        'ستظهر في المجموع بعد تأكيد المنظم.' + (ref ? ' اكتب مرجع التحويل في ملاحظة التحويل: ' + ref + '.' : '') + (thanks ? ' ' + thanks : ''),
         'ok');
     }).catch(function (err) {
       btn.disabled = false;
-      setMsg($('cMsg'), friendlyError(err), 'error');
+      setMsg($('cMsg'), err && err.data && err.data.code === '42501' ? 'أُغلق هذا الكشف، فلم تعد المساهمة متاحة.' : friendlyError(err), 'error');
     });
   });
 
@@ -604,7 +611,7 @@
   if (!configured) {
     // قبل ملء إعداد Supabase: صفحة رابط فقط، بلا نماذج معطلة.
     setMsg($('error'),
-      'عرض الفعالية والمشاركة من المتصفح غير مفعّلين بعد. افتح الفعالية في التطبيق، أو أدخل كود الانضمام فيه.',
+      'عرض الفعالية والمشاركة من المتصفح غير مفعّلين بعد. افتح في تطبيق الكشف، أو أدخل كود الانضمام فيه.',
       'info');
     return;
   }
@@ -612,7 +619,7 @@
   loadEvent();
   // ملاحظة: أُزيل الفتح التلقائي للتطبيق عند تحميل الصفحة؛ رابط الضيف
   // يجب أن يعرض الفعالية ويسمح بالتأكيد والمساهمة دون حساب، وزر
-  // «افتح الفعالية في التطبيق» يبقى متاحًا لمن يريده.
+  // «افتح في تطبيق الكشف» يبقى متاحًا لمن يريده.
 })();
 </script>
 </body>
