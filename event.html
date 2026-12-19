@@ -270,14 +270,47 @@
     return 'guest-' + Date.now().toString(36) + '-' +
       Math.random().toString(36).slice(2, 12);
   }
-  // مفتاح عدم تكرار لكل نموذج: يُعاد استخدامه عند إعادة المحاولة بعد
-  // فشل شبكة، ويتغير فقط بعد نجاح مؤكد من الخادم.
-  var rsvpRequestId = newRequestId();
-  var contribRequestId = newRequestId();
+  // مفتاح عدم تكرار لكل نموذج وفعالية: محفوظ في المتصفح فيبقى بعد
+  // إعادة التحميل، ويتغير فقط بعد نجاح مؤكد من الخادم.
+  function storedId(key) {
+    try {
+      var existing = window.localStorage.getItem(key);
+      if (existing) return existing;
+      var fresh = newRequestId();
+      window.localStorage.setItem(key, fresh);
+      return fresh;
+    } catch (e) { return newRequestId(); }
+  }
+  function rotateId(key) {
+    var fresh = newRequestId();
+    try { window.localStorage.setItem(key, fresh); } catch (e) {}
+    return fresh;
+  }
+  var scopeKey = (eventId || code || 'guest').slice(0, 64);
+  var rsvpKey = 'kashf_guest_rsvp_' + scopeKey;
+  var contribKey = 'kashf_guest_contrib_' + scopeKey;
+  var rsvpRequestId = storedId(rsvpKey);
+  var contribRequestId = storedId(contribKey);
+  // رمز زائر ثابت لهذا المتصفح (لحد المعدل ومنع تكرار الحضور)،
+  // وبصمة جهاز بسيطة احتياطًا إن مُسح التخزين.
+  function fingerprint() {
+    var raw = [navigator.userAgent, navigator.language,
+      screen.width + 'x' + screen.height,
+      Intl.DateTimeFormat().resolvedOptions().timeZone].join('|');
+    var h = 0;
+    for (var i = 0; i < raw.length; i++) {
+      h = ((h << 5) - h + raw.charCodeAt(i)) | 0;
+    }
+    return 'fp-' + (h >>> 0).toString(36);
+  }
+  var visitorToken = storedId('kashf_guest_visitor') + ':' + fingerprint();
 
   function rpc(name, payload) {
+    var controller = window.AbortController ? new AbortController() : null;
+    var timer = controller ? setTimeout(function () { controller.abort(); }, 10000) : null;
     return fetch(SUPABASE_URL.replace(/\/+$/, '') + '/rest/v1/rpc/' + name, {
       method: 'POST',
+      signal: controller ? controller.signal : undefined,
       headers: {
         'apikey': SUPABASE_ANON_KEY,
         'Authorization': 'Bearer ' + SUPABASE_ANON_KEY,
@@ -285,6 +318,7 @@
       },
       body: JSON.stringify(payload)
     }).then(function (res) {
+      if (timer) clearTimeout(timer);
       return res.text().then(function (text) {
         var data = null;
         try { data = text ? JSON.parse(text) : null; } catch (e) { /* رد غير JSON */ }
@@ -498,7 +532,7 @@
       p_join_code: code || null,
       p_name: name,
       p_status: (!attending || attending.value === 'yes') ? 'attending' : (attending.value === 'maybe' ? 'maybe' : 'declined'),
-      p_visitor_token: rsvpRequestId
+      p_visitor_token: visitorToken
     }).then(function (data) {
       btn.disabled = false;
       if (errorKind(data)) {
@@ -509,7 +543,7 @@
           'error');
         return;
       }
-      rsvpRequestId = newRequestId();
+      rsvpRequestId = rotateId(rsvpKey);
       setMsg($('rsvpMsg'),
         (!attending || attending.value === 'yes')
           ? 'تم تأكيد حضورك، أهلًا بك. وصل تأكيدك إلى المنظم.'
@@ -559,7 +593,8 @@
       p_method: $('cMethod').value === 'cash' ? 'cash' : 'transfer',
       p_is_anonymous: anonymous,
       p_note: $('cNote').value.trim().slice(0, 280) || null,
-      p_client_request_id: contribRequestId
+      p_client_request_id: contribRequestId,
+      p_visitor_token: visitorToken
     }).then(function (data) {
       btn.disabled = false;
       if (errorKind(data)) {
@@ -570,7 +605,7 @@
           'error');
         return;
       }
-      contribRequestId = newRequestId();
+      contribRequestId = rotateId(contribKey);
       var ref = data && data.transfer_reference ? String(data.transfer_reference) : '';
       var thanks = currentEvent && currentEvent.thank_message
         ? String(currentEvent.thank_message).slice(0, 200) : '';
