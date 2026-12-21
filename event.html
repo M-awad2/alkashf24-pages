@@ -135,8 +135,8 @@
       <p class="event-meta">حوّل المبلغ إلى حساب الفعالية ثم سجّل مساهمتك هنا، وسيؤكدها المنظم بعد مراجعتها. لا نطلب رقم هاتف ولا صورة إيصال.</p>
       <div class="bank" id="bankInfo" hidden>
         <p id="bankName"></p>
-        <p id="bankAccountName"></p>
         <p>رقم الحساب: <span class="acct" id="bankAccount" dir="ltr"></span></p>
+        <p id="bankAccountName"></p>
         <p id="bankNote"></p>
         <button class="btn btn-secondary" type="button" id="copyAccount">نسخ رقم الحساب</button>
       </div>
@@ -410,7 +410,7 @@
       $('bankName').textContent = (ev.bank_name || firstAcct.bank_name) ? 'البنك: ' + (ev.bank_name || firstAcct.bank_name) : '';
       $('bankAccountName').textContent = (ev.account_name || firstAcct.account_name || firstAcct.accountName || firstAcct.name) ? 'اسم الحساب: ' + (ev.account_name || firstAcct.account_name || firstAcct.accountName || firstAcct.name) : '';
       $('bankAccount').textContent = acctNum ? String(acctNum) : '';
-      var extra = accts.slice(1).map(function(a){ return [a.bank_name||a.bankName,a.account_name||a.accountName||a.name,a.account_number||a.accountNumber||a.number].filter(Boolean).join(' · '); }).filter(Boolean);
+      var extra = accts.slice(1).map(function(a){ return [a.bank_name||a.bankName,a.account_number||a.accountNumber||a.number,a.account_name||a.accountName||a.name].filter(Boolean).join(' · '); }).filter(Boolean);
       $('bankNote').textContent = [ev.transfer_note || '', extra.join('\n')].filter(Boolean).join('\n');
       $('copyAccount').hidden = !acctNum;
       $('bankInfo').hidden = false;
