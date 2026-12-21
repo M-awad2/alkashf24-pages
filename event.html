@@ -64,25 +64,75 @@
   footer{text-align:center;color:var(--muted);font-size:13px;margin-top:22px}
   footer a{color:var(--green)}
   [hidden]{display:none!important}
+  /* ── تخصيص حسب نوع الفعالية ──────────────────────────────────────
+     نفس متغيرات الهوية، تُبدَّل قيمها فقط بحسب data-cat الذي يضعه
+     السكربت بعد جلب الفعالية. الألوان هادئة مشتقة من ألوان فئات
+     التطبيق (constants/theme.ts CategoryColors) بعد تعتيمها حتى
+     يبقى التباين واضحًا: نص أبيض على زر بلون الفئة، ونص deep على
+     خلفية sand. العزاء والطبي بألوان مطفأة تمامًا. */
+  html[data-cat="wedding"]{--green:#8A6414;--deep:#5C430D;--sand:#FAF2DE;--gold:#D9B45C;--bg:#F8F5EE;--border:#EADFC4;--ok-bg:#FAF2DE}
+  html[data-cat="birth"]{--green:#A82C4C;--deep:#6E1C33;--sand:#FBEFF3;--gold:#E3A7B8;--bg:#FAF3F5;--border:#F0D9E0;--ok-bg:#FBEFF3}
+  html[data-cat="charity"]{--green:#0E7A6E;--deep:#073D37;--sand:#F7F1E6;--gold:#C99A2C;--bg:#F3F6F4;--border:#E3ECE8;--ok-bg:#ECFDF5}
+  html[data-cat="building"]{--green:#33566B;--deep:#1E3747;--sand:#EAF0F4;--gold:#9DB8C6;--bg:#F2F5F7;--border:#DCE6EC;--ok-bg:#EAF0F4}
+  html[data-cat="funeral"]{--green:#4E605B;--deep:#2F3D39;--sand:#EEF2F0;--gold:#A9BBB4;--bg:#F3F5F4;--border:#DFE7E3;--ok-bg:#EEF2F0}
+  html[data-cat="medical"]{--green:#9E3B3B;--deep:#662525;--sand:#FAEFEF;--gold:#D8A7A7;--bg:#F8F3F3;--border:#EDDADA;--ok-bg:#FAEFEF}
+  html[data-cat="education"]{--green:#4A3DA6;--deep:#2F2770;--sand:#EFEDFB;--gold:#B3AAE8;--bg:#F4F3FA;--border:#E0DDF2;--ok-bg:#EFEDFB}
+  html[data-cat="trip"]{--green:#146C7E;--deep:#0B4552;--sand:#E6F2F4;--gold:#93C3CC;--bg:#EFF5F6;--border:#D8E7EA;--ok-bg:#E6F2F4}
+  html[data-cat="cleaning"]{--green:#9A4A08;--deep:#633005;--sand:#FBF1E4;--gold:#E0B285;--bg:#F8F4EE;--border:#EFE0CC;--ok-bg:#FBF1E4}
+  html[data-cat="gathering"]{--green:#7A4E21;--deep:#4E3212;--sand:#F6EEE1;--gold:#CBA87E;--bg:#F7F3EC;--border:#E8DCC8;--ok-bg:#F6EEE1}
+  html[data-cat="occasion"]{--green:#7C4A6E;--deep:#4E2C44;--sand:#F6EEF4;--gold:#C4A3B8;--bg:#F7F2F6;--border:#E9DCE6;--ok-bg:#F6EEF4}
+  .logo svg{width:38px;height:38px}
+  .type-chip{display:inline-block;background:var(--sand);color:var(--deep);border:1px solid var(--gold);border-radius:999px;padding:2px 16px;font-size:13px;font-weight:800;margin-top:10px}
+  .subtitle{color:var(--deep);font-size:15px;font-weight:700;margin:8px 0 2px}
+  .intro{font-size:15px;margin:14px 0 0;color:var(--ink)}
+  .share-banner{background:var(--sand);border:1px solid var(--gold);border-radius:14px;padding:12px 14px;margin-top:14px;font-size:14px;font-weight:700;color:var(--deep)}
+  .bank-extra-acct{border-top:1px dashed var(--gold);margin-top:12px;padding-top:10px}
+  .bank .acct-name{color:var(--ink)}
+  .ticket{border:1.5px solid var(--border);border-radius:14px;padding:12px 14px;margin-top:10px;background:#fff}
+  .ticket-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+  .ticket-name{font-weight:800;color:var(--deep)}
+  .ticket-price{font-weight:900;color:var(--green);white-space:nowrap}
+  .ticket-meta{color:var(--muted);font-size:13px;margin:2px 0 0}
+  .ticket-desc{font-size:14px;margin:4px 0 0;word-break:break-word}
+  /* هواتف صغيرة: حشوة أضيق وخيارات حضور تلتف بدل أن تنضغط */
+  @media (max-width:380px){
+    main{padding:16px 10px 32px}
+    .card{padding:20px 14px;border-radius:16px}
+    .logo{width:60px;height:60px;border-radius:18px;font-size:26px}
+    .logo svg{width:32px;height:32px}
+    h1{font-size:20px}
+    .event-title{font-size:18px}
+    .stat{padding:8px 2px}
+    .stat b{font-size:14px}
+    .radio-row{flex-wrap:wrap}
+    .radio-row label{flex:1 1 30%;padding:8px 4px;font-size:14px}
+    .btn{padding:13px;font-size:15px}
+  }
+  @media (min-width:700px){main{max-width:560px}}
+  @media (prefers-reduced-motion:reduce){.progress-fill{transition:none}}
 </style>
 </head>
 <body>
 <main>
   <div class="card">
     <div class="head">
-      <div class="logo" aria-hidden="true">ك</div>
+      <div class="logo" id="logoMark" aria-hidden="true">ك</div>
       <img id="coverImage" alt="" hidden style="width:100%;border-radius:16px;margin-top:14px;max-height:240px;object-fit:cover">
       <h1>الكشف</h1>
       <p class="tagline">كل كشف صفحة، وكل مشاركة سطر، وكل تأكيد ختم.</p>
 
       <p class="event-title" id="eventTitle" hidden></p>
+      <div><span class="type-chip" id="typeChip" hidden></span></div>
+      <p class="subtitle" id="eventSubtitle" hidden></p>
       <p class="event-meta" id="eventMeta" hidden></p>
       <div><span class="code" id="eventCode" hidden></span></div>
       <div><span class="badge" id="statusBadge" hidden></span></div>
     </div>
 
+    <p class="intro" id="eventIntro" hidden></p>
     <p class="event-desc" id="eventDesc" hidden></p>
 
+    <div id="summarySection">
     <div id="progressWrap" hidden>
       <div class="progress" role="progressbar" aria-label="تقدم جمع المساهمات" aria-valuemin="0" aria-valuemax="100" id="progressBar">
         <div class="progress-fill" id="progressFill"></div>
@@ -91,9 +141,10 @@
     </div>
 
     <div class="stats" id="statsRow" hidden>
-      <div class="stat"><b id="statCollected">—</b><span>جُمع مؤكدًا</span></div>
-      <div class="stat"><b id="statCount">—</b><span>مساهم مؤكد</span></div>
-      <div class="stat"><b id="statRemaining">—</b><span>المتبقي للهدف</span></div>
+      <div class="stat"><b id="statCollected">—</b><span id="statCollectedLabel">جُمع مؤكدًا</span></div>
+      <div class="stat"><b id="statCount">—</b><span id="statCountLabel">مساهم مؤكد</span></div>
+      <div class="stat"><b id="statRemaining">—</b><span id="statRemainingLabel">المتبقي للهدف</span></div>
+    </div>
     </div>
 
     <p class="msg info" id="loading" hidden>جارٍ تحميل تفاصيل الفعالية…</p>
@@ -109,21 +160,30 @@
       <div class="msg error" id="gateError" role="alert" hidden></div>
     </form>
 
+    <!-- أقسام المشاركة: يعيد السكربت ترتيبها بحسب نوع الفعالية -->
+    <div id="actionSections">
+    <!-- التذاكر للعرض فقط: الحجز ورمز الدخول من التطبيق -->
+    <section class="section" id="ticketsSection" hidden>
+      <h2 id="ticketsTitle">التذاكر</h2>
+      <p class="event-meta" id="ticketsIntro"></p>
+      <div id="ticketList"></div>
+    </section>
+
     <!-- تأكيد الحضور دون حساب -->
     <form class="section" id="rsvpForm" hidden>
-      <h2>تأكيد الحضور</h2>
-      <p class="event-meta">دون حساب ودون تحميل التطبيق. يصل تأكيدك إلى المنظم مباشرة.</p>
+      <h2 id="rsvpTitle">تأكيد الحضور</h2>
+      <p class="event-meta" id="rsvpIntro">دون حساب ودون تحميل التطبيق. يصل تأكيدك إلى المنظم مباشرة.</p>
       <label for="rsvpName">اسمك</label>
       <input type="text" id="rsvpName" maxlength="80" autocomplete="name" required>
       <label>هل ستحضر؟</label>
       <div class="radio-row">
-        <label><input type="radio" name="attending" value="yes" checked>نعم، سأحضر</label>
-        <label><input type="radio" name="attending" value="maybe">ربما</label>
-        <label><input type="radio" name="attending" value="no">لن أستطيع</label>
+        <label><input type="radio" name="attending" value="yes" checked><span id="attYes">نعم، سأحضر</span></label>
+        <label><input type="radio" name="attending" value="maybe"><span id="attMaybe">ربما</span></label>
+        <label><input type="radio" name="attending" value="no"><span id="attNo">لن أستطيع</span></label>
       </div>
-      <label for="rsvpGuests">عدد المرافقين معك</label>
+      <label for="rsvpGuests" id="rsvpGuestsLabel">عدد المرافقين معك</label>
       <input type="number" id="rsvpGuests" min="0" max="50" step="1" value="0" inputmode="numeric">
-      <label for="rsvpNote">ملاحظة للمنظم (اختياري)</label>
+      <label for="rsvpNote" id="rsvpNoteLabel">ملاحظة للمنظم (اختياري)</label>
       <textarea id="rsvpNote" maxlength="280"></textarea>
       <button class="btn btn-primary" type="submit" id="rsvpSubmit">إرسال التأكيد</button>
       <div class="msg" id="rsvpMsg" role="status" hidden></div>
@@ -131,21 +191,23 @@
 
     <!-- مساهمة دون حساب: إعلان تحويل يراجعه المنظم، بلا إيصال وبلا هاتف -->
     <form class="section" id="contribForm" hidden>
-      <h2>المساهمة دون حساب</h2>
-      <p class="event-meta">حوّل المبلغ إلى حساب الفعالية ثم سجّل مساهمتك هنا، وسيؤكدها المنظم بعد مراجعتها. لا نطلب رقم هاتف ولا صورة إيصال.</p>
+      <h2 id="contribTitle">المساهمة دون حساب</h2>
+      <p class="event-meta" id="contribIntro">حوّل المبلغ إلى حساب الفعالية ثم سجّل مساهمتك هنا، وسيؤكدها المنظم بعد مراجعتها. لا نطلب رقم هاتف ولا صورة إيصال.</p>
+      <div class="share-banner" id="shareBanner" hidden></div>
       <div class="bank" id="bankInfo" hidden>
         <p id="bankName"></p>
         <p>رقم الحساب: <span class="acct" id="bankAccount" dir="ltr"></span></p>
         <p id="bankAccountName"></p>
         <p id="bankNote"></p>
+        <div id="bankExtra"></div>
         <button class="btn btn-secondary" type="button" id="copyAccount">نسخ رقم الحساب</button>
       </div>
-      <label for="cAmount">المبلغ (جنيه)</label>
+      <label for="cAmount" id="cAmountLabel">المبلغ (جنيه)</label>
       <input type="number" id="cAmount" min="1" max="100000000" step="any" inputmode="decimal" required>
       <div class="tiers" id="tiers" hidden></div>
       <label for="cName">اسمك</label>
       <input type="text" id="cName" maxlength="80" autocomplete="name">
-      <label class="check-row"><input type="checkbox" id="cAnon">المساهمة باسم «فاعل خير» دون إظهار اسمي</label>
+      <label class="check-row"><input type="checkbox" id="cAnon"><span id="cAnonLabel">المساهمة باسم «فاعل خير» دون إظهار اسمي</span></label>
       <label for="cMethod">طريقة الدفع</label>
       <select id="cMethod">
         <option value="transfer">تحويل بنكي</option>
@@ -156,6 +218,7 @@
       <button class="btn btn-primary" type="submit" id="cSubmit">تسجيل المساهمة</button>
       <div class="msg" id="cMsg" role="status" hidden></div>
     </form>
+    </div>
 
     <a class="btn btn-secondary" id="closureLink" href="#" hidden>عرض ختم إغلاق الكشف</a>
     <a class="btn btn-primary" id="openApp" href="#" hidden>افتح في تطبيق الكشف</a>
@@ -204,12 +267,14 @@
      guest_event_view(p_event_id text, p_code text)
        يعرض فعالية عامة بالمعرّف، أو خاصة بالكود الصحيح (أو بهما معًا).
        لا يُرجع أبدًا هواتفًا أو إيصالات أو أسماء مساهمين. الحقول:
-       { ok, id, title, description, date, event_time, place_name,
+       { ok, id, title, type, category, description, date, event_time, place_name,
          organizer_name, is_public, status: "open"|"closed",
          budget, collected, confirmed_count, pending_count,
          attendees_count, currency, bank_name, account_name,
          account_number, transfer_note, donation_tiers: [..],
-         has_share, share_amount, thank_message }
+         has_share, share_amount, has_tickets, ticket_types, thank_message }
+       type بصيغة "mode:category" من التطبيق، وبه تخصص الصفحة نبرتها
+       وألوانها وترتيب أقسامها؛ ticket_types للعرض فقط (الحجز من التطبيق).
        collected = المؤكد فقط، كما في ملخص الشفافية بالتطبيق.
 
      guest_rsvp(p_event_id, p_code, p_name, p_attending boolean,
@@ -240,6 +305,8 @@
   var configured = /^https:\/\//.test(SUPABASE_URL) && SUPABASE_ANON_KEY.length > 20;
   var currency = 'جنيه';
   var currentEvent = null;
+  var profile = null;
+  var eventMode = 'donation';
 
   function $(id) { return document.getElementById(id); }
   function show(el, on) { el.hidden = !on; }
@@ -350,10 +417,437 @@
     return '';
   }
 
+  /* ── تخصيص الصفحة حسب نوع الفعالية ────────────────────────────────
+     النوع المخزن في التطبيق "mode:category" (app/create.tsx)، والفئة
+     قد تكون كلمة عربية مخصصة («مولود»، «جمعة»…). الألوان في CSS عبر
+     data-cat، وهنا النصوص والرمز وترتيب الأقسام. اللهجة سودانية
+     خفيفة، والعزاء والطبي هادئان تمامًا بلا أي زخرفة مرحة — الرموز
+     SVG مرسومة هنا، لا إيموجي في أي نص. الفئة تحدد النبرة واللون،
+     والنمط (مساهمة/حضور/تذاكر/شير/مهام) يحدد ترتيب الأقسام. */
+  var ICONS = {
+    wedding: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 19 9l-7 11.5L5 9Z"/><path d="M5 9h14M12 3.5 9 9l3 11.5M12 3.5 15 9l-3 11.5"/></svg>',
+    birth: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13.5" r="7"/><path d="M12 6.5c0-2 1.2-3.2 3.2-3.5-.2 2-1.4 3.2-3.2 3.5Z"/><path d="M9.2 13h.01M14.8 13h.01" stroke-width="2.4"/><path d="M9.5 16.2c.8.8 4.2.8 5 0"/></svg>',
+    charity: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-6.5-4.1-6.5-9A3.6 3.6 0 0 1 12 8.6 3.6 3.6 0 0 1 18.5 11c0 4.9-6.5 9-6.5 9Z"/><path d="M4 21.5h16"/></svg>',
+    building: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/></svg>',
+    funeral: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z"/></svg>',
+    medical: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.5v7M8.5 12h7"/></svg>',
+    education: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-1.8-1.4-4.2-2-8-2v14c3.8 0 6.2.6 8 2 1.8-1.4 4.2-2 8-2V4c-3.8 0-6.2.6-8 2Z"/><path d="M12 6v14"/></svg>',
+    trip: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="m15.5 8.5-2 5-5 2 2-5Z"/></svg>',
+    cleaning: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19C5 10 10 5 20 4c-.5 10-5.5 15-14 15"/><path d="M5 19c2-6 6-10 11-12"/></svg>',
+    gathering: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 20c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9.5" r="2.6"/><path d="M16.5 15.2c2.2.3 3.7 1.9 4.2 4.8"/></svg>',
+    occasion: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5c.8 4.7 2.8 6.7 7.5 7.5-4.7.8-6.7 2.8-7.5 7.5-.8-4.7-2.8-6.7-7.5-7.5 4.7-.8 6.7-2.8 7.5-7.5Z"/></svg>'
+  };
+
+  var PROFILE_BASE = {
+    label: '', subtitle: 'شارك بالبتقدر عليه، وكل مشاركة بتتسجل هنا بشفافية.',
+    intro: 'دي صفحة الفعالية في تطبيق الكشف: أكّد حضورك أو ساهم من هنا دون حساب، والمنظم بيأكد كل مشاركة بنفسه.',
+    rsvpTitle: 'تأكيد الحضور',
+    rsvpIntro: 'دون حساب ودون تحميل التطبيق. يصل تأكيدك إلى المنظم مباشرة.',
+    attYes: 'نعم، سأحضر', attMaybe: 'ربما', attNo: 'لن أستطيع',
+    guestsLabel: 'عدد المرافقين معك', noteLabel: 'ملاحظة للمنظم (اختياري)',
+    rsvpSubmit: 'إرسال التأكيد',
+    rsvpYes: 'تم تأكيد حضورك، أهلًا بك. وصل تأكيدك إلى المنظم.',
+    rsvpMaybe: 'تم تسجيل ردك، شكرًا لإخبار المنظم.',
+    rsvpNo: 'تم تسجيل اعتذارك، شكرًا لإخبار المنظم.',
+    contribTitle: 'المساهمة دون حساب',
+    contribIntro: 'حوّل المبلغ إلى حساب الفعالية ثم سجّل مساهمتك هنا، وسيؤكدها المنظم بعد مراجعتها. لا نطلب رقم هاتف ولا صورة إيصال.',
+    amountLabel: 'المبلغ (جنيه)',
+    anonLabel: 'المساهمة باسم «فاعل خير» دون إظهار اسمي',
+    contribSubmit: 'تسجيل المساهمة',
+    contribDone: 'تم تسجيل مساهمتك بمبلغ ',
+    contribPending: 'ستظهر في المجموع بعد تأكيد المنظم.',
+    statCollected: 'جُمع مؤكدًا', statCount: 'مساهم مؤكد', statRemaining: 'المتبقي للهدف',
+    progressPrefix: 'جُمع ',
+    badgeOpen: 'الكشف مفتوح للمشاركة', badgeClosed: 'أُغلق هذا الكشف',
+    closedMsg: 'أُغلق هذا الكشف، فلم تعد المشاركة متاحة.',
+    hint: 'يمكنك تأكيد الحضور والمساهمة من هذه الصفحة دون حساب. وللمتابعة الكاملة افتح في تطبيق الكشف أو أدخل كود الانضمام فيه.',
+    calm: false
+  };
+
+  var PROFILES = {
+    wedding: {
+      label: 'كشف عريس', subtitle: 'نسأل الله يتمم على خير، وعقبال عندكم الأفراح',
+      intro: 'أهلًا بيك في كشف العريس. حضورك بيفرّح الأهل، ومساهمتك بتسند العريس في بداية حياته، وكل مشاركة بتتسجل هنا بوضوح.',
+      rsvpTitle: 'تأكيد حضور المناسبة',
+      rsvpIntro: 'أكّد حضورك دون حساب عشان الأهل يرتبوا الضيافة على العدد الصحيح.',
+      attYes: 'نعم، جاي أبارك', attMaybe: 'لسه ما متأكد', attNo: 'ما بقدر أجي',
+      noteLabel: 'تهنئة أو ملاحظة للمنظم (اختياري)',
+      rsvpYes: 'تم تأكيد حضورك، أهلًا بيك. وصل تأكيدك للمنظم، وعقبال عندكم الأفراح.',
+      contribTitle: 'المساهمة في كشف العريس',
+      contribIntro: 'حوّل مساهمتك لحساب الفعالية وسجّلها هنا، والمنظم بيأكدها بعد المراجعة. ما بنطلب رقم هاتف ولا صورة إيصال.',
+      amountLabel: 'مبلغ المساهمة (جنيه)',
+      contribDone: 'تم تسجيل مساهمتك في كشف العريس بمبلغ ',
+      contribPending: 'حتظهر في المجموع بعد تأكيد المنظم.',
+      statCount: 'مشارك مؤكد', progressPrefix: 'اتجمع ',
+      hint: 'تقدر تأكد حضورك وتساهم من الصفحة دي دون حساب. وللمتابعة الكاملة افتح في تطبيق الكشف أو أدخل كود الانضمام فيه.'
+    },
+    birth: {
+      label: 'مولود جديد', subtitle: 'بارك الله لهم في الموهوب، والحمد لله على سلامة الأم والمولود',
+      intro: 'أهلًا بيك في كشف المولود. شارك الأسرة فرحتها بالحضور أو المساهمة، وكل مشاركة بتتسجل هنا بوضوح.',
+      rsvpTitle: 'تأكيد حضور السماية',
+      rsvpIntro: 'أكّد حضورك دون حساب عشان الأسرة ترتب الاستقبال والضيافة على العدد الصحيح.',
+      attYes: 'نعم، جاي أبارك', attMaybe: 'لسه ما متأكد', attNo: 'ما بقدر أجي',
+      noteLabel: 'تهنئة أو ملاحظة للمنظم (اختياري)',
+      rsvpYes: 'تم تأكيد حضورك، أهلًا بيك. وصل تأكيدك للمنظم.',
+      contribTitle: 'المساهمة في كشف المولود',
+      contribIntro: 'حوّل مساهمتك لحساب الفعالية وسجّلها هنا، والمنظم بيأكدها بعد المراجعة. ما بنطلب رقم هاتف ولا صورة إيصال.',
+      amountLabel: 'مبلغ المساهمة (جنيه)',
+      contribDone: 'تم تسجيل مساهمتك في كشف المولود بمبلغ ',
+      contribPending: 'حتظهر في المجموع بعد تأكيد المنظم.',
+      statCount: 'مشارك مؤكد', progressPrefix: 'اتجمع ',
+      hint: 'تقدر تأكد حضورك وتساهم من الصفحة دي دون حساب. وللمتابعة الكاملة افتح في تطبيق الكشف أو أدخل كود الانضمام فيه.'
+    },
+    charity: {
+      label: 'كشف خيري', subtitle: 'تقبل الله منكم، وكل مساهمة بتفرق',
+      intro: 'دي حملة خيرية هدفها واضح، وكل مساهمة بتتسجل هنا بشفافية لحد ما يكتمل الهدف.',
+      rsvpTitle: 'تأكيد الحضور أو التطوع',
+      rsvpIntro: 'لو حتشارك بنفسك يوم التنفيذ أو التوزيع، أكّد حضورك هنا دون حساب.',
+      attYes: 'نعم، مشارك معاكم', attMaybe: 'لسه ما متأكد', attNo: 'ما بقدر أجي',
+      rsvpYes: 'تم تأكيد مشاركتك، جزاك الله خيرًا. وصل تأكيدك للمنظم.',
+      contribTitle: 'المساهمة في الحملة',
+      contribIntro: 'حوّل صدقتك لحساب الفعالية وسجّلها هنا، والمنظم بيأكدها بعد المراجعة. ما بنطلب رقم هاتف ولا صورة إيصال.',
+      amountLabel: 'مبلغ المساهمة (جنيه)',
+      contribDone: 'تقبل الله منك. تم تسجيل مساهمتك بمبلغ ',
+      contribPending: 'حتظهر في المجموع بعد تأكيد المنظم.',
+      progressPrefix: 'اتجمع ',
+      hint: 'تقدر تساهم وتأكد مشاركتك من الصفحة دي دون حساب. وللمتابعة الكاملة افتح في تطبيق الكشف أو أدخل كود الانضمام فيه.'
+    },
+    building: {
+      label: 'بناء وإنشاء', subtitle: 'صدقة جارية، وكل مساهمة بتبني خطوة',
+      intro: 'مشروع بناء بنجمع ليه على مراحل، وكل مساهمة بتتسجل هنا عشان الكل يعرف وصلنا وين.',
+      rsvpTitle: 'تأكيد الحضور أو التطوع',
+      rsvpIntro: 'لو حتساعد بنفسك في الموقع أو في يوم عمل جماعي، أكّد حضورك هنا دون حساب.',
+      attYes: 'نعم، مشارك معاكم', attMaybe: 'لسه ما متأكد', attNo: 'ما بقدر أجي',
+      rsvpYes: 'تم تأكيد مشاركتك، جزاك الله خيرًا. وصل تأكيدك للمنظم.',
+      contribTitle: 'المساهمة في البناء',
+      contribIntro: 'حوّل مساهمتك لحساب الفعالية وسجّلها هنا، والمنظم بيأكدها بعد المراجعة. ما بنطلب رقم هاتف ولا صورة إيصال.',
+      amountLabel: 'مبلغ المساهمة (جنيه)',
+      contribDone: 'جزاك الله خيرًا. تم تسجيل مساهمتك في البناء بمبلغ ',
+      contribPending: 'حتظهر في المجموع بعد تأكيد المنظم.',
+      progressPrefix: 'اتجمع ',
+      hint: 'تقدر تساهم وتأكد مشاركتك من الصفحة دي دون حساب. وللمتابعة الكاملة افتح في تطبيق الكشف أو أدخل كود الانضمام فيه.'
+    },
+    funeral: {
+      label: 'كشف عزاء', subtitle: 'إنا لله وإنا إليه راجعون', calm: true,
+      intro: 'هذا الكشف لمساندة أهل الفقيد وتخفيف أعباء العزاء عنهم. تقبل الله منكم، ولا أراكم مكروهًا في عزيز.',
+      rsvpTitle: 'إخبار الأهل بحضورك',
+      rsvpIntro: 'إن كنت ستأتي للعزاء، أخبر المنظم هنا دون حساب حتى يرتب الاستقبال بهدوء.',
+      attYes: 'سأحضر للعزاء', attMaybe: 'ربما', attNo: 'لن أستطيع الحضور',
+      noteLabel: 'كلمة تعزية أو دعاء (اختياري)', rsvpSubmit: 'إرسال',
+      rsvpYes: 'تم تسجيل حضورك. جزاك الله خيرًا على مواساتك لأهل الفقيد.',
+      rsvpNo: 'تم تسجيل اعتذارك، شكرًا لإخبار المنظم. الدعاء يصل إن شاء الله.',
+      contribTitle: 'المساهمة في كشف العزاء',
+      amountLabel: 'مبلغ المساهمة (جنيه)',
+      contribDone: 'تقبل الله منك. تم تسجيل مساهمتك بمبلغ ',
+      progressPrefix: 'وصلت المساهمات المؤكدة إلى ',
+      badgeOpen: 'باب المساهمة مفتوح', badgeClosed: 'أُغلق هذا الكشف، تقبل الله منكم',
+      closedMsg: 'أُغلق هذا الكشف، فلم تعد المساهمة متاحة. تقبل الله منكم.',
+      hint: 'يمكنك إخبار الأهل بحضورك والمساهمة من هذه الصفحة دون حساب. وللمتابعة الكاملة افتح في تطبيق الكشف أو أدخل كود الانضمام فيه.'
+    },
+    medical: {
+      label: 'دعم علاج', subtitle: 'نسأل الله الشفاء العاجل وتمام العافية', calm: true,
+      intro: 'هذا الكشف للمساهمة في تكاليف العلاج، وكل مساهمة مهما صغرت تقرّب الهدف. تقبل الله منكم ودفع عنكم البلاء.',
+      rsvpTitle: 'تأكيد الحضور أو الزيارة',
+      rsvpIntro: 'إن كنت ستزور المريض أو ترافقه، أخبر المنظم هنا دون حساب حتى ينسق المواعيد بهدوء.',
+      attYes: 'سأحضر إن شاء الله', attMaybe: 'ربما', attNo: 'لن أستطيع الحضور',
+      noteLabel: 'دعاء بالشفاء أو ملاحظة للمنظم (اختياري)',
+      rsvpYes: 'تم تسجيل حضورك، جزاك الله خيرًا. وصل تأكيدك إلى المنظم.',
+      contribTitle: 'المساهمة في تكاليف العلاج',
+      amountLabel: 'مبلغ المساهمة (جنيه)',
+      contribDone: 'تقبل الله منك ودفع عنك البلاء. تم تسجيل مساهمتك بمبلغ ',
+      progressPrefix: 'وصلت المساهمات المؤكدة إلى ',
+      badgeOpen: 'باب المساهمة مفتوح', badgeClosed: 'أُغلق هذا الكشف، تقبل الله منكم',
+      closedMsg: 'أُغلق هذا الكشف، فلم تعد المساهمة متاحة. تقبل الله منكم.',
+      hint: 'يمكنك تأكيد الحضور والمساهمة من هذه الصفحة دون حساب. وللمتابعة الكاملة افتح في تطبيق الكشف أو أدخل كود الانضمام فيه.'
+    },
+    education: {
+      label: 'تعليم', subtitle: 'نتعلم سوا، وكل زول يستفيد',
+      intro: 'برنامج تعليمي منظم: أكّد تسجيلك أو ساهم في كلفته من هنا، وكل مشاركة بتتسجل بوضوح.',
+      rsvpTitle: 'تأكيد التسجيل والحضور',
+      rsvpIntro: 'أكّد حضورك دون حساب عشان المنظم يعرف العدد ويرتب القاعة والمواد.',
+      attYes: 'نعم، مسجل وحاضر', attMaybe: 'لسه ما متأكد', attNo: 'ما بقدر أجي',
+      guestsLabel: 'عدد المرافقين أو الطلاب معك',
+      rsvpYes: 'تم تأكيد تسجيلك، أهلًا بيك. وصل تأكيدك للمنظم.',
+      contribTitle: 'المساهمة أو سداد الرسوم',
+      contribIntro: 'حوّل المبلغ لحساب الفعالية وسجّله هنا، والمنظم بيأكده بعد المراجعة. ما بنطلب رقم هاتف ولا صورة إيصال.',
+      contribDone: 'تم تسجيل مساهمتك بمبلغ ',
+      contribPending: 'حتظهر في المجموع بعد تأكيد المنظم.',
+      statCount: 'مشارك مؤكد', progressPrefix: 'اتجمع ',
+      hint: 'تقدر تأكد تسجيلك وتساهم من الصفحة دي دون حساب. وللمتابعة الكاملة افتح في تطبيق الكشف أو أدخل كود الانضمام فيه.'
+    },
+    trip: {
+      label: 'رحلة', subtitle: 'نتلمّ ونغيّر جو، والترتيب علينا كلنا',
+      intro: 'رحلة جماعية بنرتبها سوا: أكّد مقعدك وسدّد حصتك من هنا، وكل مشاركة بتتسجل بوضوح.',
+      rsvpTitle: 'تأكيد مقعدك في الرحلة',
+      rsvpIntro: 'أكّد حضورك دون حساب عشان نعرف العدد ونرتب المواصلات على أساسه.',
+      attYes: 'نعم، جاي معاكم', attMaybe: 'لسه ما متأكد', attNo: 'ما بقدر أجي',
+      guestsLabel: 'عدد المرافقين معك في الرحلة',
+      rsvpYes: 'تم تأكيد مقعدك، أهلًا بيك. وصل تأكيدك للمنظم، وكون في نقطة التجمع بدري.',
+      contribTitle: 'سداد حصة الرحلة',
+      contribIntro: 'حوّل حصتك لحساب الفعالية وسجّلها هنا، والمنظم بيأكدها بعد المراجعة. ما بنطلب رقم هاتف ولا صورة إيصال.',
+      amountLabel: 'مبلغ الحصة (جنيه)', contribSubmit: 'تسجيل السداد',
+      contribDone: 'تم تسجيل سدادك لحصة الرحلة بمبلغ ',
+      contribPending: 'حيظهر في المجموع بعد تأكيد المنظم.',
+      statCollected: 'اتجمع مؤكدًا', statCount: 'مسدد مؤكد', progressPrefix: 'اتجمع ',
+      hint: 'تقدر تأكد مقعدك وتسدد حصتك من الصفحة دي دون حساب. وللمتابعة الكاملة افتح في تطبيق الكشف أو أدخل كود الانضمام فيه.'
+    },
+    cleaning: {
+      label: 'حملة نظافة', subtitle: 'بجهدنا سوا الحي بيبقى أنظف',
+      intro: 'حملة نظافة تطوعية في الحي: أكّد مشاركتك أو ساهم في كلفة الأدوات من هنا، وكل مشاركة بتتسجل بوضوح.',
+      rsvpTitle: 'تأكيد المشاركة في الحملة',
+      rsvpIntro: 'أكّد حضورك دون حساب عشان المنظم يوزع المهام والأدوات على العدد الصحيح.',
+      attYes: 'نعم، مشارك معاكم', attMaybe: 'لسه ما متأكد', attNo: 'ما بقدر أجي',
+      rsvpYes: 'تم تأكيد مشاركتك، جزاك الله خيرًا. وصل تأكيدك للمنظم.',
+      contribTitle: 'المساهمة في كلفة الأدوات',
+      contribIntro: 'حوّل مساهمتك لحساب الفعالية وسجّلها هنا، والمنظم بيأكدها بعد المراجعة. ما بنطلب رقم هاتف ولا صورة إيصال.',
+      amountLabel: 'مبلغ المساهمة (جنيه)',
+      contribDone: 'جزاك الله خيرًا. تم تسجيل مساهمتك بمبلغ ',
+      contribPending: 'حتظهر في المجموع بعد تأكيد المنظم.',
+      statCount: 'مشارك مؤكد', progressPrefix: 'اتجمع ',
+      hint: 'تقدر تأكد مشاركتك وتساهم من الصفحة دي دون حساب. وللمتابعة الكاملة افتح في تطبيق الكشف أو أدخل كود الانضمام فيه.'
+    },
+    gathering: {
+      label: 'جمعة الأهل', subtitle: 'نتلمّ على خير، والشير ثابت على كل مشارك',
+      intro: 'جمعة بين الأهل والأصحاب: سدّد شيرك وأكّد حضورك من هنا، وكل سداد بيتسجل بوضوح.',
+      rsvpTitle: 'تأكيد حضور الجمعة',
+      rsvpIntro: 'أكّد حضورك دون حساب عشان المضيف يرتب الضيافة على العدد الصحيح.',
+      attYes: 'نعم، جاي إن شاء الله', attMaybe: 'لسه ما متأكد', attNo: 'ما بقدر أجي',
+      noteLabel: 'ملاحظة للمضيف أو المنظم (اختياري)',
+      rsvpYes: 'تم تأكيد حضورك، أهلًا بيك. وصل تأكيدك للمنظم.',
+      contribTitle: 'سداد شير الجمعة',
+      contribIntro: 'حوّل الشير لحساب الفعالية وسجّل سدادك هنا، والمنظم بيأكده بعد المراجعة. ما بنطلب رقم هاتف ولا صورة إيصال.',
+      amountLabel: 'مبلغ الشير (جنيه)', contribSubmit: 'تسجيل السداد',
+      contribDone: 'تم تسجيل سدادك لشير الجمعة بمبلغ ',
+      contribPending: 'حيظهر في المجموع بعد تأكيد المنظم.',
+      statCollected: 'اتجمع مؤكدًا', statCount: 'مسدد مؤكد', progressPrefix: 'اتجمع ',
+      badgeOpen: 'الجمعة مفتوحة للسداد والحضور', badgeClosed: 'أُغلقت هذه الجمعة',
+      closedMsg: 'أُغلقت هذه الجمعة، فلم يعد السداد متاحًا.',
+      hint: 'تقدر تسدد شيرك وتأكد حضورك من الصفحة دي دون حساب. وللمتابعة الكاملة افتح في تطبيق الكشف أو أدخل كود الانضمام فيه.'
+    },
+    occasion: {
+      label: 'مناسبة', subtitle: 'مناسبة سعيدة عند الأهل، ونشاركهم الفرحة',
+      intro: 'أهلًا بيك في كشف المناسبة. حضورك بيفرّح الأهل، ومساهمتك بتسندهم، وكل مشاركة بتتسجل هنا بوضوح.',
+      rsvpTitle: 'تأكيد حضور المناسبة',
+      rsvpIntro: 'أكّد حضورك دون حساب عشان الأهل يرتبوا الضيافة على العدد الصحيح.',
+      attYes: 'نعم، جاي أبارك', attMaybe: 'لسه ما متأكد', attNo: 'ما بقدر أجي',
+      noteLabel: 'تهنئة أو ملاحظة للمنظم (اختياري)',
+      rsvpYes: 'تم تأكيد حضورك، أهلًا بيك. وصل تأكيدك للمنظم.',
+      contribTitle: 'المساهمة في كشف المناسبة',
+      contribIntro: 'حوّل مساهمتك لحساب الفعالية وسجّلها هنا، والمنظم بيأكدها بعد المراجعة. ما بنطلب رقم هاتف ولا صورة إيصال.',
+      amountLabel: 'مبلغ المساهمة (جنيه)',
+      contribDone: 'تم تسجيل مساهمتك في كشف المناسبة بمبلغ ',
+      contribPending: 'حتظهر في المجموع بعد تأكيد المنظم.',
+      statCount: 'مشارك مؤكد', progressPrefix: 'اتجمع ',
+      hint: 'تقدر تأكد حضورك وتساهم من الصفحة دي دون حساب. وللمتابعة الكاملة افتح في تطبيق الكشف أو أدخل كود الانضمام فيه.'
+    }
+  };
+
+  var CATEGORY_ALIASES = {
+    wedding: 'wedding', birth: 'birth', newborn: 'birth', charity: 'charity',
+    building: 'building', funeral: 'funeral', condolence: 'funeral',
+    medical: 'medical', health: 'medical', education: 'education',
+    trip: 'trip', cleaning: 'cleaning', cleanup: 'cleaning',
+    gathering: 'gathering', occasion: 'occasion'
+  };
+  // كلمات الفئة المخصصة كما في constants/eventCopy.ts بالتطبيق:
+  // الهادئة أولًا حتى لا تتسرب نبرة مرحة إلى عزاء أو علاج.
+  var CATEGORY_KEYWORDS = [
+    ['funeral', ['عزاء', 'وفاة', 'فقيد']],
+    ['medical', ['علاج', 'عملية', 'مستشفى', 'طبي']],
+    ['birth', ['مولود', 'مواليد', 'سماية']],
+    ['gathering', ['جمعة']],
+    ['trip', ['رحلة', 'طلعة']],
+    ['wedding', ['زواج', 'عريس', 'عرس']],
+    ['cleaning', ['نظافة']],
+    ['charity', ['خيري', 'صدقة', 'زكاة']],
+    ['occasion', ['مناسبة', 'مناسبه']]
+  ];
+  var MODES = ['donation', 'attendance', 'tickets', 'share', 'tasks'];
+  var MODE_LABELS = { donation: 'كشف', attendance: 'حدث', tickets: 'فعالية', share: 'جمعة', tasks: 'حملة' };
+
+  function resolveProfile(ev) {
+    var type = String(ev.type || '').trim();
+    var category = String(ev.category || '').trim();
+    var head = type.split(':')[0].trim();
+    var tail = type.indexOf(':') > 0 ? type.slice(type.indexOf(':') + 1).trim() : '';
+    eventMode = MODES.indexOf(head) >= 0 ? head
+      : (ev.has_tickets ? 'tickets' : (ev.has_share ? 'share' : 'donation'));
+
+    var key = CATEGORY_ALIASES[category] || CATEGORY_ALIASES[tail] ||
+      CATEGORY_ALIASES[type] || '';
+    if (!key) {
+      var haystack = category + ' ' + tail + ' ' + type;
+      for (var i = 0; i < CATEGORY_KEYWORDS.length && !key; i++) {
+        var words = CATEGORY_KEYWORDS[i][1];
+        for (var j = 0; j < words.length; j++) {
+          if (haystack.indexOf(words[j]) >= 0) { key = CATEGORY_KEYWORDS[i][0]; break; }
+        }
+      }
+    }
+    if (!key && eventMode === 'share') key = 'gathering';
+    if (!key) key = 'other';
+
+    var p = {};
+    var k;
+    for (k in PROFILE_BASE) p[k] = PROFILE_BASE[k];
+    var over = PROFILES[key] || {};
+    for (k in over) p[k] = over[k];
+    p.key = key;
+    p.icon = ICONS[key] || '';
+    if (!p.label) p.label = MODE_LABELS[eventMode] || 'كشف';
+
+    /* النمط يعدّل الوظيفة دون كسر نبرة الفئة: الشير يحوّل المساهمة
+       إلى سداد (إلا في الهادئ فيبقى مبلغًا ثابتًا مقترحًا)، والحضور
+       يجعل المساهمة اختيارية، والمهام تجعل التأكيد مشاركة. */
+    if (eventMode === 'share' && !p.calm &&
+        (key === 'other' || key === 'trip' || key === 'education' || key === 'cleaning')) {
+      p.contribTitle = 'سداد الشير';
+      p.amountLabel = 'مبلغ الشير (جنيه)';
+      p.contribSubmit = 'تسجيل السداد';
+      p.contribDone = 'تم تسجيل سدادك بمبلغ ';
+      p.contribPending = 'حيظهر في المجموع بعد تأكيد المنظم.';
+      p.statCount = 'مسدد مؤكد';
+    }
+    if (eventMode === 'attendance' && !p.calm && key !== 'charity' && key !== 'building') {
+      p.contribIntro = 'المساهمة اختيارية هنا. ' + p.contribIntro;
+    }
+    if (eventMode === 'tasks' && key === 'other') {
+      p.rsvpTitle = 'تأكيد المشاركة في الحملة';
+      p.attYes = 'نعم، مشارك معاكم';
+      p.rsvpYes = 'تم تأكيد مشاركتك، جزاك الله خيرًا. وصل تأكيدك للمنظم.';
+    }
+    if (!p.calm && key !== 'gathering') {
+      if (eventMode === 'attendance') { p.badgeOpen = 'باب تأكيد الحضور مفتوح'; p.badgeClosed = 'أُغلق هذا الحدث'; }
+      if (eventMode === 'tickets') { p.badgeOpen = 'التذاكر متاحة'; p.badgeClosed = 'أُغلقت هذه الفعالية'; }
+      if (eventMode === 'tasks') { p.badgeOpen = 'الحملة مفتوحة للمشاركة'; p.badgeClosed = 'أُغلقت هذه الحملة'; }
+      if (eventMode === 'share') { p.badgeOpen = 'باب سداد الشير مفتوح'; p.badgeClosed = 'أُغلق باب السداد'; }
+    }
+    p.closureLabel = 'عرض ختم إغلاق ' +
+      (p.calm || key === 'gathering' ? (key === 'gathering' ? 'الجمعة' : 'الكشف')
+        : ({ donation: 'الكشف', attendance: 'الحدث', tickets: 'الفعالية', share: 'الجمعة', tasks: 'الحملة' })[eventMode]);
+
+    /* ترتيب الأقسام: الأهم لهذا النوع أولًا. التذاكر أولًا في نمطها،
+       والسداد أولًا في الشير والخيري والهادئ، والحضور أولًا في
+       المناسبات والرحلات والحملات. */
+    var order;
+    if (eventMode === 'tickets') order = ['ticketsSection', 'rsvpForm', 'contribForm'];
+    else if (eventMode === 'share' || key === 'charity' || key === 'building' ||
+             key === 'funeral' || key === 'medical' || key === 'gathering' ||
+             (eventMode === 'donation' && key === 'other')) {
+      order = ['contribForm', 'rsvpForm', 'ticketsSection'];
+    } else {
+      order = ['rsvpForm', 'contribForm', 'ticketsSection'];
+    }
+    p.order = order;
+    return p;
+  }
+
+  function applyProfile(p, ev) {
+    document.documentElement.setAttribute('data-cat', p.key);
+    if (p.icon) $('logoMark').innerHTML = p.icon;
+    var chip = $('typeChip');
+    chip.textContent = p.label;
+    chip.hidden = false;
+    var sub = $('eventSubtitle');
+    sub.textContent = p.subtitle;
+    sub.hidden = false;
+    var intro = $('eventIntro');
+    intro.textContent = p.intro;
+    intro.hidden = false;
+
+    $('rsvpTitle').textContent = p.rsvpTitle;
+    $('rsvpIntro').textContent = p.rsvpIntro;
+    $('attYes').textContent = p.attYes;
+    $('attMaybe').textContent = p.attMaybe;
+    $('attNo').textContent = p.attNo;
+    $('rsvpGuestsLabel').textContent = p.guestsLabel;
+    $('rsvpNoteLabel').textContent = p.noteLabel;
+    $('rsvpSubmit').textContent = p.rsvpSubmit;
+    $('contribTitle').textContent = p.contribTitle;
+    $('contribIntro').textContent = p.contribIntro;
+    $('cAmountLabel').textContent = p.amountLabel;
+    $('cAnonLabel').textContent = p.anonLabel;
+    $('cSubmit').textContent = p.contribSubmit;
+    $('statCollectedLabel').textContent = p.statCollected;
+    $('statCountLabel').textContent = p.statCount;
+    $('statRemainingLabel').textContent = p.statRemaining;
+    $('hint').textContent = ev.status === 'closed'
+      ? 'أُغلقت هذه الصفحة للمشاركة. لمتابعة التفاصيل افتح في تطبيق الكشف أو أدخل كود الانضمام فيه.'
+      : p.hint;
+
+    var wrap = $('actionSections');
+    p.order.forEach(function (id) { wrap.appendChild($(id)); });
+
+    // شير ثابت: مبلغه ظاهر قبل التحويل، ويبقى قابلًا للتعديل كما كان.
+    var banner = $('shareBanner');
+    if (ev.has_share && Number(ev.share_amount) > 0 && ev.status !== 'closed') {
+      banner.textContent = p.calm
+        ? 'المبلغ الثابت المقترح على كل مشارك: ' + fmtMoney(Number(ev.share_amount)) + '. المساهمة اختيارية، تقبل الله منكم.'
+        : 'الشير على كل مشارك: ' + fmtMoney(Number(ev.share_amount)) + ' — سدّد حصتك وسجّلها هنا، والمنظم بيأكدها.';
+      banner.hidden = false;
+    } else {
+      banner.hidden = true;
+    }
+
+    renderTickets(p, ev);
+  }
+
+  /* التذاكر للعرض فقط هنا: الحجز ورمز الدخول من التطبيق، فلا نخترع
+     شراءً من المتصفح. البيانات كما يرجعها guest_event_view أصلًا. */
+  function renderTickets(p, ev) {
+    var section = $('ticketsSection');
+    var list = $('ticketList');
+    list.textContent = '';
+    var types = Array.isArray(ev.ticket_types) ? ev.ticket_types : [];
+    if (!ev.has_tickets || !types.length || ev.status === 'closed') {
+      section.hidden = true;
+      return;
+    }
+    $('ticketsIntro').textContent = p.calm
+      ? 'أنواع التذاكر وأسعارها موضحة هنا. الحجز يتم من تطبيق الكشف.'
+      : 'دي أنواع التذاكر وأسعارها. حجز التذكرة بيتم من تطبيق الكشف، ورمز الدخول بيصلك بعد الحجز.';
+    types.slice(0, 10).forEach(function (t) {
+      var box = document.createElement('div');
+      box.className = 'ticket';
+      var head = document.createElement('div');
+      head.className = 'ticket-head';
+      var name = document.createElement('span');
+      name.className = 'ticket-name';
+      name.textContent = String(t.name || 'تذكرة').slice(0, 80);
+      var price = document.createElement('span');
+      price.className = 'ticket-price';
+      var amount = Number(t.price) || 0;
+      price.textContent = amount > 0 ? fmtMoney(amount) : 'مجانية';
+      head.appendChild(name);
+      head.appendChild(price);
+      box.appendChild(head);
+      var capacity = Number(t.capacity) || 0;
+      var sold = Number(t.sold) || 0;
+      if (capacity > 0) {
+        var meta = document.createElement('p');
+        meta.className = 'ticket-meta';
+        meta.textContent = sold >= capacity
+          ? 'اكتملت مقاعد هذه التذكرة'
+          : 'باقي ' + fmt(capacity - sold) + ' مقعد من ' + fmt(capacity);
+        box.appendChild(meta);
+      }
+      if (t.description) {
+        var desc = document.createElement('p');
+        desc.className = 'ticket-desc';
+        desc.textContent = String(t.description).slice(0, 300);
+        box.appendChild(desc);
+      }
+      list.appendChild(box);
+    });
+    section.hidden = false;
+  }
+
   /* ── عرض الفعالية ─────────────────────────────────────────────────── */
   function renderEvent(ev) {
     currentEvent = ev;
     if (ev.currency) currency = String(ev.currency).slice(0, 20);
+    profile = resolveProfile(ev);
+    applyProfile(profile, ev);
     if (ev.id && SAFE_ID.test(String(ev.id))) eventId = String(ev.id);
 
     var titleEl = $('eventTitle');
@@ -379,7 +873,7 @@
 
     var closed = ev.status === 'closed';
     var badge = $('statusBadge');
-    badge.textContent = closed ? 'أُغلق هذا الكشف' : 'الكشف مفتوح للمشاركة';
+    badge.textContent = closed ? profile.badgeClosed : profile.badgeOpen;
     badge.className = 'badge' + (closed ? ' closed' : '');
     badge.hidden = false;
 
@@ -390,14 +884,18 @@
     $('statCount').textContent = fmt(totals.confirmed_count ?? ev.confirmed_count);
     $('statRemaining').textContent =
       budget > 0 ? fmtMoney(Math.max(budget - collected, 0)) : '—';
-    $('statsRow').hidden = false;
+    // حدث حضور/مهام/تذاكر بلا هدف ولا مبالغ: ملخص مالي صفري يربك، فيختفي.
+    var hideSummary = budget <= 0 && collected <= 0 &&
+      (eventMode === 'attendance' || eventMode === 'tasks' || eventMode === 'tickets');
+    $('summarySection').hidden = hideSummary;
+    $('statsRow').hidden = hideSummary;
 
     if (budget > 0) {
       var pct = Math.min(100, Math.round(collected / budget * 100));
       $('progressFill').style.width = pct + '%';
       $('progressBar').setAttribute('aria-valuenow', String(pct));
       $('progressText').textContent =
-        'جُمع ' + fmtMoney(collected) + ' من هدف ' + fmtMoney(budget) +
+        profile.progressPrefix + fmtMoney(collected) + ' من هدف ' + fmtMoney(budget) +
         ' (' + fmt(pct) + '٪)';
       $('progressWrap').hidden = false;
     }
@@ -410,8 +908,31 @@
       $('bankName').textContent = (ev.bank_name || firstAcct.bank_name) ? 'البنك: ' + (ev.bank_name || firstAcct.bank_name) : '';
       $('bankAccountName').textContent = (ev.account_name || firstAcct.account_name || firstAcct.accountName || firstAcct.name) ? 'اسم الحساب: ' + (ev.account_name || firstAcct.account_name || firstAcct.accountName || firstAcct.name) : '';
       $('bankAccount').textContent = acctNum ? String(acctNum) : '';
-      var extra = accts.slice(1).map(function(a){ return [a.bank_name||a.bankName,a.account_number||a.accountNumber||a.number,a.account_name||a.accountName||a.name].filter(Boolean).join(' · '); }).filter(Boolean);
-      $('bankNote').textContent = [ev.transfer_note || '', extra.join('\n')].filter(Boolean).join('\n');
+      $('bankNote').textContent = ev.transfer_note || firstAcct.transferNote || firstAcct.transfer_note || '';
+      // حسابات إضافية بنفس ترتيب الأول: الرقم أعلى والاسم أسفله.
+      var extraEl = $('bankExtra');
+      extraEl.textContent = '';
+      accts.slice(1).forEach(function (a) {
+        var num = a.account_number || a.accountNumber || a.number || '';
+        var nm = a.account_name || a.accountName || a.name || '';
+        var bk = a.bank_name || a.bankName || a.customBankName || '';
+        if (!num && !nm && !bk) return;
+        var box = document.createElement('div');
+        box.className = 'bank-extra-acct';
+        if (bk) { var bp = document.createElement('p'); bp.textContent = 'البنك: ' + bk; box.appendChild(bp); }
+        if (num) {
+          var np = document.createElement('p');
+          np.textContent = 'رقم الحساب: ';
+          var ns = document.createElement('span');
+          ns.className = 'acct';
+          ns.setAttribute('dir', 'ltr');
+          ns.textContent = String(num);
+          np.appendChild(ns);
+          box.appendChild(np);
+        }
+        if (nm) { var ap = document.createElement('p'); ap.className = 'acct-name'; ap.textContent = 'اسم الحساب: ' + nm; box.appendChild(ap); }
+        extraEl.appendChild(box);
+      });
       $('copyAccount').hidden = !acctNum;
       $('bankInfo').hidden = false;
     }
@@ -440,6 +961,7 @@
       var link = $('closureLink');
       link.href = 'closure.html?id=' + encodeURIComponent(eventId) +
         (code ? '&code=' + encodeURIComponent(code) : '');
+      link.textContent = profile.closureLabel;
       link.hidden = false;
     }
     updateOpenApp();
@@ -551,20 +1073,19 @@
       if (errorKind(data)) {
         setMsg($('rsvpMsg'),
           errorKind(data) === 'closed'
-            ? 'أُغلقت هذه الفعالية، فلم يعد تأكيد الحضور متاحًا.'
+            ? profile.closedMsg
             : 'تعذّر تسجيل التأكيد. تأكد من الرابط أو الكود وحاول مرة أخرى.',
           'error');
         return;
       }
       rsvpRequestId = rotateId(rsvpKey);
       setMsg($('rsvpMsg'),
-        (!attending || attending.value === 'yes')
-          ? 'تم تأكيد حضورك، أهلًا بك. وصل تأكيدك إلى المنظم.'
-          : 'تم تسجيل اعتذارك، شكرًا لإخبار المنظم.',
+        (!attending || attending.value === 'yes') ? profile.rsvpYes
+          : (attending.value === 'maybe' ? profile.rsvpMaybe : profile.rsvpNo),
         'ok');
     }).catch(function (err) {
       btn.disabled = false;
-      setMsg($('rsvpMsg'), err && err.data && err.data.code === '42501' ? 'أُغلقت هذه الفعالية، فلم يعد تأكيد الحضور متاحًا.' : friendlyError(err), 'error');
+      setMsg($('rsvpMsg'), err && err.data && err.data.code === '42501' ? profile.closedMsg : friendlyError(err), 'error');
     });
   });
 
@@ -613,7 +1134,7 @@
       if (errorKind(data)) {
         setMsg($('cMsg'),
           errorKind(data) === 'closed'
-            ? 'أُغلق هذا الكشف، فلم تعد المساهمة متاحة.'
+            ? profile.closedMsg
             : 'تعذّر تسجيل المساهمة. تأكد من الرابط أو الكود وحاول مرة أخرى.',
           'error');
         return;
@@ -625,12 +1146,12 @@
       setMsg($('cMsg'),
         (data && data.duplicate
           ? 'مساهمتك مسجلة من قبل، لم نكررها. '
-          : 'تم تسجيل مساهمتك بمبلغ ' + fmtMoney(amount) + '. ') +
-        'ستظهر في المجموع بعد تأكيد المنظم.' + (ref ? ' اكتب مرجع التحويل في ملاحظة التحويل: ' + ref + '.' : '') + (thanks ? ' ' + thanks : ''),
+          : profile.contribDone + fmtMoney(amount) + '. ') +
+        profile.contribPending + (ref ? ' اكتب مرجع التحويل في ملاحظة التحويل: ' + ref + '.' : '') + (thanks ? ' ' + thanks : ''),
         'ok');
     }).catch(function (err) {
       btn.disabled = false;
-      setMsg($('cMsg'), err && err.data && err.data.code === '42501' ? 'أُغلق هذا الكشف، فلم تعد المساهمة متاحة.' : friendlyError(err), 'error');
+      setMsg($('cMsg'), err && err.data && err.data.code === '42501' ? profile.closedMsg : friendlyError(err), 'error');
     });
   });
 
