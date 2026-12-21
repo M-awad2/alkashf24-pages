@@ -233,7 +233,7 @@
   var SAFE_ID = /^[A-Za-z0-9_-]{1,128}$/;
   var params = new URLSearchParams(window.location.search);
   var eventId = (params.get('id') || '').trim();
-  var code = (params.get('code') || '').trim().slice(0, 32);
+  var code = (params.get('code') || '').replace(/[^A-Za-z0-9]/g, '').toUpperCase().replace(/O/g, '0').replace(/[IL]/g, '1').slice(0, 16);
   var titleParam = (params.get('title') || '').trim().slice(0, 120);
   if (eventId && !SAFE_ID.test(eventId)) eventId = '';
 
@@ -403,14 +403,14 @@
     }
 
     // بيانات التحويل التي نشرها المنظم لاستقبال المساهمات فقط.
-    var accts = Array.isArray(ev.bank_accounts) ? ev.bank_accounts : [];
+    var accts = Array.isArray(ev.bank_accounts || ev.bankAccounts) ? (ev.bank_accounts || ev.bankAccounts) : [];
     var firstAcct = accts[0] || {};
-    var acctNum = ev.account_number || firstAcct.account_number || firstAcct.number || '';
+    var acctNum = ev.account_number || firstAcct.account_number || firstAcct.accountNumber || firstAcct.number || '';
     if (acctNum || ev.bank_name || accts.length) {
       $('bankName').textContent = (ev.bank_name || firstAcct.bank_name) ? 'البنك: ' + (ev.bank_name || firstAcct.bank_name) : '';
-      $('bankAccountName').textContent = (ev.account_name || firstAcct.account_name || firstAcct.name) ? 'اسم الحساب: ' + (ev.account_name || firstAcct.account_name || firstAcct.name) : '';
+      $('bankAccountName').textContent = (ev.account_name || firstAcct.account_name || firstAcct.accountName || firstAcct.name) ? 'اسم الحساب: ' + (ev.account_name || firstAcct.account_name || firstAcct.accountName || firstAcct.name) : '';
       $('bankAccount').textContent = acctNum ? String(acctNum) : '';
-      var extra = accts.slice(1).map(function(a){ return [a.bank_name,a.account_name||a.name,a.account_number||a.number].filter(Boolean).join(' · '); }).filter(Boolean);
+      var extra = accts.slice(1).map(function(a){ return [a.bank_name||a.bankName,a.account_name||a.accountName||a.name,a.account_number||a.accountNumber||a.number].filter(Boolean).join(' · '); }).filter(Boolean);
       $('bankNote').textContent = [ev.transfer_note || '', extra.join('\n')].filter(Boolean).join('\n');
       $('copyAccount').hidden = !acctNum;
       $('bankInfo').hidden = false;
@@ -453,6 +453,19 @@
   }
 
   function loadEvent() {
+    if (!eventId && code) {
+      show($('loading'), true);
+      rpc('resolve_guest_code', { p_code: code }).then(function (id) {
+        eventId = typeof id === 'string' ? id : '';
+        if (!eventId) throw new Error('not_found');
+        updateOpenApp();
+        loadEvent();
+      }).catch(function (err) {
+        show($('loading'), false);
+        setMsg($('error'), 'الكود غير صحيح. تأكد منه وحاول مرة أخرى.', 'error');
+      });
+      return;
+    }
     show($('loading'), true);
     show($('error'), false);
     rpc('guest_event_view', {

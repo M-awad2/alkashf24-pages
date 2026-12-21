@@ -48,7 +48,7 @@
 
     <form id="codeForm">
       <label for="codeInput">كود الانضمام</label>
-      <input type="text" id="codeInput" dir="ltr" autocomplete="off" autocapitalize="characters" maxlength="32" placeholder="ABCD1234" required>
+      <input type="text" id="codeInput" dir="ltr" autocomplete="off" autocapitalize="characters" maxlength="17" placeholder="ABCD-EFGH-JKMN" required>
       <button class="btn btn-primary" type="submit">عرض الفعالية</button>
       <div class="msg error" id="error" role="alert" hidden></div>
     </form>
@@ -74,14 +74,14 @@
   // صفحة دخول فقط: تتحقق من شكل الكود ثم تنقل إلى event.html?code=…
   // حيث يتحقق الخادم (guest_event_view) من الكود فعليًا. لا تُحفظ
   // أي بيانات هنا ولا تُرسل إلى أي جهة.
-  var CODE_SHAPE = /^[A-Za-z0-9_-]{4,32}$/;
+  var CODE_SHAPE = /^[A-Za-z0-9-]{8,17}$/;
 
   document.getElementById('codeForm').addEventListener('submit', function (e) {
     e.preventDefault();
     var input = document.getElementById('codeInput');
     var errorBox = document.getElementById('error');
-    var code = input.value.trim().replace(/\s+/g, '');
-    if (!CODE_SHAPE.test(code)) {
+    var code = input.value.trim().replace(/[^A-Za-z0-9]/g, '').toUpperCase().replace(/O/g,'0').replace(/[IL]/g,'1');
+    if (code.length !== 8 && code.length !== 12) {
       errorBox.textContent = 'الكود غير مكتمل. انسخه كما أرسله المنظم تمامًا، دون مسافات.';
       errorBox.hidden = false;
       input.focus();
