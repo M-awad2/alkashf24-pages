@@ -145,6 +145,7 @@
       <div class="stat"><b id="statCount">—</b><span id="statCountLabel">مساهم مؤكد</span></div>
       <div class="stat"><b id="statRemaining">—</b><span id="statRemainingLabel">المتبقي للهدف</span></div>
     </div>
+    <p class="msg info" id="sealStatus" hidden></p>
     </div>
 
     <p class="msg info" id="loading" hidden>جارٍ تحميل تفاصيل الفعالية…</p>
@@ -843,6 +844,24 @@
   }
 
   /* ── عرض الفعالية ─────────────────────────────────────────────────── */
+
+  // ختم المستفيد: حالة صادقة، لا ادعاء استلام قبل تأكيد المستفيد نفسه.
+  function sealLine(seal) {
+    if (!seal || !seal.status) return '';
+    var who = seal.beneficiary_label ? String(seal.beneficiary_label).slice(0, 80) : '';
+    if (seal.status === 'confirmed') {
+      var by = seal.confirmed_label ? String(seal.confirmed_label).slice(0, 80) : who;
+      return by ? 'ختم المستفيد: أكّد ' + by + ' الاستلام بنفسه.'
+                : 'ختم المستفيد: أكّد المستفيد الاستلام بنفسه.';
+    }
+    if (seal.status === 'pending') {
+      return who ? 'بانتظار ختم المستفيد (' + who + ') — لم يؤكد الاستلام بعد.'
+                 : 'بانتظار ختم المستفيد — لم يؤكد الاستلام بعد.';
+    }
+    if (seal.status === 'expired') return 'انتهت صلاحية رابط ختم المستفيد دون تأكيد — لم يؤكد الاستلام بعد.';
+    return 'أُلغي رابط ختم المستفيد — لم يؤكد الاستلام بعد.';
+  }
+
   function renderEvent(ev) {
     currentEvent = ev;
     if (ev.currency) currency = String(ev.currency).slice(0, 20);
@@ -889,6 +908,11 @@
       (eventMode === 'attendance' || eventMode === 'tasks' || eventMode === 'tickets');
     $('summarySection').hidden = hideSummary;
     $('statsRow').hidden = hideSummary;
+    var sealText = sealLine(ev.beneficiary_seal);
+    var sealEl = $('sealStatus');
+    sealEl.textContent = sealText;
+    sealEl.className = 'msg ' + (ev.beneficiary_seal && ev.beneficiary_seal.status === 'confirmed' ? 'ok' : 'info');
+    sealEl.hidden = !sealText;
 
     if (budget > 0) {
       var pct = Math.min(100, Math.round(collected / budget * 100));

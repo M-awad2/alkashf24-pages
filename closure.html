@@ -194,6 +194,24 @@
     return window.location.href.split('#')[0];
   }
 
+
+  // ختم المستفيد: حالة صادقة، لا ادعاء استلام قبل تأكيد المستفيد نفسه.
+  function sealLine(seal) {
+    if (!seal || !seal.status) return '';
+    var who = seal.beneficiary_label ? String(seal.beneficiary_label).slice(0, 80) : '';
+    if (seal.status === 'confirmed') {
+      var by = seal.confirmed_label ? String(seal.confirmed_label).slice(0, 80) : who;
+      return by ? 'ختم المستفيد: أكّد ' + by + ' الاستلام بنفسه.'
+                : 'ختم المستفيد: أكّد المستفيد الاستلام بنفسه.';
+    }
+    if (seal.status === 'pending') {
+      return who ? 'بانتظار ختم المستفيد (' + who + ') — لم يؤكد الاستلام بعد.'
+                 : 'بانتظار ختم المستفيد — لم يؤكد الاستلام بعد.';
+    }
+    if (seal.status === 'expired') return 'انتهت صلاحية رابط ختم المستفيد دون تأكيد — لم يؤكد الاستلام بعد.';
+    return 'أُلغي رابط ختم المستفيد — لم يؤكد الاستلام بعد.';
+  }
+
   function render(data) {
     if (data.currency) currency = String(data.currency).slice(0, 20);
     if (data.id && SAFE_ID.test(String(data.id))) eventId = String(data.id);
@@ -231,6 +249,8 @@
     if (Number(data.budget) > 0) {
       addRow(summary, 'هدف الكشف', fmtMoney(data.budget));
     }
+    var sealText = sealLine(data.beneficiary_seal);
+    if (sealText) addRow(summary, 'ختم المستفيد', sealText.replace(/^ختم المستفيد: /, ''));
 
     var expenses = Array.isArray(data.expenses) ? data.expenses : [];
     var expenseRows = $('expenseRows');
@@ -251,8 +271,10 @@
       'صُرف مؤكدًا: ' + fmtMoney(spent),
       'المتبقي: ' + fmtMoney(remaining),
       'عدد المساهمين المؤكدين: ' + fmt(data.confirmed_count),
+      sealText,
       'التفاصيل الموثقة: ' + closureUrl()
     ];
+    lines = lines.filter(function (l) { return l; });
     var wa = $('shareWhatsapp');
     wa.href = 'https://wa.me/?text=' + encodeURIComponent(lines.join('\n'));
     wa.hidden = false;
