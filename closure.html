@@ -102,6 +102,7 @@
       <button class="btn btn-secondary" type="button" id="copyLink" hidden>نسخ رابط الإغلاق</button>
       <div class="msg ok" id="copyMsg" role="status" hidden></div>
       <button class="btn btn-secondary" type="button" id="printBtn" hidden>طباعة أو حفظ PDF</button>
+      <a class="btn btn-primary" id="createApp" href="#" hidden>عندك مناسبة؟ أنشئ كشفك بقالب مشابه</a>
       <a class="btn btn-secondary" id="eventLink" href="#" hidden>صفحة الفعالية</a>
       <a class="btn btn-primary" id="openApp" href="#" hidden>افتح في تطبيق الكشف</a>
       <!--
@@ -189,6 +190,23 @@
     list.appendChild(li);
   }
 
+  function createTemplateId(data) {
+    var type = String((data && data.type) || '');
+    var category = String((data && data.category) || '');
+    var hay = type + ' ' + category;
+    if (/funeral|عزاء|وفاة/.test(hay)) return 'funeral';
+    if (/medical|علاج|طبي/.test(hay)) return 'medical';
+    if (/^tickets/.test(type)) return 'tickets';
+    if (/^tasks/.test(type)) return /cleaning|نظافة/.test(hay) ? 'cleaning' : 'tasks';
+    if (/^share/.test(type) || /جمعة/.test(hay)) return 'jamaa';
+    if (/trip|رحلة|طلعة/.test(hay)) return 'trip';
+    if (/wedding|زواج|عرس/.test(hay)) return 'wedding';
+    if (/birth|مولود|سماية/.test(hay)) return 'baby';
+    if (/cleaning|نظافة/.test(hay)) return 'cleaning';
+    if (/charity|building|خيري|صدقة|بناء/.test(hay)) return 'charity';
+    return 'occasion';
+  }
+
   function closureUrl() {
     // رابط المشاركة هو رابط الصفحة الحالي نفسه (بالمعرّف والكود إن وُجدا).
     return window.location.href.split('#')[0];
@@ -272,12 +290,16 @@
       'المتبقي: ' + fmtMoney(remaining),
       'عدد المساهمين المؤكدين: ' + fmt(data.confirmed_count),
       sealText,
-      'التفاصيل الموثقة: ' + closureUrl()
+      'التفاصيل الموثقة: ' + closureUrl(),
+      'عندك مناسبة أو جمعة أو حملة؟ أنشئ كشفك بقالب مشابه من صفحة الإغلاق نفسها.'
     ];
     lines = lines.filter(function (l) { return l; });
     var wa = $('shareWhatsapp');
     wa.href = 'https://wa.me/?text=' + encodeURIComponent(lines.join('\n'));
     wa.hidden = false;
+    var createBtn = $('createApp');
+    createBtn.href = 'alkashf24://create?template=' + createTemplateId(data);
+    createBtn.hidden = false;
     $('copyLink').hidden = false;
     $('printBtn').hidden = false;
     $('shareNote').hidden = !code;

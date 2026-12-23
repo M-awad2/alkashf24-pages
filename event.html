@@ -221,6 +221,14 @@
     </form>
     </div>
 
+    <!-- أنشئ كشفك: تحويل الضيف إلى قائد بقالب مشابه، يظهر بعد نجاحه أو الإغلاق -->
+    <section class="section" id="createCard" hidden>
+      <h2>عندك مناسبة أو جمعة أو حملة؟</h2>
+      <p class="event-meta">أنشئ كشفك بقالب مشابه لهذه الفعالية وشاركه مع أهلك في واتساب، وكل مساهمة تتسجل بشفافية دون أن يحتجز التطبيق مالًا.</p>
+      <a class="btn btn-primary" id="createApp" href="#">أنشئ كشفك في التطبيق</a>
+      <p class="event-meta">إن لم يكن التطبيق عندك بعد، فزر التحميل أسفل الصفحة.</p>
+    </section>
+
     <a class="btn btn-secondary" id="closureLink" href="#" hidden>عرض ختم إغلاق الكشف</a>
     <a class="btn btn-primary" id="openApp" href="#" hidden>افتح في تطبيق الكشف</a>
     <!--
@@ -998,6 +1006,26 @@
     btn.hidden = false;
   }
 
+  /* قالب إنشاء مشابه لنوع هذه الفعالية (نفس خريطة التطبيق). */
+  function createTemplateId() {
+    var byKey = {
+      trip: 'trip', wedding: 'wedding', funeral: 'funeral',
+      gathering: 'jamaa', cleaning: 'cleaning', birth: 'baby',
+      charity: 'charity', medical: 'medical', building: 'charity',
+      occasion: 'occasion', education: 'occasion', other: 'occasion'
+    };
+    if (eventMode === 'tickets') return 'tickets';
+    if (eventMode === 'tasks') return profile && profile.key === 'cleaning' ? 'cleaning' : 'tasks';
+    if (eventMode === 'share') return 'jamaa';
+    return byKey[profile ? profile.key : 'other'] || 'occasion';
+  }
+  function showCreateCard() {
+    var card = $('createCard');
+    if (!card) return;
+    $('createApp').href = 'alkashf24://create?template=' + createTemplateId();
+    card.hidden = false;
+  }
+
   function loadEvent() {
     if (!eventId && code) {
       show($('loading'), true);
@@ -1103,6 +1131,7 @@
         return;
       }
       rsvpRequestId = rotateId(rsvpKey);
+      showCreateCard();
       setMsg($('rsvpMsg'),
         (!attending || attending.value === 'yes') ? profile.rsvpYes
           : (attending.value === 'maybe' ? profile.rsvpMaybe : profile.rsvpNo),
@@ -1164,6 +1193,7 @@
         return;
       }
       contribRequestId = rotateId(contribKey);
+      showCreateCard();
       var ref = data && data.transfer_reference ? String(data.transfer_reference) : '';
       var thanks = currentEvent && currentEvent.thank_message
         ? String(currentEvent.thank_message).slice(0, 200) : '';
