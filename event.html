@@ -119,10 +119,15 @@
   }
   @media (min-width:700px){main{max-width:560px}}
   @media (prefers-reduced-motion:reduce){.progress-fill{transition:none}}
+  /* خط كبير: تكبير متناسب للصفحة كلها بلا قصّ أفقي */
+  body.large-text main{zoom:1.18}
+  .large-text-btn{display:block;margin:0 auto 14px;padding:10px 22px;min-height:44px;border-radius:999px;border:1.5px solid var(--border);background:#fff;color:var(--deep);font-family:inherit;font-size:15px;font-weight:800;cursor:pointer}
+  body.large-text .large-text-btn{background:var(--green);color:#fff;border-color:var(--green)}
 </style>
 </head>
 <body>
 <main>
+  <button type="button" class="large-text-btn no-print" id="largeTextBtn" aria-pressed="false">خط كبير</button>
   <div class="card">
     <div class="head">
       <div class="logo" id="logoMark" aria-hidden="true">ك</div>
@@ -1291,6 +1296,21 @@
   // ملاحظة: أُزيل الفتح التلقائي للتطبيق عند تحميل الصفحة؛ رابط الضيف
   // يجب أن يعرض الفعالية ويسمح بالتأكيد والمساهمة دون حساب، وزر
   // «افتح في تطبيق الكشف» يبقى متاحًا لمن يريده.
+})();
+</script>
+<script>
+(function(){
+  var btn=document.getElementById('largeTextBtn');
+  function apply(on){
+    document.body.classList.toggle('large-text',on);
+    btn.setAttribute('aria-pressed',on?'true':'false');
+  }
+  try{apply(localStorage.getItem('kashf_large_text')==='1');}catch(e){}
+  btn.addEventListener('click',function(){
+    var on=!document.body.classList.contains('large-text');
+    apply(on);
+    try{localStorage.setItem('kashf_large_text',on?'1':'0');}catch(e){}
+  });
 })();
 </script>
 </body>
