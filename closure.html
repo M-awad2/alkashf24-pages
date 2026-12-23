@@ -48,6 +48,15 @@
   .msg.error{background:var(--red-bg);border:1px solid #FECACA;color:var(--red)}
   .msg.ok{background:var(--ok-bg);border:1px solid #A7F3D0;color:var(--deep)}
   .msg.info{background:var(--sand);border:1px solid #EAD9AE;color:#7A5A12}
+
+  .trust{margin-top:14px;border:1px solid var(--border);border-radius:14px;padding:12px;background:#fff}
+  .trust h2{font-size:14px;margin:0 0 10px}
+  .trust-row{display:flex;gap:8px}
+  .vertex{flex:1;border-radius:12px;padding:10px 6px;text-align:center;background:var(--bg)}
+  .vertex b{display:block;font-size:14px}
+  .vertex span{font-size:12px;color:var(--muted);line-height:1.6;display:block}
+  .vertex.done{background:var(--ok-bg)} .vertex.done b{color:var(--deep)}
+  .vertex.waiting b{color:var(--muted)}
   footer{text-align:center;color:var(--muted);font-size:13px;margin-top:22px}
   footer a{color:var(--green)}
   [hidden]{display:none!important}
@@ -89,6 +98,11 @@
           <div class="stat"><b id="totalRemaining">—</b><span>المتبقي</span></div>
         </div>
         <ul class="rows" id="summaryRows"></ul>
+      </div>
+
+      <div class="trust" id="trustTriangle" hidden>
+        <h2>مثلث الثقة</h2>
+        <div class="trust-row" id="trustRow"></div>
       </div>
 
       <div class="section" id="expensesSection" hidden>
@@ -230,6 +244,35 @@
     return 'أُلغي رابط ختم المستفيد — لم يؤكد الاستلام بعد.';
   }
 
+
+  // مثلث الثقة عند الإغلاق: مساهمون · قائد · مستفيد بحالات صادقة.
+  function renderTrust(data) {
+    var confirmed = Number(data.confirmed_count) || 0;
+    var pending = Number(data.pending_count) || 0;
+    var seal = data.beneficiary_seal;
+    var vertices = [
+      { label: 'المساهمون', done: confirmed > 0,
+        detail: confirmed > 0 ? fmt(confirmed) + ' مساهمة مؤكدة'
+          : pending > 0 ? 'مساهمات بقيت قيد المراجعة' : 'لا مساهمات مؤكدة' },
+      { label: 'القائد', done: true, detail: 'أغلق الكشف ونشر ملخصه' },
+      { label: 'المستفيد', done: !!(seal && seal.status === 'confirmed'),
+        detail: seal && seal.status === 'confirmed' ? 'أكّد الاستلام بنفسه'
+          : seal && seal.status === 'pending' ? 'بانتظار تأكيد الاستلام'
+          : seal && seal.status ? 'انتهى أو أُلغي رابط الختم دون تأكيد'
+          : 'لم يُنشأ رابط ختم بعد' }
+    ];
+    var row = $('trustRow'); row.textContent = '';
+    vertices.forEach(function (v) {
+      var box = document.createElement('div');
+      box.className = 'vertex ' + (v.done ? 'done' : 'waiting');
+      var b = document.createElement('b');
+      b.textContent = v.label + ' ' + (v.done ? '✓' : '…');
+      var span = document.createElement('span'); span.textContent = v.detail;
+      box.appendChild(b); box.appendChild(span); row.appendChild(box);
+    });
+    $('trustTriangle').hidden = false;
+  }
+
   function render(data) {
     if (data.currency) currency = String(data.currency).slice(0, 20);
     if (data.id && SAFE_ID.test(String(data.id))) eventId = String(data.id);
@@ -280,6 +323,7 @@
     });
     $('expensesSection').hidden = !expenseRows.children.length;
 
+    renderTrust(data);
     $('closureBody').hidden = false;
 
     // نص مشاركة واتساب: نفس روح ملخص الشفافية العام، بلا أسماء.
@@ -290,6 +334,7 @@
       'المتبقي: ' + fmtMoney(remaining),
       'عدد المساهمين المؤكدين: ' + fmt(data.confirmed_count),
       sealText,
+      'مثلث الثقة: المساهمون ' + (Number(data.confirmed_count) > 0 ? '✓' : '…') + ' · القائد ✓ · المستفيد ' + (data.beneficiary_seal && data.beneficiary_seal.status === 'confirmed' ? '✓' : '…'),
       'التفاصيل الموثقة: ' + closureUrl(),
       'عندك مناسبة أو جمعة أو حملة؟ أنشئ كشفك بقالب مشابه من صفحة الإغلاق نفسها.'
     ];
