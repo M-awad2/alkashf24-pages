@@ -162,6 +162,7 @@
       <div class="stat"><b id="statRemaining">—</b><span id="statRemainingLabel">المتبقي للهدف</span></div>
     </div>
     <p class="msg info" id="sealStatus" hidden></p>
+    <p class="msg info" id="contractStatus" hidden></p>
     <div class="trust" id="trustTriangle" hidden>
       <h2>مثلث الثقة</h2>
       <div class="trust-row" id="trustRow"></div>
@@ -947,6 +948,28 @@
   }
 
 
+
+  // عقد نهاية الكشف المعلن من البداية (50).
+  function contractLine(ev) {
+    var surplus = {
+      beneficiary: 'الفائض يُسلَّم للمستفيد',
+      return: 'الفائض يُرد للمساهمين',
+      next_occasion: 'الفائض يُرحَّل للمناسبة التالية',
+      charity: 'الفائض يُتصدَّق به'
+    };
+    var parts = [];
+    if (ev.collection_closes_at) {
+      var closes = new Date(ev.collection_closes_at);
+      if (!isNaN(closes.getTime())) {
+        parts.push((closes.getTime() <= Date.now()
+          ? 'أُغلق الجمع في ' : 'الجمع مفتوح حتى ') + fmtDate(ev.collection_closes_at));
+      }
+    }
+    if (surplus[ev.surplus_policy]) parts.push(surplus[ev.surplus_policy]);
+    if (ev.cash_only) parts.push('الدفع نقدي فقط');
+    return parts.length ? 'عقد نهاية الكشف: ' + parts.join(' · ') : '';
+  }
+
   // مثلث الثقة: مساهمون · قائد · مستفيد، كل رأس بحالته الصادقة.
   function renderTrust(ev, closed) {
     var totals = ev.totals || {};
@@ -1030,6 +1053,11 @@
     sealEl.textContent = sealText;
     sealEl.className = 'msg ' + (ev.beneficiary_seal && ev.beneficiary_seal.status === 'confirmed' ? 'ok' : 'info');
     sealEl.hidden = !sealText;
+    var contractText = contractLine(ev);
+    var contractEl = $('contractStatus');
+    contractEl.textContent = contractText;
+    contractEl.hidden = !contractText;
+    if (ev.cash_only) { $('cMethod').value = 'cash'; $('cMethod').disabled = true; }
     if (!hideSummary) renderTrust(ev, closed);
     else $('trustTriangle').hidden = true;
 
@@ -1099,7 +1127,7 @@
     }
 
     $('rsvpForm').hidden = closed;
-    $('contribForm').hidden = closed;
+    $('contribForm').hidden = closed || ev.can_contribute === false;
     if (closed) {
       var link = $('closureLink');
       link.href = 'closure.html?id=' + encodeURIComponent(eventId) +

@@ -250,6 +250,28 @@
   }
 
 
+
+  // عقد نهاية الكشف المعلن من البداية (50).
+  function contractLine(ev) {
+    var surplus = {
+      beneficiary: 'الفائض يُسلَّم للمستفيد',
+      return: 'الفائض يُرد للمساهمين',
+      next_occasion: 'الفائض يُرحَّل للمناسبة التالية',
+      charity: 'الفائض يُتصدَّق به'
+    };
+    var parts = [];
+    if (ev.collection_closes_at) {
+      var closes = new Date(ev.collection_closes_at);
+      if (!isNaN(closes.getTime())) {
+        parts.push((closes.getTime() <= Date.now()
+          ? 'أُغلق الجمع في ' : 'الجمع مفتوح حتى ') + fmtDate(ev.collection_closes_at));
+      }
+    }
+    if (surplus[ev.surplus_policy]) parts.push(surplus[ev.surplus_policy]);
+    if (ev.cash_only) parts.push('الدفع نقدي فقط');
+    return parts.length ? 'عقد نهاية الكشف: ' + parts.join(' · ') : '';
+  }
+
   // مثلث الثقة عند الإغلاق: مساهمون · قائد · مستفيد بحالات صادقة.
   function renderTrust(data) {
     var confirmed = Number(data.confirmed_count) || 0;
@@ -317,6 +339,8 @@
     }
     var sealText = sealLine(data.beneficiary_seal);
     if (sealText) addRow(summary, 'ختم المستفيد', sealText.replace(/^ختم المستفيد: /, ''));
+    var contractText = contractLine(data);
+    if (contractText) addRow(summary, 'عقد نهاية الكشف', contractText.replace(/^عقد نهاية الكشف: /, ''));
 
     var expenses = Array.isArray(data.expenses) ? data.expenses : [];
     var expenseRows = $('expenseRows');
@@ -339,6 +363,7 @@
       'المتبقي: ' + fmtMoney(remaining),
       'عدد المساهمين المؤكدين: ' + fmt(data.confirmed_count),
       sealText,
+      contractText,
       'مثلث الثقة: المساهمون ' + (Number(data.confirmed_count) > 0 ? '✓' : '…') + ' · القائد ✓ · المستفيد ' + (data.beneficiary_seal && data.beneficiary_seal.status === 'confirmed' ? '✓' : '…'),
       'التفاصيل الموثقة: ' + closureUrl(),
       'عندك مناسبة أو جمعة أو حملة؟ أنشئ كشفك بقالب مشابه من صفحة الإغلاق نفسها.'
