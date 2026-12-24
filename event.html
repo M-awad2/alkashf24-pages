@@ -94,6 +94,8 @@
   .type-chip{display:inline-block;background:var(--sand);color:var(--deep);border:1px solid var(--gold);border-radius:999px;padding:2px 16px;font-size:13px;font-weight:800;margin-top:10px}
   .subtitle{color:var(--deep);font-size:15px;font-weight:700;margin:8px 0 2px}
   .intro{font-size:15px;margin:14px 0 0;color:var(--ink)}
+  .claim-box{background:var(--sand);border:1px dashed var(--gold);border-radius:14px;padding:14px;margin-top:14px;font-size:14px}
+  .claim-box .claim-code{font-weight:900;letter-spacing:2px;font-size:18px;text-align:center;margin:8px 0}
   .share-banner{background:var(--sand);border:1px solid var(--gold);border-radius:14px;padding:12px 14px;margin-top:14px;font-size:14px;font-weight:700;color:var(--deep)}
   .bank-extra-acct{border-top:1px dashed var(--gold);margin-top:12px;padding-top:10px}
   .bank .acct-name{color:var(--ink)}
@@ -236,6 +238,12 @@
       <textarea id="cNote" maxlength="280"></textarea>
       <button class="btn btn-primary" type="submit" id="cSubmit">تسجيل المساهمة</button>
       <div class="msg" id="cMsg" role="status" hidden></div>
+      <!-- استلم دفترك: رمز سري يربط مساهمة الضيف المؤكدة بحسابه بعد التسجيل -->
+      <div class="claim-box" id="claimBox" hidden>
+        <p><strong>استلم دفترك:</strong> احفظ رمز الاستلام هذا عندك. بعد تأكيد القائد لمساهمتك، سجّل في التطبيق وأدخله في «كشف الردّ» فتُربط مساهمتك بحسابك. لا تشاركه مع أحد؛ من يملكه يستطيع ربط المساهمة بحسابه.</p>
+        <p class="claim-code" id="claimCode" dir="ltr"></p>
+        <button class="btn btn-secondary" type="button" id="copyClaim">نسخ رمز الاستلام</button>
+      </div>
     </form>
     </div>
 
@@ -398,6 +406,56 @@
     return 'fp-' + (h >>> 0).toString(36);
   }
   var visitorToken = storedId('kashf_guest_visitor') + ':' + fingerprint();
+
+  /* ── استلم دفترك: رمز مطالبة سري لمساهمة الضيف ──
+     يُولّد في المتصفح ويُحفظ مع مفتاح عدم التكرار نفسه، ولا يصل
+     الخادم إلا بصمته sha256. يظهر للضيف مرة بعد النجاح ليحفظه. */
+  var claimKey = 'kashf_guest_claim_' + scopeKey;
+  function storedClaimCode() {
+    try {
+      var existing = window.localStorage.getItem(claimKey);
+      if (existing && /^[0-9A-F]{20}$/.test(existing)) return existing;
+    } catch (e) {}
+    var code = '';
+    if (window.crypto && window.crypto.getRandomValues) {
+      var bytes = new Uint8Array(10);
+      window.crypto.getRandomValues(bytes);
+      code = Array.prototype.map.call(bytes, function (b) {
+        return ('0' + b.toString(16)).slice(-2);
+      }).join('').toUpperCase();
+    }
+    if (code) {
+      try { window.localStorage.setItem(claimKey, code); } catch (e) {}
+    }
+    return code;
+  }
+  function claimCodeHash(code) {
+    if (!code || !window.crypto || !window.crypto.subtle) {
+      return Promise.resolve(null);
+    }
+    var data = new TextEncoder().encode(code);
+    return window.crypto.subtle.digest('SHA-256', data).then(function (buf) {
+      return Array.prototype.map.call(new Uint8Array(buf), function (b) {
+        return ('0' + b.toString(16)).slice(-2);
+      }).join('');
+    }).catch(function () { return null; });
+  }
+  function formatClaimCode(code) {
+    return code.replace(/(.{4})(?=.)/g, '$1-');
+  }
+  function showClaimBox(code) {
+    if (!code) return;
+    $('claimCode').textContent = formatClaimCode(code);
+    $('claimBox').hidden = false;
+  }
+  $('copyClaim').addEventListener('click', function () {
+    var text = $('claimCode').textContent.trim();
+    if (!text) return;
+    function done() { $('copyClaim').textContent = 'تم النسخ'; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () {});
+    }
+  });
 
   function rpc(name, payload) {
     var controller = window.AbortController ? new AbortController() : null;
@@ -1225,7 +1283,9 @@
     var btn = $('cSubmit');
     btn.disabled = true;
     setMsg($('cMsg'), 'جارٍ التسجيل…', 'info');
-    rpc('guest_contribute', {
+    var claimCodeUsed = storedClaimCode();
+    claimCodeHash(claimCodeUsed).then(function (claimHash) {
+    return rpc('guest_contribute', {
       p_event_id: eventId || null,
       p_join_code: code || null,
       p_name: name,
@@ -1234,7 +1294,9 @@
       p_is_anonymous: anonymous,
       p_note: $('cNote').value.trim().slice(0, 280) || null,
       p_client_request_id: contribRequestId,
-      p_visitor_token: visitorToken
+      p_visitor_token: visitorToken,
+      p_claim_token_hash: claimHash
+    });
     }).then(function (data) {
       btn.disabled = false;
       if (errorKind(data)) {
@@ -1246,6 +1308,8 @@
         return;
       }
       contribRequestId = rotateId(contribKey);
+      if (data && data.claimable) showClaimBox(claimCodeUsed);
+      try { window.localStorage.removeItem(claimKey); } catch (e) {}
       showCreateCard();
       var ref = data && data.transfer_reference ? String(data.transfer_reference) : '';
       var thanks = currentEvent && currentEvent.thank_message
