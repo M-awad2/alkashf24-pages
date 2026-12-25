@@ -163,6 +163,7 @@
     </div>
     <p class="msg info" id="sealStatus" hidden></p>
     <p class="msg info" id="contractStatus" hidden></p>
+    <p class="msg info" id="surplusStatus" hidden></p>
     <div class="trust" id="trustTriangle" hidden>
       <h2>مثلث الثقة</h2>
       <div class="trust-row" id="trustRow"></div>
@@ -966,6 +967,33 @@
 
 
 
+  // ختم الفائض (52): بانتظار تنفيذه حتى يشهد مستلمه؛ لا اكتمال قبلها.
+  function surplusLine(s) {
+    if (!s || !s.state || s.state === 'collecting' || s.state === 'closed_no_contract') return '';
+    var fate = {
+      beneficiary: 'يُسلَّم للمستفيد', return: 'يُرد للمساهمين',
+      next_occasion: 'يُرحَّل للمناسبة التالية', charity: 'يُتصدَّق به'
+    }[s.policy] || '';
+    if (s.state === 'completed_no_surplus') return 'اكتمل الكشف: أُغلق الجمع ولا فائض متبقيًا لتنفيذه.';
+    var who = s.confirmed_label ? String(s.confirmed_label).slice(0, 80)
+      : s.recipient_label ? String(s.recipient_label).slice(0, 80) : '';
+    var dest = s.destination_label ? String(s.destination_label).slice(0, 120) : '';
+    if (s.state === 'completed') {
+      return 'اكتمل الكشف: نُفّذ الفائض كما أُعلن' + (fate ? ' (' + fate + ')' : '')
+        + (who ? '، وشهد ' + who + ' بتنفيذه بنفسه' : '، وشهد مستلمه بتنفيذه بنفسه')
+        + (dest ? ' — المناسبة التالية: ' + dest : '') + '.'
+        + (s.policy === 'return' ? ' شهادة الشاهد المستقل لا توثّق استلام كل مساهم على حدة.' : '')
+        + (s.policy === 'next_occasion' ? ' التطبيق لا ينقل مالًا بين كشفين.' : '');
+    }
+    var base = 'بانتظار تنفيذ الفائض: أُغلق الجمع وفي فائض'
+      + (fate ? '، والمصير المعلن أنه ' + fate : '');
+    if (s.seal_status === 'stale') return base + '. تغيّر مقدار الفائض بعد إصدار رابط الشهادة، فلا تُقبل شهادة اللقطة القديمة — يلزم رابط جديد بالمقدار الحالي.';
+    if (s.seal_status === 'pending') return base + '. رابط شهادة التنفيذ بانتظار ' + (who || 'مستلم الفائض') + ' — لم يشهد بالتنفيذ بعد.';
+    if (s.seal_status === 'expired') return base + '. انتهت صلاحية رابط الشهادة دون تأكيد — لم يُشهد بالتنفيذ بعد.';
+    if (s.seal_status === 'revoked') return base + '. أُلغي رابط الشهادة — لم يُشهد بالتنفيذ بعد.';
+    return base + ' — لم يُشهد بتنفيذه بعد.';
+  }
+
   // عقد نهاية الكشف المعلن من البداية (50).
   function contractLine(ev) {
     var surplus = {
@@ -1074,6 +1102,13 @@
     var contractEl = $('contractStatus');
     contractEl.textContent = contractText;
     contractEl.hidden = !contractText;
+    var surplusText = surplusLine(ev.surplus_seal);
+    var surplusEl = $('surplusStatus');
+    surplusEl.textContent = surplusText;
+    surplusEl.className = 'msg ' + (ev.surplus_seal
+      && (ev.surplus_seal.state === 'completed'
+        || ev.surplus_seal.state === 'completed_no_surplus') ? 'ok' : 'info');
+    surplusEl.hidden = !surplusText;
     if (ev.cash_only) { $('cMethod').value = 'cash'; $('cMethod').disabled = true; }
     if (!hideSummary) renderTrust(ev, closed);
     else $('trustTriangle').hidden = true;

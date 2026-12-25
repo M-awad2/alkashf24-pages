@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ختم الفائض — الكشف</title>
+<meta name="description" content="شهادة تنفيذ فائض كشف في تطبيق الكشف، برابط خاص يعمل مرة واحدة.">
+<!-- رابط يحمل كود ختم في جزء الرابط بعد #: لا فهرسة ولا تسريب Referer -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<style>
+  :root{--green:#0E7A6E;--deep:#073D37;--sand:#F7F1E6;--gold:#7A5A12;--bg:#F3F6F4;--ink:#10201D;--muted:#4E605B;--border:#E3ECE8;--red:#991B1B;--red-bg:#FEF2F2;--ok-bg:#ECFDF5}
+  *{box-sizing:border-box}
+  body{font-family:system-ui,"Segoe UI",Tahoma,sans-serif;background:var(--bg);color:var(--ink);margin:0;line-height:1.8}
+  main{max-width:520px;margin:auto;padding:32px 16px 48px}
+  .card{background:#fff;border:1px solid var(--border);border-radius:20px;padding:28px 22px;box-shadow:0 8px 28px rgba(7,61,55,.08)}
+  .head{text-align:center}
+  .logo{width:72px;height:72px;margin:0 auto 14px;border-radius:22px;background:linear-gradient(135deg,var(--green),var(--deep));color:#fff;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:900}
+  h1{font-size:22px;margin:0 0 6px;color:var(--deep)}
+  .tagline{color:var(--muted);font-size:14px;margin:0}
+  .event-title{font-size:19px;font-weight:800;margin:18px 0 4px;word-break:break-word;text-align:center}
+  .who{color:var(--muted);font-size:15px;margin:0;text-align:center}
+  .explain{background:var(--sand);border:1px solid #EAD9AE;border-radius:14px;padding:14px 16px;font-size:14.5px;margin-top:18px}
+  label{display:block;font-size:14px;font-weight:700;margin-top:18px}
+  input{width:100%;min-height:50px;border:1px solid var(--border);border-radius:12px;padding:10px 14px;font-family:inherit;font-size:16px;margin-top:6px;text-align:right}
+  input:focus{outline:2px solid var(--green);outline-offset:1px}
+  .btn{display:block;width:100%;min-height:54px;padding:14px;border-radius:14px;font-size:16px;font-weight:800;border:0;cursor:pointer;font-family:inherit;text-align:center;margin-top:18px}
+  .btn-primary{background:var(--green);color:#fff}
+  .btn-primary:hover,.btn-primary:focus{background:var(--deep)}
+  .btn[disabled]{opacity:.55;cursor:not-allowed}
+  .msg{border-radius:14px;padding:14px;margin-top:16px;font-size:14.5px}
+  .msg.error{background:var(--red-bg);border:1px solid #FECACA;color:var(--red)}
+  .msg.ok{background:var(--ok-bg);border:1px solid #A7F3D0;color:var(--deep)}
+  .msg.info{background:var(--sand);border:1px solid #EAD9AE;color:var(--gold)}
+  .note{color:var(--muted);font-size:13px;margin-top:16px;text-align:center}
+  footer{text-align:center;color:var(--muted);font-size:13px;margin-top:22px}
+  footer a{color:var(--green)}
+  [hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <div class="card">
+    <div class="head">
+      <div class="logo" aria-hidden="true">ك</div>
+      <h1>ختم الفائض</h1>
+      <p class="tagline">شهادة تنفيذ الفائض كما أُعلن للمساهمين</p>
+    </div>
+
+    <p class="msg info" id="loading">جارٍ التحقق من الرابط…</p>
+    <div class="msg error" id="error" role="alert" hidden></div>
+
+    <div id="confirmBox" hidden>
+      <p class="event-title" id="eventTitle"></p>
+      <p class="who" id="who"></p>
+      <div class="explain" id="explain"></div>
+      <label for="confirmName">اسمك كما تريد أن يظهر في التأكيد (اختياري)</label>
+      <input type="text" id="confirmName" maxlength="80" autocomplete="name"
+             placeholder="مثال: اسمك أو اسم الجهة">
+      <button class="btn btn-primary" id="confirmBtn" type="button">
+        أشهد أن الفائض نُفّذ كما أُعلن
+      </button>
+      <div class="msg error" id="confirmError" role="alert" hidden></div>
+    </div>
+
+    <div class="msg ok" id="done" hidden></div>
+    <p class="note">لا تعرض هذه الصفحة مبالغ ولا أسماء مساهمين ولا أرقام هواتف ولا حسابات بنكية،
+      ولا تحتاج حسابًا في التطبيق.</p>
+  </div>
+  <footer>تطبيق الكشف · <a href="privacy.html">سياسة الخصوصية</a></footer>
+</main>
+<script>
+(function () {
+  'use strict';
+  var SUPABASE_URL = 'https://rqwxjgpaqihhsucdqqsx.supabase.co';
+  var SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJxd3hqZ3BhcWloaHN1Y2RxcXN4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzYzMTQ4MTMsImV4cCI6MjA5MTg5MDgxM30.9a8wIPwVq58OjTQ-Zehi75aTN0R1wliUgQV-kjXTbTo';
+
+  function $(id) { return document.getElementById(id); }
+  function setMsg(el, text) { el.textContent = text; el.hidden = !text; }
+
+  // الكود في جزء الرابط بعد # فقط: لا يصل إلى خادم الصفحات ولا سجلاته.
+  var code = decodeURIComponent((window.location.hash || '').replace(/^#/, ''))
+    .replace(/[^A-Za-z0-9]/g, '').toUpperCase();
+  // إزالة الكود من شريط العنوان بعد قراءته حتى لا يبقى في سجل المتصفح ظاهرًا.
+  if (window.history && history.replaceState) {
+    history.replaceState(null, '', window.location.pathname + window.location.search);
+  }
+
+  function rpc(name, body) {
+    return fetch(SUPABASE_URL.replace(/\/+$/, '') + '/rest/v1/rpc/' + name, {
+      method: 'POST',
+      headers: {
+        'apikey': SUPABASE_ANON_KEY,
+        'Authorization': 'Bearer ' + SUPABASE_ANON_KEY,
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify(body)
+    }).then(function (res) {
+      return res.text().then(function (text) {
+        var data = null;
+        try { data = text ? JSON.parse(text) : null; } catch (e) { /* رد غير JSON */ }
+        return { ok: res.ok, data: data };
+      });
+    });
+  }
+
+  var INVALID = 'هذا الرابط غير صالح أو انتهت صلاحيته أو استُعمل من قبل. اطلب من قائد الكشف رابطًا جديدًا إن كنت مستلم الفائض أو الشاهد.';
+
+  if (code.length < 16) {
+    $('loading').hidden = true;
+    setMsg($('error'), INVALID);
+    return;
+  }
+
+  rpc('preview_surplus_seal', { p_code: code }).then(function (r) {
+    $('loading').hidden = true;
+    if (!r.ok || !r.data || r.data.ok !== true) {
+      setMsg($('error'),
+        r.data && r.data.error === 'rate_limited'
+          ? 'محاولات كثيرة في وقت قصير. انتظر قليلًا ثم أعد فتح الرابط.'
+          : INVALID);
+      return;
+    }
+    $('eventTitle').textContent = String(r.data.event_title || 'كشف');
+    var whoLabel = r.data.witness_role === 'independent_witness'
+      ? 'الشاهد المستقل: ' : r.data.witness_role === 'charity_representative'
+        ? 'جهة الصدقة: ' : 'مستلم الفائض: ';
+    $('who').textContent = r.data.recipient_label
+      ? whoLabel + String(r.data.recipient_label).slice(0, 80)
+        + (r.data.destination_label
+          ? ' · المناسبة التالية: ' + String(r.data.destination_label).slice(0, 120)
+          : '')
+      : '';
+    var fate = {
+      beneficiary: 'المصير المعلن: الفائض يُسلَّم للمستفيد. إذا وصلك الفائض، أكّد الاستلام بنفسك أسفل.',
+      charity: 'المصير المعلن: الفائض يُتصدَّق به عن المساهمين. إذا وصلت جهة الصدقة، أكّد الاستلام بنفسك أسفل.',
+      return: 'المصير المعلن: الفائض يُرد للمساهمين بنسب مساهماتهم. شهادتك كشاهد مستقل أن الرد تم، وهي لا توثّق استلام كل مساهم على حدة ولا يدّعي التطبيق ذلك.',
+      next_occasion: 'المصير المعلن: الفائض يُرحَّل للمناسبة التالية ويُعلن عنها. شهادتك كشاهد مستقل أن الترحيل تم وأُعلن؛ التطبيق لا ينقل مالًا بين كشفين.'
+    };
+    $('explain').textContent = (fate[r.data.policy] || 'إذا نُفّذ الفائض كما أُعلن للمساهمين، أكّد بنفسك أسفل.')
+      + ' هذا الرابط خاص بك ويعمل مرة واحدة، وشهادتك لا تغيّر أي مبلغ ولا تلزمك بشيء آخر.'
+      + ' إن لم يتم التنفيذ بعد، لا تؤكد، وتواصل مع قائد الكشف.';
+    $('confirmBox').hidden = false;
+  }).catch(function () {
+    $('loading').hidden = true;
+    setMsg($('error'), 'تعذّر الاتصال بالخادم. تحقق من الإنترنت ثم أعد فتح الرابط.');
+  });
+
+  $('confirmBtn').addEventListener('click', function () {
+    var btn = $('confirmBtn');
+    btn.disabled = true;
+    setMsg($('confirmError'), '');
+    rpc('confirm_surplus_seal', {
+      p_code: code,
+      p_confirmed_label: $('confirmName').value.trim() || null
+    }).then(function (r) {
+      if (!r.ok || !r.data || r.data.ok !== true) {
+        btn.disabled = false;
+        setMsg($('confirmError'),
+          r.data && r.data.error === 'rate_limited'
+            ? 'محاولات كثيرة في وقت قصير. انتظر قليلًا ثم حاول مجددًا.'
+            : INVALID);
+        return;
+      }
+      $('confirmBox').hidden = true;
+      var done = $('done');
+      done.textContent = 'تمت شهادة تنفيذ الفائض. جزاك الله خيرًا على شهادتك؛ '
+        + 'اكتمل كشف «' + String(r.data.event_title || 'الكشف') + '» وسيظهر ختمك في إغلاقه.';
+      done.hidden = false;
+    }).catch(function () {
+      btn.disabled = false;
+      setMsg($('confirmError'), 'تعذّر الاتصال بالخادم. تحقق من الإنترنت ثم حاول مجددًا.');
+    });
+  });
+})();
+</script>
+</body>
+</html>
