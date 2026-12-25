@@ -143,6 +143,7 @@
       <p class="event-meta" id="eventMeta" hidden></p>
       <div><span class="code" id="eventCode" hidden></span></div>
       <div><span class="badge" id="statusBadge" hidden></span></div>
+      <p class="msg info" id="collectionStatus" hidden></p>
     </div>
 
     <p class="intro" id="eventIntro" hidden></p>
@@ -1047,6 +1048,45 @@
     $('trustTriangle').hidden = false;
   }
 
+  // شارة حالة الجمع (53): قبل النموذج، من حقائق الخادم لا من
+  // إغلاق الكشف وحده — موعد فات أو فائض بانتظار شهادة يظهران
+  // هنا، فلا يُكتشف «أُغلق الجمع» بعد ملء النموذج.
+  function collectionBadge(ev) {
+    var surplus = ev.surplus_seal || {};
+    if (surplus.state === 'awaiting_surplus') {
+      return { label: 'أُغلق الجمع — بانتظار تنفيذ الفائض', closed: true,
+        detail: 'لا مساهمات جديدة. الفائض بانتظار شهادة مستلمه بتنفيذه كما أُعلن.' };
+    }
+    if (surplus.state === 'completed' || surplus.state === 'completed_no_surplus') {
+      return { label: 'اكتمل الكشف', closed: true,
+        detail: 'أُغلق الجمع وانتهى تنفيذه — لا مساهمات جديدة.' };
+    }
+    var closes = ev.collection_closes_at ? new Date(ev.collection_closes_at) : null;
+    var closesValid = closes && !isNaN(closes.getTime());
+    if (ev.status === 'closed') {
+      return { label: 'أُغلق الجمع', closed: true,
+        detail: closesValid
+          ? 'أُغلق هذا الكشف، وكان موعد إغلاق الجمع المعلن ' + fmtDate(ev.collection_closes_at) + '. لا مساهمات جديدة.'
+          : 'أُغلق هذا الكشف — لا مساهمات جديدة.' };
+    }
+    if (closesValid && closes.getTime() <= Date.now()) {
+      return { label: 'أُغلق الجمع', closed: true,
+        detail: 'فات موعد إغلاق الجمع المعلن (' + fmtDate(ev.collection_closes_at) + ') — لا مساهمات جديدة، والخادم يرفضها.' };
+    }
+    if (ev.can_contribute === false && (closesValid || ev.surplus_policy)) {
+      return { label: 'أُغلق الجمع', closed: true,
+        detail: 'لا مساهمات جديدة الآن.' };
+    }
+    if (closesValid) {
+      var days = Math.ceil((closes.getTime() - Date.now()) / 86400000);
+      var when = days <= 1 ? 'الجمع يقفل اليوم'
+        : days === 2 ? 'الجمع يقفل غدًا' : 'الجمع يقفل بعد ' + days + ' أيام';
+      return { label: 'الجمع مفتوح', closed: false,
+        detail: when + ' — مفتوح حتى ' + fmtDate(ev.collection_closes_at) + ' كما أُعلن من البداية.' };
+    }
+    return null;
+  }
+
   function renderEvent(ev) {
     currentEvent = ev;
     if (ev.currency) currency = String(ev.currency).slice(0, 20);
@@ -1077,9 +1117,15 @@
 
     var closed = ev.status === 'closed';
     var badge = $('statusBadge');
-    badge.textContent = closed ? profile.badgeClosed : profile.badgeOpen;
-    badge.className = 'badge' + (closed ? ' closed' : '');
+    var collection = collectionBadge(ev);
+    badge.textContent = collection ? collection.label
+      : closed ? profile.badgeClosed : profile.badgeOpen;
+    badge.className = 'badge' + ((collection ? collection.closed : closed) ? ' closed' : '');
     badge.hidden = false;
+    var collectionEl = $('collectionStatus');
+    collectionEl.textContent = collection ? collection.detail : '';
+    collectionEl.className = 'msg ' + (collection && !collection.closed ? 'ok' : 'info');
+    collectionEl.hidden = !collection;
 
     var totals = ev.totals || {};
     var collected = Number(totals.collected ?? ev.collected) || 0;
@@ -1257,7 +1303,9 @@
         show($('codeGate'), true);
         return;
       }
-      setMsg($('error'), friendlyError(err), 'error');
+      setMsg($('error'),
+        'تعذّر التحقق من حالة الجمع — لم نصل إلى الخادم، فلا نعرض نموذجًا قد يكون مغلقًا. ' + friendlyError(err),
+        'error');
     });
   }
 
