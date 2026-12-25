@@ -241,9 +241,11 @@
       <div class="msg" id="cMsg" role="status" hidden></div>
       <!-- استلم دفترك: رمز سري يربط مساهمة الضيف المؤكدة بحسابه بعد التسجيل -->
       <div class="claim-box" id="claimBox" hidden>
-        <p><strong>استلم دفترك:</strong> احفظ رمز الاستلام هذا عندك. بعد تأكيد القائد لمساهمتك، سجّل في التطبيق وأدخله في «كشف الردّ» فتُربط مساهمتك بحسابك. لا تشاركه مع أحد؛ من يملكه يستطيع ربط المساهمة بحسابه.</p>
+        <p><strong>إيصال دفترك:</strong> احفظ رمز الاستلام هذا عندك. بعد تأكيد القائد لمساهمتك، سجّل في التطبيق وأدخله في «كشف الردّ» فتُربط مساهمتك بحسابك. لا تشاركه مع أحد غير نفسك؛ من يملكه يستطيع ربط المساهمة بحسابه.</p>
         <p class="claim-code" id="claimCode" dir="ltr"></p>
+        <p><strong>لو رفض القائد الإيصال: لا تحوّل مرة ثانية أبدًا</strong> — افتح التطبيق وصحّح صورة الإيصال في نفس مساهمتك بهذا الرمز، ومالك الأول هو نفسه.</p>
         <button class="btn btn-secondary" type="button" id="copyClaim">نسخ رمز الاستلام</button>
+        <a class="btn btn-secondary" id="whatsappClaim" href="#" target="_blank" rel="noopener">احفظه عندك في واتساب</a>
       </div>
     </form>
     </div>
@@ -366,12 +368,21 @@
         .format(new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3])));
     } catch (e) { return m[0]; }
   }
+  var requestCounter = 0;
   function newRequestId() {
     if (window.crypto && typeof window.crypto.randomUUID === 'function') {
       return window.crypto.randomUUID();
     }
-    return 'guest-' + Date.now().toString(36) + '-' +
-      Math.random().toString(36).slice(2, 12);
+    if (window.crypto && window.crypto.getRandomValues) {
+      var bytes = new Uint8Array(16);
+      window.crypto.getRandomValues(bytes);
+      return Array.prototype.map.call(bytes, function (b) {
+        return ('0' + b.toString(16)).slice(-2);
+      }).join('');
+    }
+    // مفتاح عدم تكرار فقط لا سر: طابع وعدّاد، بلا Math.random.
+    requestCounter += 1;
+    return 'guest-' + Date.now().toString(36) + '-' + requestCounter;
   }
   // مفتاح عدم تكرار لكل نموذج وفعالية: محفوظ في المتصفح فيبقى بعد
   // إعادة التحميل، ويتغير فقط بعد نجاح مؤكد من الخادم.
@@ -415,11 +426,11 @@
   function storedClaimCode() {
     try {
       var existing = window.localStorage.getItem(claimKey);
-      if (existing && /^[0-9A-F]{20}$/.test(existing)) return existing;
+      if (existing && /^([0-9A-F]{20}|[0-9A-F]{32})$/.test(existing)) return existing;
     } catch (e) {}
     var code = '';
     if (window.crypto && window.crypto.getRandomValues) {
-      var bytes = new Uint8Array(10);
+      var bytes = new Uint8Array(16);
       window.crypto.getRandomValues(bytes);
       code = Array.prototype.map.call(bytes, function (b) {
         return ('0' + b.toString(16)).slice(-2);
@@ -444,9 +455,15 @@
   function formatClaimCode(code) {
     return code.replace(/(.{4})(?=.)/g, '$1-');
   }
+  var lastTransferReference = '';
   function showClaimBox(code) {
     if (!code) return;
     $('claimCode').textContent = formatClaimCode(code);
+    var text = 'إيصال دفتري — الكشف\nرمز الاستلام: ' + formatClaimCode(code)
+      + (lastTransferReference ? '\nمرجع التحويل: ' + lastTransferReference : '')
+      + '\nاحتفظ بهذا الرمز عندك ولا تشاركه مع أحد غير نفسك.'
+      + '\nلو رفض القائد الإيصال: لا تحوّل مرة ثانية أبدًا — صحّح صورة الإيصال في نفس مساهمتك بهذا الرمز.';
+    $('whatsappClaim').href = 'https://wa.me/?text=' + encodeURIComponent(text);
     $('claimBox').hidden = false;
   }
   $('copyClaim').addEventListener('click', function () {
@@ -1336,6 +1353,8 @@
         return;
       }
       contribRequestId = rotateId(contribKey);
+      lastTransferReference = data && data.transfer_reference
+        ? String(data.transfer_reference) : '';
       if (data && data.claimable) showClaimBox(claimCodeUsed);
       try { window.localStorage.removeItem(claimKey); } catch (e) {}
       showCreateCard();
