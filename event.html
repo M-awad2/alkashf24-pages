@@ -540,6 +540,7 @@
     trip: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="m15.5 8.5-2 5-5 2 2-5Z"/></svg>',
     cleaning: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19C5 10 10 5 20 4c-.5 10-5.5 15-14 15"/><path d="M5 19c2-6 6-10 11-12"/></svg>',
     gathering: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 20c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9.5" r="2.6"/><path d="M16.5 15.2c2.2.3 3.7 1.9 4.2 4.8"/></svg>',
+    meetup: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 20c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9.5" r="2.6"/><path d="M16.5 15.2c2.2.3 3.7 1.9 4.2 4.8"/></svg>',
     occasion: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5c.8 4.7 2.8 6.7 7.5 7.5-4.7.8-6.7 2.8-7.5 7.5-.8-4.7-2.8-6.7-7.5-7.5 4.7-.8 6.7-2.8 7.5-7.5Z"/></svg>'
   };
 
@@ -729,6 +730,21 @@
       closedMsg: 'أُغلقت هذه الجمعة، فلم يعد السداد متاحًا.',
       hint: 'تقدر تسدد شيرك وتأكد حضورك من الصفحة دي دون حساب. وللمتابعة الكاملة افتح في تطبيق الكشف أو أدخل كود الانضمام فيه.'
     },
+    meetup: {
+      label: 'لقاء', subtitle: 'نتلمّ ونتونس ونطمن على بعض، بلا دفع',
+      intro: 'لقاء مجاني بين الأهل والأصحاب: أكّد حضورك من هنا عشان المنظم يرتب المكان على العدد، ومرحب بيك.',
+      rsvpTitle: 'تأكيد حضور اللقاء',
+      rsvpIntro: 'أكّد حضورك دون حساب عشان نعرف العدد ونرتب على أساسه.',
+      attYes: 'نعم، جاي إن شاء الله', attMaybe: 'لسه ما متأكد', attNo: 'ما بقدر أجي',
+      rsvpYes: 'تم تأكيد حضورك، أهلًا بيك. وصل تأكيدك للمنظم.',
+      contribTitle: 'مساهمة اختيارية',
+      contribIntro: 'اللقاء مجاني، والمساهمة اختيارية تمامًا إن حبيت تسند في كلفة الضيافة.',
+      amountLabel: 'مبلغ المساهمة (جنيه)',
+      contribDone: 'جزاك الله خيرًا. تم تسجيل مساهمتك بمبلغ ',
+      contribPending: 'حتظهر في المجموع بعد تأكيد المنظم.',
+      statCount: 'مشارك مؤكد', progressPrefix: 'اتجمع ',
+      hint: 'تقدر تأكد حضورك من الصفحة دي دون حساب. وللمتابعة الكاملة افتح في تطبيق الكشف أو أدخل كود الانضمام فيه.'
+    },
     occasion: {
       label: 'مناسبة', subtitle: 'مناسبة سعيدة عند الأهل، ونشاركهم الفرحة',
       intro: 'أهلًا بيك في كشف المناسبة. حضورك بيفرّح الأهل، ومساهمتك بتسندهم، وكل مشاركة بتتسجل هنا بوضوح.',
@@ -752,7 +768,7 @@
     building: 'building', funeral: 'funeral', condolence: 'funeral',
     medical: 'medical', health: 'medical', education: 'education',
     trip: 'trip', cleaning: 'cleaning', cleanup: 'cleaning',
-    gathering: 'gathering', occasion: 'occasion'
+    gathering: 'gathering', occasion: 'occasion', meetup: 'meetup'
   };
   // كلمات الفئة المخصصة كما في constants/eventCopy.ts بالتطبيق:
   // الهادئة أولًا حتى لا تتسرب نبرة مرحة إلى عزاء أو علاج.
@@ -765,7 +781,8 @@
     ['wedding', ['زواج', 'عريس', 'عرس']],
     ['cleaning', ['نظافة']],
     ['charity', ['خيري', 'صدقة', 'زكاة']],
-    ['occasion', ['مناسبة', 'مناسبه']]
+    ['occasion', ['مناسبة', 'مناسبه']],
+    ['meetup', ['لقاء']]
   ];
   var MODES = ['donation', 'attendance', 'tickets', 'share', 'tasks'];
   var MODE_LABELS = { donation: 'كشف', attendance: 'حدث', tickets: 'فعالية', share: 'جمعة', tasks: 'حملة' };
@@ -1248,8 +1265,8 @@
     var byKey = {
       trip: 'trip', wedding: 'wedding', funeral: 'funeral',
       gathering: 'jamaa', cleaning: 'cleaning', birth: 'baby',
-      charity: 'charity', medical: 'medical', building: 'charity',
-      occasion: 'occasion', education: 'occasion', other: 'occasion'
+      charity: 'charity', medical: 'medical', building: 'building',
+      occasion: 'occasion', education: 'education', meetup: 'free-meetup', other: 'occasion'
     };
     if (eventMode === 'tickets') return 'tickets';
     if (eventMode === 'tasks') return profile && profile.key === 'cleaning' ? 'cleaning' : 'tasks';
