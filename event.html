@@ -206,7 +206,8 @@
         <label><input type="radio" name="attending" value="no"><span id="attNo">لن أستطيع</span></label>
       </div>
       <label for="rsvpGuests" id="rsvpGuestsLabel">عدد المرافقين معك</label>
-      <input type="number" id="rsvpGuests" min="0" max="50" step="1" value="0" inputmode="numeric">
+      <input type="number" id="rsvpGuests" min="0" max="10" step="1" value="0" inputmode="numeric">
+      <p class="event-meta" id="rsvpCapacity" hidden></p>
       <label for="rsvpNote" id="rsvpNoteLabel">ملاحظة للمنظم (اختياري)</label>
       <textarea id="rsvpNote" maxlength="280"></textarea>
       <button class="btn btn-primary" type="submit" id="rsvpSubmit">إرسال التأكيد</button>
@@ -883,6 +884,27 @@
     $('attMaybe').textContent = p.attMaybe;
     $('attNo').textContent = p.attNo;
     $('rsvpGuestsLabel').textContent = p.guestsLabel;
+    var maxComp = Math.max(0, Math.min(10,
+      Number(ev.max_companions_per_attendee == null ? 5
+        : ev.max_companions_per_attendee) || 0));
+    $('rsvpGuests').max = String(maxComp);
+    var capEl = $('rsvpCapacity');
+    if (ev.attendance_capacity != null) {
+      var seats = Number(ev.attending_seats) || 0;
+      var cap = Number(ev.attendance_capacity) || 0;
+      capEl.textContent = seats >= cap
+        ? 'اكتملت السعة (' + cap + ' مقعد) — تأكيدك يدخل قائمة الانتظار'
+          + (Number(ev.waitlist_count) > 0
+            ? ' (' + ev.waitlist_count + ' منتظر الآن)' : '')
+          + '، والمرافقون يُحسبون من السعة.'
+        : 'تبقّى ' + (cap - seats) + ' من ' + cap
+          + ' مقعد — المرافقون يُحسبون من السعة، والحد '
+          + maxComp + ' لكل حاضر.';
+      capEl.hidden = false;
+    } else {
+      capEl.textContent = 'بلا حد للسعة — المرافقون حتى ' + maxComp + ' لكل حاضر.';
+      capEl.hidden = false;
+    }
     $('rsvpNoteLabel').textContent = p.noteLabel;
     $('rsvpSubmit').textContent = p.rsvpSubmit;
     $('contribTitle').textContent = p.contribTitle;
@@ -1362,7 +1384,7 @@
     e.preventDefault();
     var name = $('rsvpName').value.trim().slice(0, 80);
     var attending = document.querySelector('input[name="attending"]:checked');
-    var guests = Math.max(0, Math.min(50, parseInt($('rsvpGuests').value, 10) || 0));
+    var guests = Math.max(0, Math.min(10, parseInt($('rsvpGuests').value, 10) || 0));
     if (!name) {
       setMsg($('rsvpMsg'), 'اكتب اسمك أولًا حتى يعرف المنظم من أكّد الحضور.', 'error');
       return;
@@ -1375,6 +1397,7 @@
       p_join_code: code || null,
       p_name: name,
       p_status: (!attending || attending.value === 'yes') ? 'attending' : (attending.value === 'maybe' ? 'maybe' : 'declined'),
+      p_companions: guests,
       p_visitor_token: visitorToken
     }).then(function (data) {
       btn.disabled = false;
@@ -1389,7 +1412,9 @@
       rsvpRequestId = rotateId(rsvpKey);
       showCreateCard();
       setMsg($('rsvpMsg'),
-        (!attending || attending.value === 'yes') ? profile.rsvpYes
+        data && data.attendance_status === 'waitlisted'
+          ? 'اكتملت السعة الآن، فأنت في قائمة الانتظار. إن تحرّر مقعد يتسع لك ولمرافقيك يصبح حضورك مؤكدًا عند المنظم.'
+          : (!attending || attending.value === 'yes') ? profile.rsvpYes
           : (attending.value === 'maybe' ? profile.rsvpMaybe : profile.rsvpNo),
         'ok');
     }).catch(function (err) {
