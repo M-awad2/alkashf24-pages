@@ -125,6 +125,12 @@
   body.large-text main{zoom:1.18}
   .large-text-btn{display:block;margin:0 auto 14px;padding:10px 22px;min-height:44px;border-radius:999px;border:1.5px solid var(--border);background:#fff;color:var(--deep);font-family:inherit;font-size:15px;font-weight:800;cursor:pointer}
   body.large-text .large-text-btn{background:var(--green);color:#fff;border-color:var(--green)}
+  details.optional-support{border:1.5px solid var(--border);border-radius:16px;padding:6px 16px;margin-top:14px;background:#fff}
+  details.optional-support>summary{min-height:44px;display:flex;align-items:center;font-weight:800;color:var(--deep);cursor:pointer}
+  .task-row{display:flex;justify-content:space-between;gap:10px;align-items:baseline;padding:9px 2px;border-top:1px dashed var(--border)}
+  .task-row:first-of-type{border-top:none}
+  .task-status{font-size:13px;font-weight:800;color:var(--muted);white-space:nowrap}
+  .task-status.done{color:var(--green)}
 </style>
 </head>
 <body>
@@ -150,6 +156,11 @@
     <p class="event-desc" id="eventDesc" hidden></p>
 
     <div id="summarySection">
+    <div class="stats" id="nonMoneyStats" hidden>
+      <div class="stat"><b id="nmStat1">—</b><span id="nmStat1Label"></span></div>
+      <div class="stat"><b id="nmStat2">—</b><span id="nmStat2Label"></span></div>
+      <div class="stat"><b id="nmStat3">—</b><span id="nmStat3Label"></span></div>
+    </div>
     <div id="progressWrap" hidden>
       <div class="progress" role="progressbar" aria-label="تقدم جمع المساهمات" aria-valuemin="0" aria-valuemax="100" id="progressBar">
         <div class="progress-fill" id="progressFill"></div>
@@ -191,6 +202,13 @@
       <h2 id="ticketsTitle">التذاكر</h2>
       <p class="event-meta" id="ticketsIntro"></p>
       <div id="ticketList"></div>
+    </section>
+
+    <!-- مهام للقراءة فقط: العنوان والحالة، بلا أسماء مكلَّفين -->
+    <section class="section" id="tasksSection" hidden>
+      <h2 id="tasksTitle">المهام</h2>
+      <p class="event-meta" id="tasksIntro"></p>
+      <div id="taskList"></div>
     </section>
 
     <!-- تأكيد الحضور دون حساب -->
@@ -254,6 +272,10 @@
     </div>
 
     <!-- أنشئ كشفك: تحويل الضيف إلى قائد بقالب مشابه، يظهر بعد نجاحه أو الإغلاق -->
+    <details class="optional-support" id="optionalSupport" hidden>
+      <summary>دعم اختياري — الفعالية بلا دفع</summary>
+    </details>
+
     <section class="section" id="createCard" hidden>
       <h2>عندك مناسبة أو جمعة أو حملة؟</h2>
       <p class="event-meta">أنشئ كشفك بقالب مشابه لهذه الفعالية وشاركه مع أهلك في واتساب، وكل مساهمة تتسجل بشفافية دون أن يحتجز التطبيق مالًا.</p>
@@ -764,51 +786,88 @@
     }
   };
 
+  /* حسم موحد مع سجل التطبيق (constants/eventTypes.ts) حرفيًا:
+     نفس الأسماء المستعارة ونفس ترتيب الكلمات والهادئ يكسب من أي
+     مصدر، و«يوم الجمعة» يوم أسبوع، و«طبيعة» ليست طبيًا. */
   var CATEGORY_ALIASES = {
-    wedding: 'wedding', birth: 'birth', newborn: 'birth', charity: 'charity',
-    building: 'building', funeral: 'funeral', condolence: 'funeral',
-    medical: 'medical', health: 'medical', education: 'education',
-    trip: 'trip', cleaning: 'cleaning', cleanup: 'cleaning',
-    gathering: 'gathering', occasion: 'occasion', meetup: 'meetup'
+    wedding: 'wedding', 'زواج': 'wedding', 'عريس': 'wedding', 'عرس': 'wedding',
+    birth: 'birth', newborn: 'birth', 'مولود': 'birth', 'ولادة': 'birth',
+    'سماية': 'birth', 'مواليد': 'birth',
+    charity: 'charity', 'خيري': 'charity', 'صدقة': 'charity', 'زكاة': 'charity',
+    building: 'building', 'بناء': 'building', 'مسجد': 'building', 'ترميم': 'building',
+    funeral: 'funeral', condolence: 'funeral', 'عزاء': 'funeral',
+    'وفاة': 'funeral', 'فقيد': 'funeral',
+    medical: 'medical', health: 'medical', 'طبي': 'medical', 'علاج': 'medical',
+    education: 'education', 'تعليمي': 'education', 'تعليم': 'education',
+    trip: 'trip', 'رحلة': 'trip', 'طلعة': 'trip',
+    cleaning: 'cleaning', cleanup: 'cleaning', 'نظافة': 'cleaning',
+    gathering: 'gathering', 'جمعة': 'gathering', 'شير': 'gathering',
+    meetup: 'meetup', 'لقاء': 'meetup', 'اجتماع': 'meetup',
+    occasion: 'occasion', 'مناسبة': 'occasion', 'مناسبه': 'occasion',
+    'نجاح': 'occasion', 'تخرج': 'occasion', 'خطوبة': 'occasion',
+    other: 'other'
   };
-  // كلمات الفئة المخصصة كما في constants/eventCopy.ts بالتطبيق:
-  // الهادئة أولًا حتى لا تتسرب نبرة مرحة إلى عزاء أو علاج.
   var CATEGORY_KEYWORDS = [
     ['funeral', ['عزاء', 'وفاة', 'فقيد']],
-    ['medical', ['علاج', 'عملية', 'مستشفى', 'طبي']],
-    ['birth', ['مولود', 'مواليد', 'سماية']],
+    ['medical', ['علاج', 'عملية', 'مستشفى']],
+    ['birth', ['سماية', 'مولود', 'ولادة']],
+    ['wedding', ['زواج', 'عرس']],
     ['gathering', ['جمعة']],
     ['trip', ['رحلة', 'طلعة']],
-    ['wedding', ['زواج', 'عريس', 'عرس']],
     ['cleaning', ['نظافة']],
     ['charity', ['خيري', 'صدقة', 'زكاة']],
-    ['occasion', ['مناسبة', 'مناسبه']],
+    ['education', ['تعليم', 'دورة تعليمية', 'تعليمي']],
+    ['building', ['بناء', 'ترميم', 'مسجد']],
+    ['occasion', ['مناسبة', 'مناسبه', 'تخرج', 'خطوبة']],
     ['meetup', ['لقاء']]
   ];
+  function resolveCategoryValue(raw) {
+    var value = String(raw || '').trim();
+    if (!value) return '';
+    if (CATEGORY_ALIASES[value]) return CATEGORY_ALIASES[value];
+    var searchable = value.replace(/يوم\s+الجمعة/g, ' ');
+    for (var i = 0; i < CATEGORY_KEYWORDS.length; i++) {
+      var words = CATEGORY_KEYWORDS[i][1];
+      for (var j = 0; j < words.length; j++) {
+        if (searchable.indexOf(words[j]) >= 0) return CATEGORY_KEYWORDS[i][0];
+      }
+    }
+    return '';
+  }
   var MODES = ['donation', 'attendance', 'tickets', 'share', 'tasks'];
   var MODE_LABELS = { donation: 'كشف', attendance: 'حدث', tickets: 'فعالية', share: 'جمعة', tasks: 'حملة' };
+
+  /* هل تجمع الفعالية مالًا فعلًا؟ نفس قاعدة التطبيق
+     (utils/closureContract.ts collectsMoney): مساهمة/جمعة دائمًا،
+     أو شير مفعّل بمبلغ، أو تذاكر مدفوعة. غير ذلك غير مدفوعة:
+     الملخص غير مالي أولًا والمساهمة مطوية تحت «دعم اختياري». */
+  function collectsMoney(ev, mode) {
+    if (mode === 'donation' || mode === 'share') return true;
+    if (ev.has_share && Number(ev.share_amount) > 0) return true;
+    if (mode === 'tickets' && Array.isArray(ev.ticket_types)) {
+      return ev.ticket_types.some(function (t) { return Number(t && t.price) > 0; });
+    }
+    return false;
+  }
 
   function resolveProfile(ev) {
     var type = String(ev.type || '').trim();
     var category = String(ev.category || '').trim();
     var head = type.split(':')[0].trim();
-    var tail = type.indexOf(':') > 0 ? type.slice(type.indexOf(':') + 1).trim() : '';
-    eventMode = MODES.indexOf(head) >= 0 ? head
-      : (ev.has_tickets ? 'tickets' : (ev.has_share ? 'share' : 'donation'));
+    var hasMode = MODES.indexOf(head) >= 0;
+    var tail = hasMode && type.indexOf(':') > 0
+      ? type.slice(type.indexOf(':') + 1).trim() : type;
+    eventMode = hasMode ? head
+      : (ev.has_tasks ? 'tasks'
+        : ev.has_tickets ? 'tickets'
+        : ev.has_share ? 'share' : 'donation');
 
-    var key = CATEGORY_ALIASES[category] || CATEGORY_ALIASES[tail] ||
-      CATEGORY_ALIASES[type] || '';
-    if (!key) {
-      var haystack = category + ' ' + tail + ' ' + type;
-      for (var i = 0; i < CATEGORY_KEYWORDS.length && !key; i++) {
-        var words = CATEGORY_KEYWORDS[i][1];
-        for (var j = 0; j < words.length; j++) {
-          if (haystack.indexOf(words[j]) >= 0) { key = CATEGORY_KEYWORDS[i][0]; break; }
-        }
-      }
-    }
-    if (!key && eventMode === 'share') key = 'gathering';
-    if (!key) key = 'other';
+    var fromColumn = resolveCategoryValue(category);
+    var fromTail = resolveCategoryValue(tail);
+    /* الهادئ من أي مصدر يكسب دائمًا، كما في التطبيق. */
+    var key = (fromColumn === 'funeral' || fromColumn === 'medical') ? fromColumn
+      : (fromTail === 'funeral' || fromTail === 'medical') ? fromTail
+      : fromColumn || fromTail || 'other';
 
     var p = {};
     var k;
@@ -817,6 +876,7 @@
     for (k in over) p[k] = over[k];
     p.key = key;
     p.icon = ICONS[key] || '';
+    p.money = collectsMoney(ev, eventMode);
     if (!p.label) p.label = MODE_LABELS[eventMode] || 'كشف';
 
     /* النمط يعدّل الوظيفة دون كسر نبرة الفئة: الشير يحوّل المساهمة
@@ -831,8 +891,35 @@
       p.contribPending = 'حيظهر في المجموع بعد تأكيد المنظم.';
       p.statCount = 'مسدد مؤكد';
     }
-    if (eventMode === 'attendance' && !p.calm && key !== 'charity' && key !== 'building') {
-      p.contribIntro = 'المساهمة اختيارية هنا. ' + p.contribIntro;
+    if (!p.money && !p.calm) {
+      /* غير مدفوعة: لا نص كشف مساهمة في الواجهة، والدعم اختياري مطوي. */
+      p.contribTitle = 'دعم اختياري';
+      p.contribIntro = 'الفعالية بلا دفع، والحضور والمشاركة بلا مبلغ. '
+        + 'إن حبيت تسند بمساهمة اختيارية سجّلها هنا، والمنظم بيأكدها بعد المراجعة. '
+        + 'ما بنطلب رقم هاتف ولا صورة إيصال.';
+      if (eventMode === 'attendance' && (key === 'wedding' || key === 'birth' || key === 'occasion')) {
+        p.intro = 'أهلًا بيك. دي دعوة حضور بلا مساهمة: أكّد حضورك من هنا '
+          + 'عشان الأهل يرتبوا الضيافة على العدد الصحيح.';
+        p.hint = 'تقدر تأكد حضورك من الصفحة دي دون حساب ودون دفع. '
+          + 'وللمتابعة الكاملة افتح في تطبيق الكشف أو أدخل كود الانضمام فيه.';
+      }
+      if (eventMode === 'attendance' && key === 'trip') {
+        p.intro = 'طلعة جماعية بلا شير وبلا دفع: أكّد حضورك من هنا '
+          + 'عشان نعرف العدد ونرتب المواصلات، وكون في نقطة التجمع بدري.';
+        p.contribTitle = 'دعم اختياري للطلعة';
+      }
+      if (eventMode === 'tasks') {
+        p.intro = 'حملة مهام بنشتغل فيها كفريق: شوف المهام تحت، '
+          + 'وأكّد مشاركتك من هنا، واستلم مهمتك من التطبيق.';
+        p.hint = 'تقدر تشوف المهام وتأكد مشاركتك من الصفحة دي دون حساب. '
+          + 'ولاستلام مهمة ومتابعتها افتح في تطبيق الكشف.';
+      }
+      if (eventMode === 'tickets') {
+        p.intro = 'فعالية بتذاكر مجانية: شوف أنواع التذاكر تحت، '
+          + 'واحجز من التطبيق ليصلك رمز الدخول.';
+        p.hint = 'التذاكر مجانية والحجز من تطبيق الكشف ليصلك رمز الدخول. '
+          + 'تقدر تأكد حضورك من الصفحة دي دون حساب.';
+      }
     }
     if (eventMode === 'tasks' && key === 'other') {
       p.rsvpTitle = 'تأكيد المشاركة في الحملة';
@@ -849,17 +936,22 @@
       (p.calm || key === 'gathering' ? (key === 'gathering' ? 'الجمعة' : 'الكشف')
         : ({ donation: 'الكشف', attendance: 'الحدث', tickets: 'الفعالية', share: 'الجمعة', tasks: 'الحملة' })[eventMode]);
 
-    /* ترتيب الأقسام: الأهم لهذا النوع أولًا. التذاكر أولًا في نمطها،
-       والسداد أولًا في الشير والخيري والهادئ، والحضور أولًا في
-       المناسبات والرحلات والحملات. */
+    /* ترتيب الأقسام: غير المالي أولًا في غير المدفوعة والمساهمة
+       مطوية أخيرة، والمال أولًا حيث الجمع هو الجوهر. */
     var order;
-    if (eventMode === 'tickets') order = ['ticketsSection', 'rsvpForm', 'contribForm'];
+    if (!p.money) {
+      order = eventMode === 'tickets'
+        ? ['ticketsSection', 'rsvpForm', 'tasksSection', 'optionalSupport']
+        : eventMode === 'tasks'
+          ? ['tasksSection', 'rsvpForm', 'ticketsSection', 'optionalSupport']
+          : ['rsvpForm', 'tasksSection', 'ticketsSection', 'optionalSupport'];
+    } else if (eventMode === 'tickets') order = ['ticketsSection', 'rsvpForm', 'tasksSection', 'contribForm'];
     else if (eventMode === 'share' || key === 'charity' || key === 'building' ||
              key === 'funeral' || key === 'medical' || key === 'gathering' ||
              (eventMode === 'donation' && key === 'other')) {
-      order = ['contribForm', 'rsvpForm', 'ticketsSection'];
+      order = ['contribForm', 'rsvpForm', 'tasksSection', 'ticketsSection'];
     } else {
-      order = ['rsvpForm', 'contribForm', 'ticketsSection'];
+      order = ['rsvpForm', 'contribForm', 'tasksSection', 'ticketsSection'];
     }
     p.order = order;
     return p;
@@ -919,6 +1011,15 @@
       ? 'أُغلقت هذه الصفحة للمشاركة. لمتابعة التفاصيل افتح في تطبيق الكشف أو أدخل كود الانضمام فيه.'
       : p.hint;
 
+    /* غير مدفوعة: نموذج المساهمة مطوي تحت «دعم اختياري» أخيرًا،
+       لا في وجه ضيف جاء يؤكد حضوره أو يرى مهامه. */
+    var optional = $('optionalSupport');
+    if (!p.money) {
+      optional.appendChild($('contribForm'));
+      optional.hidden = false;
+    } else {
+      optional.hidden = true;
+    }
     var wrap = $('actionSections');
     p.order.forEach(function (id) { wrap.appendChild($(id)); });
 
@@ -934,6 +1035,7 @@
     }
 
     renderTickets(p, ev);
+    renderTasks(p, ev);
   }
 
   /* التذاكر للعرض فقط هنا: الحجز ورمز الدخول من التطبيق، فلا نخترع
@@ -984,6 +1086,36 @@
       list.appendChild(box);
     });
     section.hidden = false;
+  }
+
+  /* المهام للقراءة فقط: العنوان والحالة كما يرجعها الخادم منقّحة،
+     بلا أسماء مكلَّفين وبلا وصف. الاستلام والمتابعة من التطبيق. */
+  function renderTasks(p, ev) {
+    var section = $('tasksSection');
+    var list = $('taskList');
+    list.textContent = '';
+    var tasks = Array.isArray(ev.tasks) ? ev.tasks : [];
+    if (!ev.has_tasks || !tasks.length) { section.hidden = true; return; }
+    var done = tasks.filter(function (t) { return t && t.status === 'completed'; }).length;
+    $('tasksIntro').textContent = p.calm
+      ? 'المهام وحالتها موضحة هنا للاطلاع. الاستلام والمتابعة من تطبيق الكشف.'
+      : 'دي المهام وحالتها (' + fmt(done) + ' من ' + fmt(tasks.length)
+        + ' منجزة). استلم مهمتك وتابعها من تطبيق الكشف.';
+    var labels = { completed: 'منجزة', in_progress: 'قيد التنفيذ', pending: 'بانتظار البدء' };
+    tasks.slice(0, 50).forEach(function (t) {
+      if (!t || !t.title) return;
+      var row = document.createElement('div');
+      row.className = 'task-row';
+      var name = document.createElement('span');
+      name.textContent = String(t.title).slice(0, 120);
+      var st = document.createElement('span');
+      st.className = 'task-status' + (t.status === 'completed' ? ' done' : '');
+      st.textContent = labels[t.status] || labels.pending;
+      row.appendChild(name);
+      row.appendChild(st);
+      list.appendChild(row);
+    });
+    section.hidden = !list.children.length;
   }
 
   /* ── عرض الفعالية ─────────────────────────────────────────────────── */
@@ -1156,7 +1288,7 @@
 
     var closed = ev.status === 'closed';
     var badge = $('statusBadge');
-    var collection = collectionBadge(ev);
+    var collection = profile.money ? collectionBadge(ev) : null;
     badge.textContent = collection ? collection.label
       : closed ? profile.badgeClosed : profile.badgeOpen;
     badge.className = 'badge' + ((collection ? collection.closed : closed) ? ' closed' : '');
@@ -1173,32 +1305,68 @@
     $('statCount').textContent = fmt(totals.confirmed_count ?? ev.confirmed_count);
     $('statRemaining').textContent =
       budget > 0 ? fmtMoney(Math.max(budget - collected, 0)) : '—';
-    // حدث حضور/مهام/تذاكر بلا هدف ولا مبالغ: ملخص مالي صفري يربك، فيختفي.
-    var hideSummary = budget <= 0 && collected <= 0 &&
-      (eventMode === 'attendance' || eventMode === 'tasks' || eventMode === 'tickets');
-    $('summarySection').hidden = hideSummary;
+    /* غير مدفوعة: ملخص غير مالي أولًا (مقاعد/حضور/مهام) ولا ملخص
+       مالي ولا مثلث ثقة مال، حتى لو بقي هدف افتراضي في البيانات. */
+    var hideSummary = !profile.money;
     $('statsRow').hidden = hideSummary;
+    var nm = $('nonMoneyStats');
+    if (hideSummary) {
+      var seats = Number(ev.attending_seats) || 0;
+      var cap = Number(ev.attendance_capacity) || 0;
+      var taskList = Array.isArray(ev.tasks) ? ev.tasks : [];
+      var tasksDone = taskList.filter(function (t) {
+        return t && t.status === 'completed';
+      }).length;
+      var ticketTypes = Array.isArray(ev.ticket_types) ? ev.ticket_types : [];
+      var seatsLeft = ticketTypes.reduce(function (sum, t) {
+        var c = Number(t && t.capacity) || 0;
+        return c > 0 ? sum + Math.max(c - (Number(t.sold) || 0), 0) : sum;
+      }, 0);
+      var cells;
+      if (eventMode === 'tasks' && taskList.length) {
+        cells = [[fmt(tasksDone) + ' من ' + fmt(taskList.length), 'مهمة منجزة'],
+                 [fmt(seats), 'مشارك مؤكد'],
+                 [fmt(Number(ev.waitlist_count) || 0), 'في الانتظار']];
+      } else if (eventMode === 'tickets' && ticketTypes.length) {
+        cells = [[fmt(seatsLeft), 'مقعد متبقٍ'],
+                 [fmt(seats), 'حضور مؤكد'],
+                 [fmt(ticketTypes.length), 'نوع تذكرة']];
+      } else {
+        cells = [[fmt(seats), 'حضور مؤكد'],
+                 [cap > 0 ? fmt(Math.max(cap - seats, 0)) : 'بلا حد', 'مقعد متبقٍ'],
+                 [fmt(Number(ev.waitlist_count) || 0), 'في الانتظار']];
+      }
+      cells.forEach(function (cell, i) {
+        $('nmStat' + (i + 1)).textContent = cell[0];
+        $('nmStat' + (i + 1) + 'Label').textContent = cell[1];
+      });
+      nm.hidden = false;
+    } else {
+      nm.hidden = true;
+    }
+    $('summarySection').hidden = false;
     var sealText = sealLine(ev.beneficiary_seal);
     var sealEl = $('sealStatus');
     sealEl.textContent = sealText;
     sealEl.className = 'msg ' + (ev.beneficiary_seal && ev.beneficiary_seal.status === 'confirmed' ? 'ok' : 'info');
-    sealEl.hidden = !sealText;
+    sealEl.hidden = !sealText || !profile.money;
     var contractText = contractLine(ev);
     var contractEl = $('contractStatus');
     contractEl.textContent = contractText;
-    contractEl.hidden = !contractText;
+    contractEl.hidden = !contractText || !profile.money;
     var surplusText = surplusLine(ev.surplus_seal);
     var surplusEl = $('surplusStatus');
     surplusEl.textContent = surplusText;
     surplusEl.className = 'msg ' + (ev.surplus_seal
       && (ev.surplus_seal.state === 'completed'
         || ev.surplus_seal.state === 'completed_no_surplus') ? 'ok' : 'info');
-    surplusEl.hidden = !surplusText;
+    surplusEl.hidden = !surplusText || !profile.money;
     if (ev.cash_only) { $('cMethod').value = 'cash'; $('cMethod').disabled = true; }
-    if (!hideSummary) renderTrust(ev, closed);
+    if (profile.money) renderTrust(ev, closed);
     else $('trustTriangle').hidden = true;
 
-    if (budget > 0) {
+    $('progressWrap').hidden = true;
+    if (profile.money && budget > 0) {
       var pct = Math.min(100, Math.round(collected / budget * 100));
       $('progressFill').style.width = pct + '%';
       $('progressBar').setAttribute('aria-valuenow', String(pct));
@@ -1265,6 +1433,9 @@
 
     $('rsvpForm').hidden = closed;
     $('contribForm').hidden = closed || ev.can_contribute === false;
+    if (!profile.money) {
+      $('optionalSupport').hidden = $('contribForm').hidden;
+    }
     if (closed) {
       var link = $('closureLink');
       link.href = 'closure.html?id=' + encodeURIComponent(eventId) +
@@ -1290,9 +1461,14 @@
       charity: 'charity', medical: 'medical', building: 'building',
       occasion: 'occasion', education: 'education', meetup: 'free-meetup', other: 'occasion'
     };
-    if (eventMode === 'tickets') return 'tickets';
-    if (eventMode === 'tasks') return profile && profile.key === 'cleaning' ? 'cleaning' : 'tasks';
-    if (eventMode === 'share') return 'jamaa';
+    if (eventMode === 'attendance' && profile && profile.key === 'trip') return 'youth-outing';
+    if (eventMode === 'tickets') return profile && profile.key === 'education' ? 'education' : 'tickets';
+    if (eventMode === 'tasks') {
+      if (profile && profile.key === 'cleaning') return 'cleaning';
+      if (profile && profile.key === 'building') return 'building';
+      return 'tasks';
+    }
+    if (eventMode === 'share') return profile && profile.key === 'trip' ? 'trip' : 'jamaa';
     return byKey[profile ? profile.key : 'other'] || 'occasion';
   }
   function showCreateCard() {
