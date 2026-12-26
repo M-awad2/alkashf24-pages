@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ختم الفائض — الكشف</title>
-<meta name="description" content="شهادة تنفيذ فائض كشف في تطبيق الكشف، برابط خاص يعمل مرة واحدة.">
-<!-- رابط يحمل كود ختم في جزء الرابط بعد #: لا فهرسة ولا تسريب Referer -->
+<title>تأكيد وصول الباقي — الكشف</title>
+<meta name="description" content="شهادة تنفيذ باقي كشف في تطبيق الكشف، برابط خاص يعمل مرة واحدة.">
+<!-- رابط يحمل كود تأكيد في جزء الرابط بعد #: لا فهرسة ولا تسريب Referer -->
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <style>
@@ -43,8 +43,8 @@
   <div class="card">
     <div class="head">
       <div class="logo" aria-hidden="true">ك</div>
-      <h1>ختم الفائض</h1>
-      <p class="tagline">شهادة تنفيذ الفائض كما أُعلن للمساهمين</p>
+      <h1>تأكيد وصول الباقي</h1>
+      <p class="tagline">شهادة تأكيد وصول الباقي كما أُعلن للمساهمين</p>
     </div>
 
     <p class="msg info" id="loading">جارٍ التحقق من الرابط…</p>
@@ -58,7 +58,7 @@
       <input type="text" id="confirmName" maxlength="80" autocomplete="name"
              placeholder="مثال: اسمك أو اسم الجهة">
       <button class="btn btn-primary" id="confirmBtn" type="button">
-        أشهد أن الفائض نُفّذ كما أُعلن
+        أشهد أن الباقي نُفّذ كما أُعلن
       </button>
       <div class="msg error" id="confirmError" role="alert" hidden></div>
     </div>
@@ -104,7 +104,7 @@
     });
   }
 
-  var INVALID = 'هذا الرابط غير صالح أو انتهت صلاحيته أو استُعمل من قبل. اطلب من قائد الكشف رابطًا جديدًا إن كنت مستلم الفائض أو الشاهد.';
+  var INVALID = 'هذا الرابط غير صالح أو انتهت صلاحيته أو استُعمل من قبل. اطلب من قائد الكشف رابطًا جديدًا إن كنت مستلم الباقي أو الشاهد.';
 
   if (code.length < 16) {
     $('loading').hidden = true;
@@ -124,7 +124,7 @@
     $('eventTitle').textContent = String(r.data.event_title || 'كشف');
     var whoLabel = r.data.witness_role === 'independent_witness'
       ? 'الشاهد المستقل: ' : r.data.witness_role === 'charity_representative'
-        ? 'جهة الصدقة: ' : 'مستلم الفائض: ';
+        ? 'جهة الصدقة: ' : 'مستلم الباقي: ';
     $('who').textContent = r.data.recipient_label
       ? whoLabel + String(r.data.recipient_label).slice(0, 80)
         + (r.data.destination_label
@@ -132,12 +132,12 @@
           : '')
       : '';
     var fate = {
-      beneficiary: 'المصير المعلن: الفائض يُسلَّم للمستفيد. إذا وصلك الفائض، أكّد الاستلام بنفسك أسفل.',
-      charity: 'المصير المعلن: الفائض يُتصدَّق به عن المساهمين. إذا وصلت جهة الصدقة، أكّد الاستلام بنفسك أسفل.',
-      return: 'المصير المعلن: الفائض يُرد للمساهمين بنسب مساهماتهم. شهادتك كشاهد مستقل أن الرد تم، وهي لا توثّق استلام كل مساهم على حدة ولا يدّعي التطبيق ذلك.',
-      next_occasion: 'المصير المعلن: الفائض يُرحَّل للمناسبة التالية ويُعلن عنها. شهادتك كشاهد مستقل أن الترحيل تم وأُعلن؛ التطبيق لا ينقل مالًا بين كشفين.'
+      beneficiary: 'المصير المعلن: الباقي يُسلَّم للمستلم. إذا وصلك الباقي، أكّد الاستلام بنفسك أسفل.',
+      charity: 'المصير المعلن: الباقي يُتصدَّق به عن المساهمين. إذا وصلت جهة الصدقة، أكّد الاستلام بنفسك أسفل.',
+      return: 'المصير المعلن: الباقي يُرد للمساهمين بنسب مساهماتهم. شهادتك كشاهد مستقل أن الرد تم، وهي لا توثّق استلام كل مساهم على حدة ولا يدّعي التطبيق ذلك.',
+      next_occasion: 'المصير المعلن: الباقي يُرحَّل للمناسبة التالية ويُعلن عنها. شهادتك كشاهد مستقل أن الترحيل تم وأُعلن؛ التطبيق لا ينقل مالًا بين كشفين.'
     };
-    $('explain').textContent = (fate[r.data.policy] || 'إذا نُفّذ الفائض كما أُعلن للمساهمين، أكّد بنفسك أسفل.')
+    $('explain').textContent = (fate[r.data.policy] || 'إذا نُفّذ الباقي كما أُعلن للمساهمين، أكّد بنفسك أسفل.')
       + ' هذا الرابط خاص بك ويعمل مرة واحدة، وشهادتك لا تغيّر أي مبلغ ولا تلزمك بشيء آخر.'
       + ' إن لم يتم التنفيذ بعد، لا تؤكد، وتواصل مع قائد الكشف.';
     $('confirmBox').hidden = false;
@@ -164,8 +164,8 @@
       }
       $('confirmBox').hidden = true;
       var done = $('done');
-      done.textContent = 'تمت شهادة تنفيذ الفائض. جزاك الله خيرًا على شهادتك؛ '
-        + 'اكتمل كشف «' + String(r.data.event_title || 'الكشف') + '» وسيظهر ختمك في إغلاقه.';
+      done.textContent = 'تمت شهادة تأكيد وصول الباقي. جزاك الله خيرًا على شهادتك؛ '
+        + 'اكتمل كشف «' + String(r.data.event_title || 'الكشف') + '» وسيظهر تأكيدك في إغلاقه.';
       done.hidden = false;
     }).catch(function () {
       btn.disabled = false;

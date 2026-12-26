@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ختم إغلاق الكشف</title>
+<title>ملخص بعد القفل</title>
 <meta name="description" content="إغلاق موثق لفعالية في تطبيق الكشف: ما جُمع وما صُرف وما تبقى، دون أسماء أو هواتف أو إيصالات.">
 <!-- صفحة مشاركة قد تحمل كود وصول في الرابط: لا فهرسة ولا تسريب Referer -->
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <meta property="og:type" content="website">
-<meta property="og:title" content="ختم إغلاق الكشف">
+<meta property="og:title" content="ملخص بعد القفل">
 <meta property="og:description" content="إغلاق موثق: ما جُمع وما صُرف وما تبقى، بأرقام مؤكدة فقط.">
 <meta property="og:locale" content="ar_SD">
 <style>
@@ -79,18 +79,18 @@
     <div class="head">
       <div class="logo" aria-hidden="true">ك</div>
       <h1>الكشف</h1>
-      <p class="tagline">كل كشف صفحة، وكل مشاركة سطر، وكل تأكيد ختم.</p>
+      <p class="tagline">كل كشف صفحة، وكل مشاركة سطر، وكل تأكيد يطمّن.</p>
 
       <p class="event-title" id="eventTitle" hidden></p>
       <p class="event-meta" id="eventMeta" hidden></p>
     </div>
 
-    <p class="msg info" id="loading" hidden>جارٍ تحميل ختم الإغلاق…</p>
+    <p class="msg info" id="loading" hidden>جارٍ تحميل تأكيد الإغلاق…</p>
     <div class="msg error" id="error" role="alert" hidden></div>
 
     <div id="closureBody" hidden>
-      <div class="seal" aria-label="ختم إغلاق موثق">
-        <b id="sealTitle">ختم إغلاق<br>موثق</b>
+      <div class="seal" aria-label="تأكيد إغلاق موثق">
+        <b id="sealTitle">تأكيد إغلاق<br>موثق</b>
         <span id="sealDate"></span>
       </div>
       <p class="note">أرقام مؤكدة فقط. لا تظهر هنا أسماء مساهمين ولا هواتف ولا إيصالات.</p>
@@ -106,7 +106,7 @@
       </div>
 
       <div class="trust" id="trustTriangle" hidden>
-        <h2>مثلث الثقة</h2>
+        <h2>منو أكّد؟</h2>
         <div class="trust-row" id="trustRow"></div>
       </div>
 
@@ -232,74 +232,74 @@
   }
 
 
-  // ختم المستفيد: حالة صادقة، لا ادعاء استلام قبل تأكيد المستفيد نفسه.
+  // تأكيد الاستلام: حالة صادقة، لا ادعاء استلام قبل تأكيد المستلم نفسه.
   function sealLine(seal) {
     if (!seal || !seal.status) return '';
     var who = seal.beneficiary_label ? String(seal.beneficiary_label).slice(0, 80) : '';
     if (seal.status === 'confirmed') {
       var by = seal.confirmed_label ? String(seal.confirmed_label).slice(0, 80) : who;
-      return by ? 'ختم المستفيد: أكّد ' + by + ' الاستلام بنفسه.'
-                : 'ختم المستفيد: أكّد المستفيد الاستلام بنفسه.';
+      return by ? 'تأكيد الاستلام: أكّد ' + by + ' الاستلام بنفسه.'
+                : 'تأكيد الاستلام: أكّد المستلم الاستلام بنفسه.';
     }
     if (seal.status === 'pending') {
-      return who ? 'بانتظار ختم المستفيد (' + who + ') — لم يؤكد الاستلام بعد.'
-                 : 'بانتظار ختم المستفيد — لم يؤكد الاستلام بعد.';
+      return who ? 'بانتظار تأكيد الاستلام (' + who + ') — لم يؤكد الاستلام بعد.'
+                 : 'بانتظار تأكيد الاستلام — لم يؤكد الاستلام بعد.';
     }
-    if (seal.status === 'expired') return 'انتهت صلاحية رابط ختم المستفيد دون تأكيد — لم يؤكد الاستلام بعد.';
-    return 'أُلغي رابط ختم المستفيد — لم يؤكد الاستلام بعد.';
+    if (seal.status === 'expired') return 'انتهت صلاحية رابط تأكيد الاستلام دون تأكيد — لم يؤكد الاستلام بعد.';
+    return 'أُلغي رابط تأكيد الاستلام — لم يؤكد الاستلام بعد.';
   }
 
 
 
-  // ختم الفائض (52): بانتظار تنفيذه حتى يشهد مستلمه؛ لا اكتمال قبلها.
+  // تأكيد وصول الباقي (52): بانتظار تنفيذه حتى يشهد مستلمه؛ لا اكتمال قبلها.
   function surplusLine(s) {
     if (!s || !s.state || s.state === 'collecting' || s.state === 'closed_no_contract') return '';
     var fate = {
-      beneficiary: 'يُسلَّم للمستفيد', return: 'يُرد للمساهمين',
+      beneficiary: 'يُسلَّم للمستلم', return: 'يُرد للمساهمين',
       next_occasion: 'يُرحَّل للمناسبة التالية', charity: 'يُتصدَّق به'
     }[s.policy] || '';
-    if (s.state === 'completed_no_surplus') return 'اكتمل الكشف: أُغلق الجمع ولا فائض متبقيًا لتنفيذه.';
+    if (s.state === 'completed_no_surplus') return 'اكتمل الكشف: أُغلق الجمع ولا باقي متبقيًا لتنفيذه.';
     var who = s.confirmed_label ? String(s.confirmed_label).slice(0, 80)
       : s.recipient_label ? String(s.recipient_label).slice(0, 80) : '';
     var dest = s.destination_label ? String(s.destination_label).slice(0, 120) : '';
     if (s.state === 'completed') {
-      return 'اكتمل الكشف: نُفّذ الفائض كما أُعلن' + (fate ? ' (' + fate + ')' : '')
+      return 'اكتمل الكشف: نُفّذ الباقي كما أُعلن' + (fate ? ' (' + fate + ')' : '')
         + (who ? '، وشهد ' + who + ' بتنفيذه بنفسه' : '، وشهد مستلمه بتنفيذه بنفسه')
         + (dest ? ' — المناسبة التالية: ' + dest : '') + '.'
         + (s.policy === 'return' ? ' شهادة الشاهد المستقل لا توثّق استلام كل مساهم على حدة.' : '')
         + (s.policy === 'next_occasion' ? ' التطبيق لا ينقل مالًا بين كشفين.' : '');
     }
-    var base = 'بانتظار تنفيذ الفائض: أُغلق الجمع وفي فائض'
+    var base = 'لسه ما اتأكد وصول الباقي: أُغلق الجمع وفي باقي'
       + (fate ? '، والمصير المعلن أنه ' + fate : '');
-    if (s.seal_status === 'stale') return base + '. تغيّر مقدار الفائض بعد إصدار رابط الشهادة، فلا تُقبل شهادة اللقطة القديمة — يلزم رابط جديد بالمقدار الحالي.';
-    if (s.seal_status === 'pending') return base + '. رابط شهادة التنفيذ بانتظار ' + (who || 'مستلم الفائض') + ' — لم يشهد بالتنفيذ بعد.';
+    if (s.seal_status === 'stale') return base + '. تغيّر مقدار الباقي بعد إصدار رابط الشهادة، فلا تُقبل شهادة اللقطة القديمة — يلزم رابط جديد بالمقدار الحالي.';
+    if (s.seal_status === 'pending') return base + '. رابط شهادة التنفيذ بانتظار ' + (who || 'مستلم الباقي') + ' — لم يشهد بالتنفيذ بعد.';
     if (s.seal_status === 'expired') return base + '. انتهت صلاحية رابط الشهادة دون تأكيد — لم يُشهد بالتنفيذ بعد.';
     if (s.seal_status === 'revoked') return base + '. أُلغي رابط الشهادة — لم يُشهد بالتنفيذ بعد.';
     return base + ' — لم يُشهد بتنفيذه بعد.';
   }
 
-  // عقد نهاية الكشف المعلن من البداية (50).
+  // القفل والباقي من البداية المعلن من البداية (50).
   function contractLine(ev) {
     var surplus = {
-      beneficiary: 'الفائض يُسلَّم للمستفيد',
-      return: 'الفائض يُرد للمساهمين',
-      next_occasion: 'الفائض يُرحَّل للمناسبة التالية',
-      charity: 'الفائض يُتصدَّق به'
+      beneficiary: 'الباقي يُسلَّم للمستلم',
+      return: 'الباقي يُرد للمساهمين',
+      next_occasion: 'الباقي يُرحَّل للمناسبة التالية',
+      charity: 'الباقي يُتصدَّق به'
     };
     var parts = [];
     if (ev.collection_closes_at) {
       var closes = new Date(ev.collection_closes_at);
       if (!isNaN(closes.getTime())) {
         parts.push((closes.getTime() <= Date.now()
-          ? 'أُغلق الجمع في ' : 'الجمع مفتوح حتى ') + fmtDate(ev.collection_closes_at));
+          ? 'أُغلق الجمع في ' : 'لسه بنستقبل مساهمات حتى ') + fmtDate(ev.collection_closes_at));
       }
     }
     if (surplus[ev.surplus_policy]) parts.push(surplus[ev.surplus_policy]);
     if (ev.cash_only) parts.push('الدفع نقدي فقط');
-    return parts.length ? 'عقد نهاية الكشف: ' + parts.join(' · ') : '';
+    return parts.length ? 'القفل والباقي من البداية: ' + parts.join(' · ') : '';
   }
 
-  // مثلث الثقة عند الإغلاق: مساهمون · قائد · مستفيد بحالات صادقة.
+  // منو أكّد؟ عند الإغلاق: مساهمون · قائد · مستلم بحالات صادقة.
   function renderTrust(data) {
     var confirmed = Number(data.confirmed_count) || 0;
     var pending = Number(data.pending_count) || 0;
@@ -307,13 +307,13 @@
     var vertices = [
       { label: 'المساهمون', done: confirmed > 0,
         detail: confirmed > 0 ? fmt(confirmed) + ' مساهمة مؤكدة'
-          : pending > 0 ? 'مساهمات بقيت قيد المراجعة' : 'لا مساهمات مؤكدة' },
+          : pending > 0 ? 'مساهمات بقيت منتظر التأكيد' : 'لا مساهمات مؤكدة' },
       { label: 'القائد', done: true, detail: 'أغلق الكشف ونشر ملخصه' },
-      { label: 'المستفيد', done: !!(seal && seal.status === 'confirmed'),
+      { label: 'المستلم', done: !!(seal && seal.status === 'confirmed'),
         detail: seal && seal.status === 'confirmed' ? 'أكّد الاستلام بنفسه'
           : seal && seal.status === 'pending' ? 'بانتظار تأكيد الاستلام'
-          : seal && seal.status ? 'انتهى أو أُلغي رابط الختم دون تأكيد'
-          : 'لم يُنشأ رابط ختم بعد' }
+          : seal && seal.status ? 'انتهى أو أُلغي رابط تأكيد الاستلام دون تأكيد'
+          : 'لم يُنشأ رابط تأكيد بعد' }
     ];
     var row = $('trustRow'); row.textContent = '';
     vertices.forEach(function (v) {
@@ -334,7 +334,7 @@
     var titleEl = $('eventTitle');
     titleEl.textContent = String(data.title || 'فعالية');
     titleEl.hidden = false;
-    document.title = 'ختم إغلاق — ' + titleEl.textContent;
+    document.title = 'تأكيد إغلاق — ' + titleEl.textContent;
 
     var metaParts = [];
     if (data.organizer_name) metaParts.push('القائد: ' + data.organizer_name);
@@ -358,24 +358,24 @@
     summary.textContent = '';
     addRow(summary, 'عدد المساهمين المؤكدين', fmt(data.confirmed_count));
     if (Number(data.pending_count) > 0) {
-      addRow(summary, 'مساهمات بقيت قيد المراجعة (لا تدخل المجاميع)',
+      addRow(summary, 'مساهمات بقيت منتظر التأكيد (لا تدخل المجاميع)',
         fmt(data.pending_count));
     }
     if (Number(data.budget) > 0) {
       addRow(summary, 'هدف الكشف', fmtMoney(data.budget));
     }
     var sealText = sealLine(data.beneficiary_seal);
-    if (sealText) addRow(summary, 'ختم المستفيد', sealText.replace(/^ختم المستفيد: /, ''));
+    if (sealText) addRow(summary, 'تأكيد الاستلام', sealText.replace(/^تأكيد الاستلام: /, ''));
     var surplusText = surplusLine(data.surplus_seal);
-    if (surplusText) addRow(summary, 'ختم الفائض', surplusText);
+    if (surplusText) addRow(summary, 'تأكيد وصول الباقي', surplusText);
     if (data.surplus_seal && data.surplus_seal.state === 'awaiting_surplus') {
-      $('sealTitle').innerHTML = 'بانتظار تنفيذ<br>الفائض';
+      $('sealTitle').innerHTML = 'بانتظار تنفيذ<br>الباقي';
     } else if (data.surplus_seal && (data.surplus_seal.state === 'completed'
         || data.surplus_seal.state === 'completed_no_surplus')) {
       $('sealTitle').innerHTML = 'اكتمل<br>الكشف';
     }
     var contractText = contractLine(data);
-    if (contractText) addRow(summary, 'عقد نهاية الكشف', contractText.replace(/^عقد نهاية الكشف: /, ''));
+    if (contractText) addRow(summary, 'القفل والباقي من البداية', contractText.replace(/^القفل والباقي من البداية: /, ''));
 
     var expenses = Array.isArray(data.expenses) ? data.expenses : [];
     var expenseRows = $('expenseRows');
@@ -392,7 +392,7 @@
 
     // نص مشاركة واتساب: نفس روح ملخص الشفافية العام، بلا أسماء.
     var lines = [
-      'ختم إغلاق الكشف — ' + titleEl.textContent,
+      'ملخص بعد القفل — ' + titleEl.textContent,
       'جُمع مؤكدًا: ' + fmtMoney(collected),
       'صُرف مؤكدًا: ' + fmtMoney(spent),
       'المتبقي: ' + fmtMoney(remaining),
@@ -400,7 +400,7 @@
       sealText,
       surplusText,
       contractText,
-      'مثلث الثقة: المساهمون ' + (Number(data.confirmed_count) > 0 ? '✓' : '…') + ' · القائد ✓ · المستفيد ' + (data.beneficiary_seal && data.beneficiary_seal.status === 'confirmed' ? '✓' : '…'),
+      'منو أكّد؟: المساهمون ' + (Number(data.confirmed_count) > 0 ? '✓' : '…') + ' · القائد ✓ · المستلم ' + (data.beneficiary_seal && data.beneficiary_seal.status === 'confirmed' ? '✓' : '…'),
       'التفاصيل الموثقة: ' + closureUrl(),
       'عندك مناسبة أو جمعة أو حملة؟ أنشئ كشفك بقالب مشابه من صفحة الإغلاق نفسها.'
     ];
@@ -445,7 +445,7 @@
   }
   if (!configured) {
     setMsg($('error'),
-      'عرض ختم الإغلاق من المتصفح غير مفعّل بعد. افتح الفعالية في تطبيق الكشف لعرض إغلاقها.',
+      'عرض تأكيد الإغلاق من المتصفح غير مفعّل بعد. افتح الفعالية في تطبيق الكشف لعرض إغلاقها.',
       'info');
     return;
   }
@@ -472,7 +472,7 @@
         setMsg($('error'),
           res.status === 404 || res.status === 501
             ? 'خدمة الإغلاق غير مفعّلة بعد على الخادم.'
-            : 'تعذّر تحميل ختم الإغلاق. تحقق من الإنترنت ثم أعد المحاولة.',
+            : 'تعذّر تحميل تأكيد الإغلاق. تحقق من الإنترنت ثم أعد المحاولة.',
           'error');
         return;
       }
@@ -480,10 +480,10 @@
         var kind = data ? String(data.error || '') : '';
         setMsg($('error'),
           kind === 'not_closed'
-            ? 'هذا الكشف لم يُغلق بعد، فلا يوجد ختم إغلاق لعرضه.'
+            ? 'هذا الكشف لم يُغلق بعد، فلا يوجد تأكيد إغلاق لعرضه.'
             : kind === 'code_required'
               ? 'هذا إغلاق فعالية خاصة، ويحتاج رابطًا يحمل كود الوصول. اطلب الرابط الكامل من المنظم.'
-              : 'لم نجد ختم إغلاق لهذا الرابط. اطلب من المنظم إعادة إرساله.',
+              : 'لم نجد تأكيد إغلاق لهذا الرابط. اطلب من المنظم إعادة إرساله.',
           'error');
         if (kind === 'not_closed' && eventId) {
           var link = $('eventLink');

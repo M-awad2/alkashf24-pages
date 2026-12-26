@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>فعالية في تطبيق الكشف</title>
-<meta name="description" content="افتح هذه الفعالية في تطبيق الكشف: كل كشف صفحة، وكل مشاركة سطر، وكل تأكيد ختم.">
+<meta name="description" content="افتح هذه الفعالية في تطبيق الكشف: كل كشف صفحة، وكل مشاركة سطر، وكل تأكيد يطمّن.">
 <!-- صفحة رابط مشاركة: لا تُفهرس ولا تُسرّب معرّف الفعالية أو كودها عبر Referer -->
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
@@ -141,7 +141,7 @@
       <div class="logo" id="logoMark" aria-hidden="true">ك</div>
       <img id="coverImage" alt="" hidden style="width:100%;border-radius:16px;margin-top:14px;max-height:240px;object-fit:cover">
       <h1>الكشف</h1>
-      <p class="tagline">كل كشف صفحة، وكل مشاركة سطر، وكل تأكيد ختم.</p>
+      <p class="tagline">كل كشف صفحة، وكل مشاركة سطر، وكل تأكيد يطمّن.</p>
 
       <p class="event-title" id="eventTitle" hidden></p>
       <div><span class="type-chip" id="typeChip" hidden></span></div>
@@ -177,7 +177,7 @@
     <p class="msg info" id="contractStatus" hidden></p>
     <p class="msg info" id="surplusStatus" hidden></p>
     <div class="trust" id="trustTriangle" hidden>
-      <h2>مثلث الثقة</h2>
+      <h2>منو أكّد؟</h2>
       <div class="trust-row" id="trustRow"></div>
     </div>
     </div>
@@ -202,6 +202,13 @@
       <h2 id="ticketsTitle">التذاكر</h2>
       <p class="event-meta" id="ticketsIntro"></p>
       <div id="ticketList"></div>
+    </section>
+
+    <!-- طلعة: نقطة تجمع وبرنامج للقراءة -->
+    <section class="section" id="tripSection" hidden>
+      <h2>التجمع والبرنامج</h2>
+      <p class="event-meta" id="tripMeeting"></p>
+      <div id="tripProgram"></div>
     </section>
 
     <!-- مهام للقراءة فقط: العنوان والحالة، بلا أسماء مكلَّفين -->
@@ -260,12 +267,12 @@
       <textarea id="cNote" maxlength="280"></textarea>
       <button class="btn btn-primary" type="submit" id="cSubmit">تسجيل المساهمة</button>
       <div class="msg" id="cMsg" role="status" hidden></div>
-      <!-- استلم دفترك: رمز سري يربط مساهمة الضيف المؤكدة بحسابه بعد التسجيل -->
+      <!-- اربط مساهمتك بحسابك: رمز سري يربط مساهمة الضيف المؤكدة بحسابه بعد التسجيل -->
       <div class="claim-box" id="claimBox" hidden>
-        <p><strong>إيصال دفترك:</strong> احفظ رمز الاستلام هذا عندك. بعد تأكيد القائد لمساهمتك، سجّل في التطبيق وأدخله في «كشف الردّ» فتُربط مساهمتك بحسابك. لا تشاركه مع أحد غير نفسك؛ من يملكه يستطيع ربط المساهمة بحسابه.</p>
+        <p><strong>احفظ رمز مساهمتك:</strong> احفظ رمز ربط المساهمة هذا عندك. بعد تأكيد القائد لمساهمتك، سجّل في التطبيق وأدخله في «الناس الوقفت معاهم» فتُربط مساهمتك بحسابك. لا تشاركه مع أحد غير نفسك؛ من يملكه يستطيع ربط المساهمة بحسابه.</p>
         <p class="claim-code" id="claimCode" dir="ltr"></p>
         <p><strong>لو رفض القائد الإيصال: لا تحوّل مرة ثانية أبدًا</strong> — افتح التطبيق وصحّح صورة الإيصال في نفس مساهمتك بهذا الرمز، ومالك الأول هو نفسه.</p>
-        <button class="btn btn-secondary" type="button" id="copyClaim">نسخ رمز الاستلام</button>
+        <button class="btn btn-secondary" type="button" id="copyClaim">نسخ رمز ربط المساهمة</button>
         <a class="btn btn-secondary" id="whatsappClaim" href="#" target="_blank" rel="noopener">احفظه عندك في واتساب</a>
       </div>
     </form>
@@ -283,7 +290,7 @@
       <p class="event-meta">إن لم يكن التطبيق عندك بعد، فزر التحميل أسفل الصفحة.</p>
     </section>
 
-    <a class="btn btn-secondary" id="closureLink" href="#" hidden>عرض ختم إغلاق الكشف</a>
+    <a class="btn btn-secondary" id="closureLink" href="#" hidden>عرض ملخص بعد القفل</a>
     <a class="btn btn-primary" id="openApp" href="#" hidden>افتح في تطبيق الكشف</a>
     <!--
       زر التحميل: لا يوجد رابط متجر منشور بعد، فلا نضع رابطًا مخترعًا.
@@ -349,7 +356,7 @@
      guest_contribute(p_event_id, p_code, p_name, p_amount numeric,
                       p_method "transfer"|"cash", p_is_anonymous boolean,
                       p_note, p_client_request_id text)
-       تسجيل مساهمة «قيد المراجعة» يؤكدها المنظم؛ بلا هاتف وبلا إيصال.
+       تسجيل مساهمة «منتظر التأكيد» يؤكدها المنظم؛ بلا هاتف وبلا إيصال.
        عند p_is_anonymous يُرسل p_name = "فاعل خير".
        الرد: { ok, status: "pending", duplicate?: true }
 
@@ -444,9 +451,9 @@
   }
   var visitorToken = storedId('kashf_guest_visitor') + ':' + fingerprint();
 
-  /* ── استلم دفترك: رمز مطالبة سري لمساهمة الضيف ──
+  /* ── اربط مساهمتك بحسابك: رمز مطالبة سري لمساهمة الضيف ──
      يُولّد في المتصفح ويُحفظ مع مفتاح عدم التكرار نفسه، ولا يصل
-     الخادم إلا بصمته sha256. يظهر للضيف مرة بعد النجاح ليحفظه. */
+     الخادم إلا نسخة مشفرة منو sha256. يظهر للضيف مرة بعد النجاح ليحفظه. */
   var claimKey = 'kashf_guest_claim_' + scopeKey;
   function storedClaimCode() {
     try {
@@ -484,8 +491,8 @@
   function showClaimBox(code) {
     if (!code) return;
     $('claimCode').textContent = formatClaimCode(code);
-    var text = 'إيصال دفتري — الكشف\nرمز الاستلام: ' + formatClaimCode(code)
-      + (lastTransferReference ? '\nمرجع التحويل: ' + lastTransferReference : '')
+    var text = 'رمز مساهمتك — الكشف\nرمز ربط المساهمة: ' + formatClaimCode(code)
+      + (lastTransferReference ? '\nرقم عملية التحويل: ' + lastTransferReference : '')
       + '\nاحتفظ بهذا الرمز عندك ولا تشاركه مع أحد غير نفسك.'
       + '\nلو رفض القائد الإيصال: لا تحوّل مرة ثانية أبدًا — صحّح صورة الإيصال في نفس مساهمتك بهذا الرمز.';
     $('whatsappClaim').href = 'https://wa.me/?text=' + encodeURIComponent(text);
@@ -932,7 +939,7 @@
       if (eventMode === 'tasks') { p.badgeOpen = 'الحملة مفتوحة للمشاركة'; p.badgeClosed = 'أُغلقت هذه الحملة'; }
       if (eventMode === 'share') { p.badgeOpen = 'باب سداد الشير مفتوح'; p.badgeClosed = 'أُغلق باب السداد'; }
     }
-    p.closureLabel = 'عرض ختم إغلاق ' +
+    p.closureLabel = 'عرض تأكيد إغلاق ' +
       (p.calm || key === 'gathering' ? (key === 'gathering' ? 'الجمعة' : 'الكشف')
         : ({ donation: 'الكشف', attendance: 'الحدث', tickets: 'الفعالية', share: 'الجمعة', tasks: 'الحملة' })[eventMode]);
 
@@ -985,7 +992,7 @@
       var seats = Number(ev.attending_seats) || 0;
       var cap = Number(ev.attendance_capacity) || 0;
       capEl.textContent = seats >= cap
-        ? 'اكتملت السعة (' + cap + ' مقعد) — تأكيدك يدخل قائمة الانتظار'
+        ? 'اكتملت السعة (' + cap + ' مقعد) — تأكيدك يدخل منتظرين مكان'
           + (Number(ev.waitlist_count) > 0
             ? ' (' + ev.waitlist_count + ' منتظر الآن)' : '')
           + '، والمرافقون يُحسبون من السعة.'
@@ -1110,7 +1117,8 @@
       name.textContent = String(t.title).slice(0, 120);
       var st = document.createElement('span');
       st.className = 'task-status' + (t.status === 'completed' ? ' done' : '');
-      st.textContent = labels[t.status] || labels.pending;
+      st.textContent = (labels[t.status] || labels.pending)
+        + (t.due_at ? ' · يستحق ' + String(t.due_at).slice(0, 10) : '');
       row.appendChild(name);
       row.appendChild(st);
       list.appendChild(row);
@@ -1120,74 +1128,74 @@
 
   /* ── عرض الفعالية ─────────────────────────────────────────────────── */
 
-  // ختم المستفيد: حالة صادقة، لا ادعاء استلام قبل تأكيد المستفيد نفسه.
+  // تأكيد الاستلام: حالة صادقة، لا ادعاء استلام قبل تأكيد المستلم نفسه.
   function sealLine(seal) {
     if (!seal || !seal.status) return '';
     var who = seal.beneficiary_label ? String(seal.beneficiary_label).slice(0, 80) : '';
     if (seal.status === 'confirmed') {
       var by = seal.confirmed_label ? String(seal.confirmed_label).slice(0, 80) : who;
-      return by ? 'ختم المستفيد: أكّد ' + by + ' الاستلام بنفسه.'
-                : 'ختم المستفيد: أكّد المستفيد الاستلام بنفسه.';
+      return by ? 'تأكيد الاستلام: أكّد ' + by + ' الاستلام بنفسه.'
+                : 'تأكيد الاستلام: أكّد المستلم الاستلام بنفسه.';
     }
     if (seal.status === 'pending') {
-      return who ? 'بانتظار ختم المستفيد (' + who + ') — لم يؤكد الاستلام بعد.'
-                 : 'بانتظار ختم المستفيد — لم يؤكد الاستلام بعد.';
+      return who ? 'بانتظار تأكيد الاستلام (' + who + ') — لم يؤكد الاستلام بعد.'
+                 : 'بانتظار تأكيد الاستلام — لم يؤكد الاستلام بعد.';
     }
-    if (seal.status === 'expired') return 'انتهت صلاحية رابط ختم المستفيد دون تأكيد — لم يؤكد الاستلام بعد.';
-    return 'أُلغي رابط ختم المستفيد — لم يؤكد الاستلام بعد.';
+    if (seal.status === 'expired') return 'انتهت صلاحية رابط تأكيد الاستلام دون تأكيد — لم يؤكد الاستلام بعد.';
+    return 'أُلغي رابط تأكيد الاستلام — لم يؤكد الاستلام بعد.';
   }
 
 
 
-  // ختم الفائض (52): بانتظار تنفيذه حتى يشهد مستلمه؛ لا اكتمال قبلها.
+  // تأكيد وصول الباقي (52): بانتظار تنفيذه حتى يشهد مستلمه؛ لا اكتمال قبلها.
   function surplusLine(s) {
     if (!s || !s.state || s.state === 'collecting' || s.state === 'closed_no_contract') return '';
     var fate = {
-      beneficiary: 'يُسلَّم للمستفيد', return: 'يُرد للمساهمين',
+      beneficiary: 'يُسلَّم للمستلم', return: 'يُرد للمساهمين',
       next_occasion: 'يُرحَّل للمناسبة التالية', charity: 'يُتصدَّق به'
     }[s.policy] || '';
-    if (s.state === 'completed_no_surplus') return 'اكتمل الكشف: أُغلق الجمع ولا فائض متبقيًا لتنفيذه.';
+    if (s.state === 'completed_no_surplus') return 'اكتمل الكشف: أُغلق الجمع ولا باقي متبقيًا لتنفيذه.';
     var who = s.confirmed_label ? String(s.confirmed_label).slice(0, 80)
       : s.recipient_label ? String(s.recipient_label).slice(0, 80) : '';
     var dest = s.destination_label ? String(s.destination_label).slice(0, 120) : '';
     if (s.state === 'completed') {
-      return 'اكتمل الكشف: نُفّذ الفائض كما أُعلن' + (fate ? ' (' + fate + ')' : '')
+      return 'اكتمل الكشف: نُفّذ الباقي كما أُعلن' + (fate ? ' (' + fate + ')' : '')
         + (who ? '، وشهد ' + who + ' بتنفيذه بنفسه' : '، وشهد مستلمه بتنفيذه بنفسه')
         + (dest ? ' — المناسبة التالية: ' + dest : '') + '.'
         + (s.policy === 'return' ? ' شهادة الشاهد المستقل لا توثّق استلام كل مساهم على حدة.' : '')
         + (s.policy === 'next_occasion' ? ' التطبيق لا ينقل مالًا بين كشفين.' : '');
     }
-    var base = 'بانتظار تنفيذ الفائض: أُغلق الجمع وفي فائض'
+    var base = 'لسه ما اتأكد وصول الباقي: أُغلق الجمع وفي باقي'
       + (fate ? '، والمصير المعلن أنه ' + fate : '');
-    if (s.seal_status === 'stale') return base + '. تغيّر مقدار الفائض بعد إصدار رابط الشهادة، فلا تُقبل شهادة اللقطة القديمة — يلزم رابط جديد بالمقدار الحالي.';
-    if (s.seal_status === 'pending') return base + '. رابط شهادة التنفيذ بانتظار ' + (who || 'مستلم الفائض') + ' — لم يشهد بالتنفيذ بعد.';
+    if (s.seal_status === 'stale') return base + '. تغيّر مقدار الباقي بعد إصدار رابط الشهادة، فلا تُقبل شهادة اللقطة القديمة — يلزم رابط جديد بالمقدار الحالي.';
+    if (s.seal_status === 'pending') return base + '. رابط شهادة التنفيذ بانتظار ' + (who || 'مستلم الباقي') + ' — لم يشهد بالتنفيذ بعد.';
     if (s.seal_status === 'expired') return base + '. انتهت صلاحية رابط الشهادة دون تأكيد — لم يُشهد بالتنفيذ بعد.';
     if (s.seal_status === 'revoked') return base + '. أُلغي رابط الشهادة — لم يُشهد بالتنفيذ بعد.';
     return base + ' — لم يُشهد بتنفيذه بعد.';
   }
 
-  // عقد نهاية الكشف المعلن من البداية (50).
+  // القفل والباقي من البداية المعلن من البداية (50).
   function contractLine(ev) {
     var surplus = {
-      beneficiary: 'الفائض يُسلَّم للمستفيد',
-      return: 'الفائض يُرد للمساهمين',
-      next_occasion: 'الفائض يُرحَّل للمناسبة التالية',
-      charity: 'الفائض يُتصدَّق به'
+      beneficiary: 'الباقي يُسلَّم للمستلم',
+      return: 'الباقي يُرد للمساهمين',
+      next_occasion: 'الباقي يُرحَّل للمناسبة التالية',
+      charity: 'الباقي يُتصدَّق به'
     };
     var parts = [];
     if (ev.collection_closes_at) {
       var closes = new Date(ev.collection_closes_at);
       if (!isNaN(closes.getTime())) {
         parts.push((closes.getTime() <= Date.now()
-          ? 'أُغلق الجمع في ' : 'الجمع مفتوح حتى ') + fmtDate(ev.collection_closes_at));
+          ? 'أُغلق الجمع في ' : 'لسه بنستقبل مساهمات حتى ') + fmtDate(ev.collection_closes_at));
       }
     }
     if (surplus[ev.surplus_policy]) parts.push(surplus[ev.surplus_policy]);
     if (ev.cash_only) parts.push('الدفع نقدي فقط');
-    return parts.length ? 'عقد نهاية الكشف: ' + parts.join(' · ') : '';
+    return parts.length ? 'القفل والباقي من البداية: ' + parts.join(' · ') : '';
   }
 
-  // مثلث الثقة: مساهمون · قائد · مستفيد، كل رأس بحالته الصادقة.
+  // منو أكّد؟: مساهمون · قائد · مستلم، كل رأس بحالته الصادقة.
   function renderTrust(ev, closed) {
     var totals = ev.totals || {};
     var confirmed = Number(totals.confirmed_count ?? ev.confirmed_count) || 0;
@@ -1201,11 +1209,11 @@
         detail: closed ? 'أغلق الكشف ونشر ملخصه'
           : confirmed > 0 ? 'أكّد المساهمات الواصلة'
           : pending > 0 ? 'يراجع المساهمات الواصلة' : 'بانتظار وصول المساهمات' },
-      { label: 'المستفيد', done: !!(seal && seal.status === 'confirmed'),
+      { label: 'المستلم', done: !!(seal && seal.status === 'confirmed'),
         detail: seal && seal.status === 'confirmed' ? 'أكّد الاستلام بنفسه'
           : seal && seal.status === 'pending' ? 'بانتظار تأكيد الاستلام'
-          : seal && seal.status ? 'انتهى أو أُلغي رابط الختم دون تأكيد'
-          : 'لم يُنشأ رابط ختم بعد' }
+          : seal && seal.status ? 'انتهى أو أُلغي رابط تأكيد الاستلام دون تأكيد'
+          : 'لم يُنشأ رابط تأكيد بعد' }
     ];
     var row = $('trustRow'); row.textContent = '';
     vertices.forEach(function (v) {
@@ -1219,14 +1227,14 @@
     $('trustTriangle').hidden = false;
   }
 
-  // شارة حالة الجمع (53): قبل النموذج، من حقائق الخادم لا من
-  // إغلاق الكشف وحده — موعد فات أو فائض بانتظار شهادة يظهران
+  // شارة لسه بنستقبل؟ (53): قبل النموذج، من حقائق الخادم لا من
+  // إغلاق الكشف وحده — موعد فات أو باقي بانتظار شهادة يظهران
   // هنا، فلا يُكتشف «أُغلق الجمع» بعد ملء النموذج.
   function collectionBadge(ev) {
     var surplus = ev.surplus_seal || {};
     if (surplus.state === 'awaiting_surplus') {
-      return { label: 'أُغلق الجمع — بانتظار تنفيذ الفائض', closed: true,
-        detail: 'لا مساهمات جديدة. الفائض بانتظار شهادة مستلمه بتنفيذه كما أُعلن.' };
+      return { label: 'أُغلق الجمع — لسه ما اتأكد وصول الباقي', closed: true,
+        detail: 'لا مساهمات جديدة. الباقي بانتظار شهادة مستلمه بتنفيذه كما أُعلن.' };
     }
     if (surplus.state === 'completed' || surplus.state === 'completed_no_surplus') {
       return { label: 'اكتمل الكشف', closed: true,
@@ -1237,12 +1245,12 @@
     if (ev.status === 'closed') {
       return { label: 'أُغلق الجمع', closed: true,
         detail: closesValid
-          ? 'أُغلق هذا الكشف، وكان موعد إغلاق الجمع المعلن ' + fmtDate(ev.collection_closes_at) + '. لا مساهمات جديدة.'
+          ? 'أُغلق هذا الكشف، وكان آخر يوم للمساهمة المعلن ' + fmtDate(ev.collection_closes_at) + '. لا مساهمات جديدة.'
           : 'أُغلق هذا الكشف — لا مساهمات جديدة.' };
     }
     if (closesValid && closes.getTime() <= Date.now()) {
       return { label: 'أُغلق الجمع', closed: true,
-        detail: 'فات موعد إغلاق الجمع المعلن (' + fmtDate(ev.collection_closes_at) + ') — لا مساهمات جديدة، والخادم يرفضها.' };
+        detail: 'فات آخر يوم للمساهمة المعلن (' + fmtDate(ev.collection_closes_at) + ') — لا مساهمات جديدة، والخادم يرفضها.' };
     }
     if (ev.can_contribute === false && (closesValid || ev.surplus_policy)) {
       return { label: 'أُغلق الجمع', closed: true,
@@ -1252,7 +1260,7 @@
       var days = Math.ceil((closes.getTime() - Date.now()) / 86400000);
       var when = days <= 1 ? 'الجمع يقفل اليوم'
         : days === 2 ? 'الجمع يقفل غدًا' : 'الجمع يقفل بعد ' + days + ' أيام';
-      return { label: 'الجمع مفتوح', closed: false,
+      return { label: 'لسه بنستقبل مساهمات', closed: false,
         detail: when + ' — مفتوح حتى ' + fmtDate(ev.collection_closes_at) + ' كما أُعلن من البداية.' };
     }
     return null;
@@ -1278,6 +1286,27 @@
     var metaEl = $('eventMeta');
     metaEl.textContent = metaParts.join(' · ');
     metaEl.hidden = false;
+    (function renderTrip() {
+      var sec = $('tripSection'); if (!sec) return;
+      var prog = Array.isArray(ev.trip_program) ? ev.trip_program : [];
+      if (!ev.trip_meeting_point && !ev.trip_meeting_at && !prog.length) {
+        sec.hidden = true; return;
+      }
+      var parts = [];
+      if (ev.trip_meeting_point) parts.push('نقطة التجمع: ' + String(ev.trip_meeting_point).slice(0, 160));
+      if (ev.trip_meeting_at) parts.push('وقت التجمع: ' + String(ev.trip_meeting_at).slice(0, 16).replace('T', ' · '));
+      $('tripMeeting').textContent = parts.join(' · ');
+      var list = $('tripProgram'); list.textContent = '';
+      prog.slice(0, 30).forEach(function (item) {
+        if (!item || !item.title) return;
+        var row = document.createElement('div'); row.className = 'task-row';
+        var name = document.createElement('span');
+        name.textContent = [item.time, item.title, item.note].filter(Boolean)
+          .join(' · ').slice(0, 200);
+        row.appendChild(name); list.appendChild(row);
+      });
+      sec.hidden = false;
+    })();
 
     if (ev.cover_image && /^https:\/\//.test(String(ev.cover_image))) { var ci=$('coverImage'); ci.src=String(ev.cover_image); ci.hidden=false; }
     if (ev.description) {
@@ -1519,7 +1548,7 @@
         return;
       }
       setMsg($('error'),
-        'تعذّر التحقق من حالة الجمع — لم نصل إلى الخادم، فلا نعرض نموذجًا قد يكون مغلقًا. ' + friendlyError(err),
+        'ما قدرنا نتأكد هسي إن كنا لسه بنستقبل — لم نصل إلى الخادم، فلا نعرض نموذجًا قد يكون مغلقًا. ' + friendlyError(err),
         'error');
     });
   }
@@ -1589,7 +1618,7 @@
       showCreateCard();
       setMsg($('rsvpMsg'),
         data && data.attendance_status === 'waitlisted'
-          ? 'اكتملت السعة الآن، فأنت في قائمة الانتظار. إن تحرّر مقعد يتسع لك ولمرافقيك يصبح حضورك مؤكدًا عند المنظم.'
+          ? 'اكتملت السعة الآن، فأنت في منتظرين مكان. إن تحرّر مقعد يتسع لك ولمرافقيك يصبح حضورك مؤكدًا عند المنظم.'
           : (!attending || attending.value === 'yes') ? profile.rsvpYes
           : (attending.value === 'maybe' ? profile.rsvpMaybe : profile.rsvpNo),
         'ok');
@@ -1666,7 +1695,7 @@
         (data && data.duplicate
           ? 'مساهمتك مسجلة من قبل، لم نكررها. '
           : profile.contribDone + fmtMoney(amount) + '. ') +
-        profile.contribPending + (ref ? ' اكتب مرجع التحويل في ملاحظة التحويل: ' + ref + '.' : '') + (thanks ? ' ' + thanks : ''),
+        profile.contribPending + (ref ? ' اكتب رقم عملية التحويل في ملاحظة التحويل: ' + ref + '.' : '') + (thanks ? ' ' + thanks : ''),
         'ok');
     }).catch(function (err) {
       btn.disabled = false;

@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ختم المستفيد — الكشف</title>
-<meta name="description" content="تأكيد استلام المستفيد أو المورّد في تطبيق الكشف، برابط خاص يعمل مرة واحدة.">
-<!-- رابط يحمل كود ختم في جزء الرابط بعد #: لا فهرسة ولا تسريب Referer -->
+<title>تأكيد الاستلام — الكشف</title>
+<meta name="description" content="تأكيد استلام المستلم أو المورّد في تطبيق الكشف، برابط خاص يعمل مرة واحدة.">
+<!-- رابط يحمل كود تأكيد في جزء الرابط بعد #: لا فهرسة ولا تسريب Referer -->
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <style>
@@ -43,7 +43,7 @@
   <div class="card">
     <div class="head">
       <div class="logo" aria-hidden="true">ك</div>
-      <h1>ختم المستفيد</h1>
+      <h1>تأكيد الاستلام</h1>
       <p class="tagline">تأكيد الاستلام في تطبيق الكشف</p>
     </div>
 
@@ -109,7 +109,7 @@
     });
   }
 
-  var INVALID = 'هذا الرابط غير صالح أو انتهت صلاحيته أو استُعمل من قبل. اطلب من قائد المناسبة رابطًا جديدًا إن كنت المستفيد.';
+  var INVALID = 'هذا الرابط غير صالح أو انتهت صلاحيته أو استُعمل من قبل. اطلب من قائد المناسبة رابطًا جديدًا إن كنت المستلم.';
 
   if (code.length < 16) {
     $('loading').hidden = true;
@@ -128,7 +128,7 @@
     }
     $('eventTitle').textContent = String(r.data.event_title || 'مناسبة');
     $('who').textContent = r.data.beneficiary_label
-      ? 'المستفيد: ' + String(r.data.beneficiary_label).slice(0, 80) : '';
+      ? 'المستلم: ' + String(r.data.beneficiary_label).slice(0, 80) : '';
     $('confirmBox').hidden = false;
   }).catch(function () {
     $('loading').hidden = true;
@@ -154,7 +154,7 @@
       $('confirmBox').hidden = true;
       var done = $('done');
       done.textContent = 'تم تأكيد الاستلام. جزاك الله خيرًا على شهادتك؛ '
-        + 'سيظهر ختمك في إغلاق «' + String(r.data.event_title || 'المناسبة') + '».';
+        + 'سيظهر تأكيدك في إغلاق «' + String(r.data.event_title || 'المناسبة') + '».';
       done.hidden = false;
     }).catch(function () {
       btn.disabled = false;
