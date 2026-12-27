@@ -82,7 +82,7 @@
     var errorBox = document.getElementById('error');
     var code = input.value.trim().replace(/[^A-Za-z0-9]/g, '').toUpperCase().replace(/O/g,'0').replace(/[IL]/g,'1');
     if (code.length !== 8 && code.length !== 12) {
-      errorBox.textContent = 'الكود غير مكتمل. انسخه كما أرسله المنظم تمامًا، دون مسافات.';
+      errorBox.textContent = 'الكود غير مكتمل. انسخه كما أرسله القائد تمامًا، دون مسافات.';
       errorBox.hidden = false;
       input.focus();
       return;
