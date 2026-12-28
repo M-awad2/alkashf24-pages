@@ -1018,7 +1018,7 @@
     $('hint').textContent = ev.status === 'cancelled'
       ? 'أُلغيت هذه الفعالية' + (ev.status_reason ? ' — ' + String(ev.status_reason).slice(0, 300) : '') + '. المشاركة مقفولة.'
       : ev.status === 'postponed'
-        ? 'أُجّلت هذه الفعالية' + (ev.status_reason ? ' — ' + String(ev.status_reason).slice(0, 300) : '') + '. المشاركة مقفولة حتى تُفتح تاني.'
+        ? 'أُجّلت هذه الفعالية' + (ev.status_reason ? ' — ' + String(ev.status_reason).slice(0, 300) : '') + '. ' + postponeLine(ev) + ' المشاركة مقفولة حتى تُفتح تاني.'
         : ev.status === 'closed'
           ? 'أُغلقت هذه الصفحة للمشاركة. لمتابعة التفاصيل افتح في تطبيق الكشف أو أدخل كود الانضمام فيه.'
           : p.hint;
@@ -1253,6 +1253,15 @@
   // شارة لسه بنستقبل؟ (53): قبل النموذج، من حقائق الخادم لا من
   // إغلاق الكشف وحده — موعد فات أو باقي بانتظار شهادة يظهران
   // هنا، فلا يُكتشف «أُغلق الجمع» بعد ملء النموذج.
+  function postponeLine(ev) {
+    var was = ev.previous_date ? ' كان موعدها ' + ev.previous_date + '.' : '';
+    if (ev.postponed_to) return 'الموعد الجديد: ' + ev.postponed_to + '.' + was;
+    if (ev.postpone_decide_by) {
+      return 'الموعد الجديد لسه ما اتحدد — القائد بيحسم قبل '
+        + ev.postpone_decide_by + '.' + was;
+    }
+    return 'الموعد الجديد لسه ما اتحدد.' + was;
+  }
   function collectionBadge(ev) {
     if (ev.status === 'cancelled' || ev.status === 'postponed') {
       var reason = ev.status_reason ? ' السبب: ' + String(ev.status_reason).slice(0, 300) : '';
@@ -1260,7 +1269,7 @@
         ? { label: 'أُلغيت هذه الفعالية', closed: true,
             detail: 'لا مساهمات ولا حجز جديد.' + reason + ' من دفع قبل الإلغاء، ردّ ماله بيتابَع مع القائد.' }
         : { label: 'أُجّلت هذه الفعالية', closed: true,
-            detail: 'لا مساهمات ولا حجز جديد حتى تُفتح تاني.' + reason };
+            detail: 'لا مساهمات ولا حجز جديد حتى تُفتح تاني.' + reason + ' ' + postponeLine(ev) };
     }
     var surplus = ev.surplus_seal || {};
     if (surplus.state === 'awaiting_decisions') {
@@ -1325,7 +1334,11 @@
 
     var metaParts = [];
     if (ev.organizer_name) metaParts.push('القائد: ' + ev.organizer_name);
-    if (ev.date) metaParts.push(fmtDate(ev.date) + (ev.event_time ? ' · ' + ev.event_time : ''));
+    if (ev.status === 'postponed' && !ev.postponed_to && ev.date) {
+      metaParts.push('كان موعدها ' + fmtDate(ev.date));
+    } else if (ev.date) {
+      metaParts.push(fmtDate(ev.date) + (ev.event_time ? ' · ' + ev.event_time : ''));
+    }
     if (ev.place_name) metaParts.push(String(ev.place_name));
     metaParts.push(ev.is_public === false ? 'فعالية خاصة' : 'فعالية عامة');
     var metaEl = $('eventMeta');
