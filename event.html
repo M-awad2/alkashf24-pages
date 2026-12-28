@@ -38,7 +38,7 @@
   .stat b{display:block;font-size:16px;color:var(--deep)}
   .stat span{font-size:12px;color:var(--muted)}
   label{display:block;font-size:14px;font-weight:700;margin:12px 0 4px}
-  input[type="text"],input[type="number"],select,textarea{width:100%;padding:12px;border:1.5px solid var(--border);border-radius:12px;font-family:inherit;font-size:16px;background:#fff;color:var(--ink)}
+  input[type="text"],input[type="number"],input[type="password"],select,textarea{width:100%;padding:12px;border:1.5px solid var(--border);border-radius:12px;font-family:inherit;font-size:16px;background:#fff;color:var(--ink)}
   input:focus,select:focus,textarea:focus{outline:2px solid var(--green);outline-offset:1px;border-color:var(--green)}
   textarea{resize:vertical;min-height:64px}
   .radio-row{display:flex;gap:10px;margin-top:6px}
@@ -96,6 +96,11 @@
   .intro{font-size:15px;margin:14px 0 0;color:var(--ink)}
   .claim-box{background:var(--sand);border:1px dashed var(--gold);border-radius:14px;padding:14px;margin-top:14px;font-size:14px}
   .claim-box .claim-code{font-weight:900;letter-spacing:2px;font-size:18px;text-align:center;margin:8px 0}
+  details.refund-box{background:var(--sand);border:1px dashed var(--gold);border-radius:14px;padding:6px 16px 16px;margin-top:22px}
+  details.refund-box>summary{min-height:44px;display:flex;align-items:center;font-weight:900;font-size:17px;color:var(--deep);cursor:pointer}
+  .refund-status{font-size:16px;font-weight:800;color:var(--deep);margin:12px 0 4px}
+  .refund-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+  .refund-actions .btn{flex:1 1 40%;margin-top:0;min-height:44px;padding:12px}
   .share-banner{background:var(--sand);border:1px solid var(--gold);border-radius:14px;padding:12px 14px;margin-top:14px;font-size:14px;font-weight:700;color:var(--deep)}
   .bank-extra-acct{border-top:1px dashed var(--gold);margin-top:12px;padding-top:10px}
   .bank .acct-name{color:var(--ink)}
@@ -270,7 +275,7 @@
       <div class="msg" id="cMsg" role="status" hidden></div>
       <!-- اربط مساهمتك بحسابك: رمز سري يربط مساهمة الضيف المؤكدة بحسابه بعد التسجيل -->
       <div class="claim-box" id="claimBox" hidden>
-        <p><strong>احفظ رمز مساهمتك:</strong> احفظ رمز ربط المساهمة هذا عندك. بعد تأكيد القائد لمساهمتك، سجّل في التطبيق وأدخله في «الناس الوقفت معاهم» فتُربط مساهمتك بحسابك. لا تشاركه مع أحد غير نفسك؛ من يملكه يستطيع ربط المساهمة بحسابه.</p>
+        <p><strong>احفظ رمز مساهمتك:</strong> احفظ رمز ربط المساهمة هذا عندك. بعد تأكيد القائد لمساهمتك، سجّل في التطبيق وأدخله في «الناس الوقفت معاهم» فتُربط مساهمتك بحسابك. لا تشاركه مع أحد غير نفسك؛ من يملكه يستطيع ربط المساهمة بحسابه. وهو نفسه رمزك لمتابعة ردّ مالك في «مالك وين؟» لو اتلغت الفعالية أو اتأجلت.</p>
         <p class="claim-code" id="claimCode" dir="ltr"></p>
         <p><strong>لو رفض القائد الإيصال: لا تحوّل مرة ثانية أبدًا</strong> — افتح التطبيق وصحّح صورة الإيصال في نفس مساهمتك بهذا الرمز، ومالك الأول هو نفسه.</p>
         <button class="btn btn-secondary" type="button" id="copyClaim">نسخ رمز ربط المساهمة</button>
@@ -278,6 +283,29 @@
       </div>
     </form>
     </div>
+
+    <!-- مالك وين؟ ردّ المال بعيون صاحبه (67): الضيف برمز استلامه أو كود تذكرته -->
+    <details class="refund-box" id="refundBox">
+      <summary>مالك وين؟</summary>
+      <p class="event-meta">لو دفعت واتلغت الفعالية أو اتأجلت، شوف مالك وين برمز الاستلام الحفظتو عند المساهمة، أو بكود تذكرتك. الرمز ده حقك براك، ما تشاركو مع زول.</p>
+      <form id="refundForm">
+        <label for="refundCode">رمز الاستلام أو كود التذكرة</label>
+        <input type="password" id="refundCode" dir="ltr" autocomplete="off" maxlength="64">
+        <button class="btn btn-primary" type="submit" id="refundSubmit">شوف مالك وين</button>
+      </form>
+      <div id="refundResult" hidden>
+        <p class="refund-status" id="refundStatus" aria-live="polite"></p>
+        <p class="event-meta" id="refundMeta"></p>
+        <div class="refund-actions" id="refundActions"></div>
+        <div id="refundPayoutWrap" hidden>
+          <label for="refundPayout">حوّل لي هنا (اختياري)</label>
+          <input type="text" id="refundPayout" maxlength="120" autocomplete="off" placeholder="رقم حسابك أو محفظتك">
+          <p class="event-meta">بيظهر للقائد بس عشان يحوّل ليك، وما بيتنشر ولا بيصل في أي إشعار.</p>
+          <button class="btn btn-secondary" type="button" id="refundPayoutSave">احفظ</button>
+        </div>
+      </div>
+      <div class="msg" id="refundMsg" role="status" hidden></div>
+    </details>
 
     <!-- أنشئ كشفك: تحويل الضيف إلى قائد بقالب مشابه، يظهر بعد نجاحه أو الإغلاق -->
     <details class="optional-support" id="optionalSupport" hidden>
@@ -507,6 +535,168 @@
       navigator.clipboard.writeText(text).then(done, function () {});
     }
   });
+
+  /* ── مالك وين؟ ردّ المال بعيون صاحبه (67) ──
+     guest_refund67(p_code, p_action, p_payout_account): الكود رمز
+     استلام مساهمة الضيف أو كود تذكرة، والرد صف الردّ وعنوان
+     الفعالية وحالتها، ورد عام عند كود غلط فلا نكشف شيئًا.
+     returned = القائد قال حوّل، والاكتمال بتأكيد صاحب المال. */
+  var refundBusy = false;
+  function refundCodeValue() {
+    return $('refundCode').value.replace(/[\s-]/g, '').toUpperCase().slice(0, 64);
+  }
+  // تعبئة مسبقة من رمز محفوظ على هذا الجهاز فقط، في حقل مقنّع
+  // لا يظهر مكشوفًا، وبلا توليد رمز جديد لمن لا رمز له.
+  function prefillRefundCode() {
+    if ($('refundCode').value) return;
+    var keys = [claimKey];
+    if (currentEvent && currentEvent.id) {
+      keys.push('kashf_guest_claim_' + String(currentEvent.id).slice(0, 64));
+    }
+    for (var i = 0; i < keys.length; i++) {
+      try {
+        var saved = window.localStorage.getItem(keys[i]);
+        if (saved && /^([0-9A-F]{20}|[0-9A-F]{32})$/.test(saved)) {
+          $('refundCode').value = saved;
+          return;
+        }
+      } catch (e) {}
+    }
+  }
+  function updateRefundBox(ev) {
+    if (ev && (ev.status === 'cancelled' || ev.status === 'postponed')) {
+      $('refundBox').open = true;
+    }
+    prefillRefundCode();
+  }
+  function refundKindLabel(kind) {
+    if (kind === 'ticket') return 'تذكرتك';
+    if (kind === 'share' || kind === 'share_payment') return 'شيرك';
+    if (kind === 'contribution' || kind === 'donation' || kind === 'donor') return 'مساهمتك';
+    return 'مالك';
+  }
+  function refundCurrency(codeValue) {
+    if (!codeValue || codeValue === 'SDG') return 'جنيه';
+    return String(codeValue).slice(0, 12);
+  }
+  function renderRefund(data) {
+    var row = (data && (data.refund || data.row)) || data || {};
+    var eventTitle = data.event_title || row.event_title
+      || (data.event && data.event.title) || '';
+    var eventStatus = data.event_status || row.event_status
+      || (data.event && data.event.status) || '';
+    var kind = refundKindLabel(row.kind);
+    var done = !!row.owner_confirmed_at;
+    var statusText;
+    if (done) {
+      statusText = 'وصل مالك، وأنت أكدت الاستلام. كده الردّ اكتمل.';
+    } else if (row.status === 'waived') {
+      statusText = 'أنت تنازلت عن ردّ ' + kind + '. لو غيّرت رأيك، تقدر تتراجع.';
+    } else if (row.status === 'returned') {
+      statusText = 'القائد قال إنه حوّل مالك. شوف حسابك: وصلك؟';
+    } else {
+      statusText = kind + ' في قائمة الردّ — لسه ما اتردّت.';
+    }
+    $('refundStatus').textContent = statusText;
+    var meta = [];
+    if (eventTitle) meta.push('الفعالية: ' + String(eventTitle).slice(0, 120));
+    if (eventStatus === 'cancelled') meta.push('أُلغيت');
+    else if (eventStatus === 'postponed') meta.push('أُجّلت');
+    else if (eventStatus === 'closed') meta.push('أُغلقت');
+    else if (eventStatus === 'open') meta.push('مفتوحة');
+    if (row.amount != null && isFinite(Number(row.amount))) {
+      meta.push('المبلغ البيرجع ليك: ' + fmt(row.amount)
+        + ' ' + refundCurrency(row.currency_code));
+    }
+    if (row.leader_sent_at && !done) {
+      meta.push('القائد علّم التحويل يوم ' + fmtDate(row.leader_sent_at));
+    }
+    $('refundMeta').textContent = meta.join(' · ');
+
+    var actions = $('refundActions');
+    actions.textContent = '';
+    function addBtn(label, action, primary, confirmText) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'btn ' + (primary ? 'btn-primary' : 'btn-secondary');
+      b.textContent = label;
+      b.disabled = refundBusy;
+      b.addEventListener('click', function () {
+        if (confirmText && !window.confirm(confirmText)) return;
+        refundCall(action);
+      });
+      actions.appendChild(b);
+    }
+    if (!done && row.status === 'returned') {
+      addBtn('وصلني', 'confirm_received', true);
+      addBtn('ما وصلني', 'not_received', false);
+      addBtn('أتنازل عن الردّ', 'waive', false,
+        'متأكد؟ التنازل يعني ما حيرجع ليك المال ده.');
+    } else if (!done && row.status === 'waived') {
+      addBtn('تراجع عن التنازل', 'unwaive', true);
+    } else if (!done) {
+      addBtn('أتنازل عن الردّ', 'waive', false,
+        'متأكد؟ التنازل يعني ما حيرجع ليك المال ده.');
+    }
+    var showPayout = !done && row.status !== 'waived';
+    $('refundPayoutWrap').hidden = !showPayout;
+    if (showPayout && document.activeElement !== $('refundPayout')) {
+      $('refundPayout').value = row.payout_account
+        ? String(row.payout_account).slice(0, 120) : '';
+    }
+    $('refundResult').hidden = false;
+  }
+  function refundCall(action) {
+    var codeValue = refundCodeValue();
+    if (!codeValue) {
+      setMsg($('refundMsg'), 'اكتب رمز الاستلام أو كود التذكرة أولًا.', 'error');
+      return;
+    }
+    if (refundBusy) return;
+    refundBusy = true;
+    $('refundSubmit').disabled = true;
+    $('refundPayoutSave').disabled = true;
+    setMsg($('refundMsg'), 'جارٍ التأكد…', 'info');
+    rpc('guest_refund67', {
+      p_code: codeValue,
+      p_action: action,
+      p_payout_account: action === 'set_payout'
+        ? ($('refundPayout').value.trim().slice(0, 120) || null)
+        : null
+    }).then(function (data) {
+      refundBusy = false;
+      $('refundSubmit').disabled = false;
+      $('refundPayoutSave').disabled = false;
+      if (!data || errorKind(data)) {
+        $('refundResult').hidden = true;
+        setMsg($('refundMsg'),
+          'ما لقينا مال بالرمز ده. تأكد من الرمز وحاول تاني.', 'error');
+        return;
+      }
+      renderRefund(data);
+      var doneMsg = {
+        confirm_received: 'تمام، سجّلنا إن مالك وصلك.',
+        not_received: 'تمام، بلّغنا القائد إن المال لسه ما وصلك.',
+        waive: 'تمام، سجّلنا تنازلك. تقدر تتراجع في أي وقت من هنا.',
+        unwaive: 'تمام، مالك رجع لقائمة الردّ.',
+        set_payout: 'اتحفظ. بيظهر للقائد بس.'
+      }[action];
+      setMsg($('refundMsg'), doneMsg || '', 'ok');
+    }).catch(function (err) {
+      refundBusy = false;
+      $('refundSubmit').disabled = false;
+      $('refundPayoutSave').disabled = false;
+      setMsg($('refundMsg'), friendlyError(err), 'error');
+    });
+  }
+  $('refundForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    refundCall('get');
+  });
+  $('refundPayoutSave').addEventListener('click', function () {
+    refundCall('set_payout');
+  });
+  prefillRefundCode();
 
   function rpc(name, payload) {
     var controller = window.AbortController ? new AbortController() : null;
@@ -1022,6 +1212,8 @@
         : ev.status === 'closed'
           ? 'أُغلقت هذه الصفحة للمشاركة. لمتابعة التفاصيل افتح في تطبيق الكشف أو أدخل كود الانضمام فيه.'
           : p.hint;
+
+    updateRefundBox(ev);
 
     /* غير مدفوعة: نموذج المساهمة مطوي تحت «دعم اختياري» أخيرًا،
        لا في وجه ضيف جاء يؤكد حضوره أو يرى مهامه. */
