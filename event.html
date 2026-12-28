@@ -176,6 +176,7 @@
     <p class="msg info" id="sealStatus" hidden></p>
     <p class="msg info" id="contractStatus" hidden></p>
     <p class="msg info" id="surplusStatus" hidden></p>
+    <p class="msg info" id="shareSummary" hidden></p>
     <div class="trust" id="trustTriangle" hidden>
       <h2>منو أكّد؟</h2>
       <div class="trust-row" id="trustRow"></div>
@@ -1152,8 +1153,26 @@
 
 
   // تأكيد وصول الباقي (52): بانتظار تنفيذه حتى يشهد مستلمه؛ لا اكتمال قبلها.
+  function pendingLine(s) {
+    var p = (s && s.pending) || {};
+    var parts = [];
+    if (Number(p.contributions) > 0) parts.push(fmt(p.contributions) + ' مساهمة');
+    if (Number(p.share) > 0) parts.push(fmt(p.share) + ' دفعة شير');
+    if (Number(p.tickets_paid) > 0) parts.push(fmt(p.tickets_paid) + ' تذكرة مدفوعة');
+    if (Number(p.expenses) > 0) parts.push(fmt(p.expenses) + ' مصروف');
+    return parts.join(' · ');
+  }
+
   function surplusLine(s) {
     if (!s || !s.state || s.state === 'collecting' || s.state === 'closed_no_contract') return '';
+    if (s.state === 'awaiting_decisions') {
+      var pend = pendingLine(s);
+      return 'أُغلق الجمع — في حاجات منتظرة قرار'
+        + (pend ? ': ' + pend : '') + '. لسه ما انتهى الكشف.';
+    }
+    if (s.state === 'closed_deficit') {
+      return 'أُغلق الجمع — الصرف زاد عن الجمع. لسه العجز ما اتحسم.';
+    }
     var fate = {
       beneficiary: 'يُسلَّم للمستلم', return: 'يُرد للمساهمين',
       next_occasion: 'يُرحَّل للمناسبة التالية', charity: 'يُتصدَّق به'
@@ -1244,6 +1263,15 @@
             detail: 'لا مساهمات ولا حجز جديد حتى تُفتح تاني.' + reason };
     }
     var surplus = ev.surplus_seal || {};
+    if (surplus.state === 'awaiting_decisions') {
+      var pend = pendingLine(surplus);
+      return { label: 'أُغلق الجمع — في حاجات منتظرة قرار', closed: true,
+        detail: 'لا مساهمات جديدة.' + (pend ? ' المنتظر: ' + pend + '.' : '') };
+    }
+    if (surplus.state === 'closed_deficit') {
+      return { label: 'أُغلق الجمع — الصرف زاد عن الجمع', closed: true,
+        detail: 'لا مساهمات جديدة، والعجز لسه ما اتحسم.' };
+    }
     if (surplus.state === 'awaiting_surplus') {
       return { label: 'أُغلق الجمع — لسه ما اتأكد وصول الباقي', closed: true,
         detail: 'لا مساهمات جديدة. الباقي بانتظار شهادة مستلمه بتنفيذه كما أُعلن.' };
@@ -1281,6 +1309,11 @@
   function renderEvent(ev) {
     currentEvent = ev;
     if (ev.currency) currency = String(ev.currency).slice(0, 20);
+    else if (ev.currency_code) {
+      currency = ({ SDG: 'جنيه', EGP: 'جنيه مصري', SAR: 'ريال',
+        AED: 'درهم', USD: 'دولار' })[ev.currency_code]
+        || String(ev.currency_code).slice(0, 10);
+    }
     profile = resolveProfile(ev);
     applyProfile(profile, ev);
     if (ev.id && SAFE_ID.test(String(ev.id))) eventId = String(ev.id);
@@ -1341,12 +1374,59 @@
     collectionEl.hidden = !collection;
 
     var totals = ev.totals || {};
+    var pureShare = eventMode === 'share';
+    var shareSum = ev.share_summary || null;
     var collected = Number(totals.collected ?? ev.collected) || 0;
     var budget = Number(ev.budget) || 0;
-    $('statCollected').textContent = fmtMoney(collected);
-    $('statCount').textContent = fmt(totals.confirmed_count ?? ev.confirmed_count);
-    $('statRemaining').textContent =
-      budget > 0 ? fmtMoney(Math.max(budget - collected, 0)) : '—';
+    if (pureShare && shareSum) {
+      collected = Number(shareSum.confirmed_total) || 0;
+      budget = Number(shareSum.expected_total) || 0;
+      $('statCollectedLabel').textContent = 'شير مؤكد';
+      $('statCountLabel').textContent = 'سددوا الشير';
+      $('statRemainingLabel').textContent = 'المتبقي من الشير';
+      $('statCollected').textContent = fmtMoney(collected);
+      $('statCount').textContent = fmt(shareSum.confirmed_count);
+      $('statRemaining').textContent = fmtMoney(shareSum.remaining_total);
+    } else if (pureShare) {
+      $('statCollectedLabel').textContent = 'شير مؤكد';
+      $('statCountLabel').textContent = 'سددوا الشير';
+      $('statRemainingLabel').textContent = 'المتبقي من الشير';
+      $('statCollected').textContent = 'ما قدرنا نتأكد هسي';
+      $('statCount').textContent = '—';
+      $('statRemaining').textContent = '—';
+      budget = 0;
+    } else {
+      $('statCollected').textContent = fmtMoney(collected);
+      $('statCount').textContent = fmt(totals.confirmed_count ?? ev.confirmed_count);
+      $('statRemaining').textContent =
+        budget > 0 ? fmtMoney(Math.max(budget - collected, 0)) : '—';
+    }
+    var shareEl = $('shareSummary');
+    if (pureShare && shareSum) {
+      var shareParts = [
+        'المتوقع: ' + fmtMoney(shareSum.expected_total)
+          + ' من ' + fmt(shareSum.expected_attendees) + ' حاضر',
+        'منتظر التأكيد: ' + fmtMoney(shareSum.pending_total)
+          + ' (' + fmt(shareSum.pending_count) + ' دفعة)',
+        'لسه ما دفعوا: ' + fmt(shareSum.remaining_people)
+      ];
+      if (Number(shareSum.rejected_count) > 0) {
+        shareParts.push('مرفوضة: ' + fmt(shareSum.rejected_count)
+          + ' — خارج المنتظر، وأصحابها لسه عليهم الشير');
+      }
+      if (Number(totals.contributions_confirmed) > 0) {
+        shareParts.push('مساهمات قديمة مؤكدة براها عن مجموع الشير: '
+          + fmtMoney(totals.contributions_confirmed));
+      }
+      shareEl.textContent = 'أرقام الشير من دفعات الشير وحدها. '
+        + shareParts.join(' · ') + '.';
+      shareEl.hidden = false;
+    } else if (pureShare) {
+      shareEl.textContent = 'ما قدرنا نتأكد هسي من أرقام الشير.';
+      shareEl.hidden = false;
+    } else {
+      shareEl.hidden = true;
+    }
     /* غير مدفوعة: ملخص غير مالي أولًا (مقاعد/حضور/مهام) ولا ملخص
        مالي ولا مثلث ثقة مال، حتى لو بقي هدف افتراضي في البيانات. */
     var hideSummary = !profile.money;
@@ -1412,9 +1492,11 @@
       var pct = Math.min(100, Math.round(collected / budget * 100));
       $('progressFill').style.width = pct + '%';
       $('progressBar').setAttribute('aria-valuenow', String(pct));
-      $('progressText').textContent =
-        profile.progressPrefix + fmtMoney(collected) + ' من هدف ' + fmtMoney(budget) +
-        ' (' + fmt(pct) + '٪)';
+      $('progressText').textContent = pureShare
+        ? 'شير مؤكد ' + fmtMoney(collected) + ' من المتوقع '
+          + fmtMoney(budget) + ' (' + fmt(pct) + '٪)'
+        : profile.progressPrefix + fmtMoney(collected) + ' من هدف '
+          + fmtMoney(budget) + ' (' + fmt(pct) + '٪)';
       $('progressWrap').hidden = false;
     }
 
@@ -1473,8 +1555,29 @@
       $('cAmount').value = String(Number(ev.share_amount));
     }
 
+    if (pureShare) {
+      $('contribTitle').textContent = 'سداد الشير';
+      $('contribIntro').textContent =
+        'حوّل مبلغ الشير الثابت إلى حساب الفعالية ثم سجّل سدادك هنا، '
+        + 'والقائد بيأكده بعد المراجعة. المبلغ ثابت من الفعالية، '
+        + 'ما بتختاره بنفسك.';
+      $('cAmountLabel').textContent = 'مبلغ الشير الثابت';
+      $('cAmount').value = String(Number(ev.share_amount) || '');
+      $('cAmount').disabled = true;
+      $('cAnon').closest('.check-row').hidden = true;
+      $('cNote').hidden = true;
+      document.querySelector('label[for="cNote"]').hidden = true;
+      $('cSubmit').textContent = 'تسجيل سداد الشير';
+      $('tiers').hidden = true;
+      if (ev.share_scope !== 'everyone') {
+        shareEl.textContent +=
+          ' السداد من التطبيق للحاضرين المسجلين، لأن الشير للحاضرين فقط.';
+      }
+    }
     $('rsvpForm').hidden = closed;
-    $('contribForm').hidden = closed || ev.can_contribute === false;
+    $('contribForm').hidden = pureShare
+      ? closed || ev.share_scope !== 'everyone'
+      : closed || ev.can_contribute === false;
     if (!profile.money) {
       $('optionalSupport').hidden = $('contribForm').hidden;
     }
@@ -1657,6 +1760,53 @@
 
   $('contribForm').addEventListener('submit', function (e) {
     e.preventDefault();
+    if (eventMode === 'share') {
+      var shareName = $('cName').value.trim().slice(0, 80);
+      if (!shareName) {
+        setMsg($('cMsg'), 'اكتب اسمك أولًا حتى يعرف القائد من سدّد الشير.', 'error');
+        return;
+      }
+      var shareBtn = $('cSubmit');
+      shareBtn.disabled = true;
+      setMsg($('cMsg'), 'جارٍ التسجيل…', 'info');
+      rpc('submit_share_payment', {
+        p_event_id: eventId || null,
+        p_name: shareName,
+        p_phone: null,
+        p_method: $('cMethod').value === 'cash' ? 'cash' : 'transfer',
+        p_client_request_id: contribRequestId,
+        p_join_code: code || null
+      }).then(function (data) {
+        shareBtn.disabled = false;
+        if (errorKind(data)) {
+          setMsg($('cMsg'), 'تعذّر تسجيل سداد الشير. تأكد من الرابط أو الكود وحاول مرة أخرى.', 'error');
+          return;
+        }
+        contribRequestId = rotateId(contribKey);
+        showCreateCard();
+        var shareRef = data && data.transfer_reference
+          ? String(data.transfer_reference) : '';
+        setMsg($('cMsg'),
+          (data && data.duplicate
+            ? 'سدادك مسجل من قبل، لم نكرره. '
+            : 'تم تسجيل سداد الشير. ')
+          + 'حيظهر مؤكدًا بعد تأكيد القائد.'
+          + (shareRef
+            ? ' اكتب رقم عملية التحويل في ملاحظة التحويل: ' + shareRef + '.'
+            : ''),
+          'ok');
+      }).catch(function (err) {
+        shareBtn.disabled = false;
+        setMsg($('cMsg'),
+          err && err.data && err.data.code === '23505'
+            ? 'عندك دفعة شير مسجلة من قبل — لا تدفع مرة ثانية.'
+            : err && err.data && err.data.code === '42501'
+              ? 'باب سداد الشير مقفول الآن، أو الشير للحاضرين المسجلين من التطبيق.'
+              : friendlyError(err),
+          'error');
+      });
+      return;
+    }
     var amount = Number($('cAmount').value);
     var anonymous = $('cAnon').checked;
     var name = anonymous ? 'فاعل خير' : $('cName').value.trim().slice(0, 80);

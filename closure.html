@@ -98,9 +98,9 @@
       <div class="section">
         <h2>حصيلة الكشف</h2>
         <div class="totals">
-          <div class="stat"><b id="totalCollected">—</b><span>جُمع مؤكدًا</span></div>
+          <div class="stat"><b id="totalCollected">—</b><span id="totalCollectedLabel">جُمع مؤكدًا</span></div>
           <div class="stat"><b id="totalSpent">—</b><span>صُرف مؤكدًا</span></div>
-          <div class="stat"><b id="totalRemaining">—</b><span>المتبقي</span></div>
+          <div class="stat"><b id="totalRemaining">—</b><span id="totalRemainingLabel">المتبقي</span></div>
         </div>
         <ul class="rows" id="summaryRows"></ul>
       </div>
@@ -252,8 +252,26 @@
 
 
   // تأكيد وصول الباقي (52): بانتظار تنفيذه حتى يشهد مستلمه؛ لا اكتمال قبلها.
+  function pendingLine(s) {
+    var p = (s && s.pending) || {};
+    var parts = [];
+    if (Number(p.contributions) > 0) parts.push(fmt(p.contributions) + ' مساهمة');
+    if (Number(p.share) > 0) parts.push(fmt(p.share) + ' دفعة شير');
+    if (Number(p.tickets_paid) > 0) parts.push(fmt(p.tickets_paid) + ' تذكرة مدفوعة');
+    if (Number(p.expenses) > 0) parts.push(fmt(p.expenses) + ' مصروف');
+    return parts.join(' · ');
+  }
+
   function surplusLine(s) {
     if (!s || !s.state || s.state === 'collecting' || s.state === 'closed_no_contract') return '';
+    if (s.state === 'awaiting_decisions') {
+      var pend = pendingLine(s);
+      return 'أُغلق الجمع — في حاجات منتظرة قرار'
+        + (pend ? ': ' + pend : '') + '. لسه ما انتهى الكشف.';
+    }
+    if (s.state === 'closed_deficit') {
+      return 'أُغلق الجمع — الصرف زاد عن الجمع. لسه العجز ما اتحسم.';
+    }
     var fate = {
       beneficiary: 'يُسلَّم للمستلم', return: 'يُرد للمساهمين',
       next_occasion: 'يُرحَّل للمناسبة التالية', charity: 'يُتصدَّق به'
@@ -329,6 +347,11 @@
 
   function render(data) {
     if (data.currency) currency = String(data.currency).slice(0, 20);
+    else if (data.currency_code) {
+      currency = ({ SDG: 'جنيه', EGP: 'جنيه مصري', SAR: 'ريال',
+        AED: 'درهم', USD: 'دولار' })[data.currency_code]
+        || String(data.currency_code).slice(0, 10);
+    }
     if (data.id && SAFE_ID.test(String(data.id))) eventId = String(data.id);
 
     var titleEl = $('eventTitle');
@@ -346,20 +369,88 @@
     $('sealDate').textContent = data.closed_at
       ? 'أُغلق في ' + fmtDate(data.closed_at) : '';
 
+    var pureShare = /^share(:|$)/.test(String(data.type || ''));
+    var shareSum = data.share_summary || null;
     var collected = Number(data.collected) || 0;
     var spent = Number(data.spent != null ? data.spent : data.expenses_total) || 0;
     var remaining = data.remaining != null
       ? Number(data.remaining) : collected - spent;
-    $('totalCollected').textContent = fmtMoney(collected);
+    if (pureShare) {
+      $('totalCollectedLabel').textContent = 'شير مؤكد';
+      collected = shareSum ? Number(shareSum.confirmed_total) || 0 : collected;
+    }
+    $('totalCollected').textContent = pureShare && !shareSum
+      ? 'ما قدرنا نتأكد هسي' : fmtMoney(collected);
     $('totalSpent').textContent = fmtMoney(spent);
-    $('totalRemaining').textContent = fmtMoney(remaining);
+    if (remaining < 0) {
+      $('totalRemainingLabel').textContent = 'العجز: الصرف زاد عن الجمع';
+      $('totalRemaining').textContent = fmtMoney(-remaining);
+    } else {
+      $('totalRemainingLabel').textContent = 'المتبقي';
+      $('totalRemaining').textContent = fmtMoney(remaining);
+    }
 
     var summary = $('summaryRows');
     summary.textContent = '';
-    addRow(summary, 'عدد المساهمين المؤكدين', fmt(data.confirmed_count));
+    if (pureShare && shareSum) {
+      addRow(summary, 'شير مؤكد (من دفعات الشير وحدها)',
+        fmtMoney(shareSum.confirmed_total)
+          + ' · سددوا ' + fmt(shareSum.confirmed_count));
+      addRow(summary, 'المتوقع من الشير',
+        fmtMoney(shareSum.expected_total)
+          + ' من ' + fmt(shareSum.expected_attendees) + ' حاضر');
+      addRow(summary, 'دفعات شير منتظرة التأكيد',
+        fmtMoney(shareSum.pending_total)
+          + ' (' + fmt(shareSum.pending_count) + ' دفعة)');
+      if (Number(shareSum.rejected_count) > 0) {
+        addRow(summary, 'دفعات شير مرفوضة (خارج المنتظر)',
+          fmt(shareSum.rejected_count));
+      }
+      addRow(summary, 'لسه ما دفعوا الشير',
+        fmt(shareSum.remaining_people) + ' · المتبقي '
+          + fmtMoney(shareSum.remaining_total));
+      if (Number(data.contributions_confirmed) > 0) {
+        addRow(summary, 'مساهمات قديمة مؤكدة (براها عن مجموع الشير)',
+          fmtMoney(data.contributions_confirmed));
+      }
+    } else if (pureShare) {
+      addRow(summary, 'أرقام الشير', 'ما قدرنا نتأكد هسي من أرقام الشير');
+    } else {
+      if (Number(data.contributions_confirmed) > 0
+          || (!Number(data.share_confirmed)
+              && !Number(data.tickets_revenue))) {
+        addRow(summary, 'مساهمات مؤكدة',
+          fmtMoney(data.contributions_confirmed != null
+            ? data.contributions_confirmed : collected));
+      }
+      if (Number(data.share_confirmed) > 0) {
+        addRow(summary, 'شير مؤكد (من دفعات الشير وحدها)',
+          fmtMoney(data.share_confirmed));
+      }
+      if (Number(data.tickets_revenue) > 0) {
+        addRow(summary, 'تذاكر مؤكدة مدفوعة',
+          fmtMoney(data.tickets_revenue));
+      }
+      addRow(summary, 'عدد المساهمين المؤكدين', fmt(data.confirmed_count));
+    }
+    if (remaining < 0) {
+      addRow(summary, 'العجز', 'الصرف زاد عن الجمع بـ' + fmtMoney(-remaining));
+    }
     if (Number(data.pending_count) > 0) {
       addRow(summary, 'مساهمات بقيت منتظر التأكيد (لا تدخل المجاميع)',
         fmt(data.pending_count));
+    }
+    if (Number(data.share_pending_count) > 0 && !pureShare) {
+      addRow(summary, 'دفعات شير منتظرة التأكيد (لا تدخل المؤكد)',
+        fmt(data.share_pending_count));
+    }
+    if (Number(data.tickets_pending_paid_count) > 0) {
+      addRow(summary, 'تذاكر مدفوعة منتظرة التأكيد (لا تدخل المؤكد)',
+        fmt(data.tickets_pending_paid_count));
+    }
+    if (Number(data.expenses_pending_count) > 0) {
+      addRow(summary, 'مصروفات منتظرة التأكيد (لا تدخل الصرف)',
+        fmt(data.expenses_pending_count));
     }
     if (Number(data.budget) > 0) {
       addRow(summary, 'هدف الكشف', fmtMoney(data.budget));
@@ -368,7 +459,13 @@
     if (sealText) addRow(summary, 'تأكيد الاستلام', sealText.replace(/^تأكيد الاستلام: /, ''));
     var surplusText = surplusLine(data.surplus_seal);
     if (surplusText) addRow(summary, 'تأكيد وصول الباقي', surplusText);
-    if (data.surplus_seal && data.surplus_seal.state === 'awaiting_surplus') {
+    if (data.surplus_seal
+        && data.surplus_seal.state === 'awaiting_decisions') {
+      $('sealTitle').innerHTML = 'في حاجات<br>منتظرة قرار';
+    } else if (data.surplus_seal
+        && data.surplus_seal.state === 'closed_deficit') {
+      $('sealTitle').innerHTML = 'الصرف زاد<br>عن الجمع';
+    } else if (data.surplus_seal && data.surplus_seal.state === 'awaiting_surplus') {
       $('sealTitle').innerHTML = 'بانتظار تنفيذ<br>الباقي';
     } else if (data.surplus_seal && (data.surplus_seal.state === 'completed'
         || data.surplus_seal.state === 'completed_no_surplus')) {
@@ -393,10 +490,18 @@
     // نص مشاركة واتساب: نفس روح ملخص الشفافية العام، بلا أسماء.
     var lines = [
       'ملخص بعد القفل — ' + titleEl.textContent,
-      'جُمع مؤكدًا: ' + fmtMoney(collected),
+      pureShare
+        ? 'شير مؤكد: ' + (shareSum
+            ? fmtMoney(shareSum.confirmed_total)
+            : 'ما قدرنا نتأكد هسي من أرقام الشير')
+        : 'جُمع مؤكدًا: ' + fmtMoney(collected),
       'صُرف مؤكدًا: ' + fmtMoney(spent),
-      'المتبقي: ' + fmtMoney(remaining),
-      'عدد المساهمين المؤكدين: ' + fmt(data.confirmed_count),
+      remaining < 0
+        ? 'العجز: الصرف زاد عن الجمع بـ' + fmtMoney(-remaining)
+        : 'المتبقي: ' + fmtMoney(remaining),
+      pureShare && shareSum
+        ? 'سددوا الشير: ' + fmt(shareSum.confirmed_count)
+        : 'عدد المساهمين المؤكدين: ' + fmt(data.confirmed_count),
       sealText,
       surplusText,
       contractText,
