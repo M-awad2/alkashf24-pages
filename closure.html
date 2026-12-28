@@ -93,7 +93,7 @@
         <b id="sealTitle">تأكيد إغلاق<br>موثق</b>
         <span id="sealDate"></span>
       </div>
-      <p class="note">أرقام مؤكدة فقط. لا تظهر هنا أسماء مساهمين ولا هواتف ولا إيصالات.</p>
+      <p class="note" id="closureNote">أرقام مؤكدة فقط. لا تظهر هنا أسماء مساهمين ولا هواتف ولا إيصالات.</p>
 
       <div class="section">
         <h2>حصيلة الكشف</h2>
@@ -256,7 +256,7 @@
     var p = (s && s.pending) || {};
     var parts = [];
     if (Number(p.contributions) > 0) parts.push(fmt(p.contributions) + ' مساهمة');
-    if (Number(p.share) > 0) parts.push(fmt(p.share) + ' دفعة حصة');
+    if (Number(p.share) > 0) parts.push(fmt(p.share) + ' دفعة شير');
     if (Number(p.tickets_paid) > 0) parts.push(fmt(p.tickets_paid) + ' تذكرة مدفوعة');
     if (Number(p.expenses) > 0) parts.push(fmt(p.expenses) + ' مصروف');
     return parts.join(' · ');
@@ -371,14 +371,36 @@
 
     var pureShare = /^share(:|$)/.test(String(data.type || ''));
     var shareSum = data.share_summary || null;
+    /* فعالية حدث/حضور أو مهام أو تذاكر مجانية بلا مساهمة وبلا شير:
+       لا عملة ولا أرقام مال ولا نص مساهمات في صفحة الإغلاق. */
+    var modeHead = String(data.type || '').split(':')[0];
+    var hasMoney = modeHead === 'donation' || pureShare || !!shareSum
+      || Number(data.contributions_confirmed) > 0
+      || Number(data.share_confirmed) > 0
+      || Number(data.tickets_revenue) > 0
+      || Number(data.expenses_total) > 0
+      || Number(data.pending_count) > 0
+      || Number(data.share_pending_count) > 0
+      || Number(data.tickets_pending_paid_count) > 0;
+    if (!hasMoney) {
+      $('closureNote').textContent = 'ملخص إغلاق الفعالية كما سجّله القائد.';
+    }
     var collected = Number(data.collected) || 0;
     var spent = Number(data.spent != null ? data.spent : data.expenses_total) || 0;
     var remaining = data.remaining != null
       ? Number(data.remaining) : collected - spent;
     if (pureShare) {
-      $('totalCollectedLabel').textContent = 'حصة مؤكد';
+      $('totalCollectedLabel').textContent = 'شير مؤكد';
       collected = shareSum ? Number(shareSum.confirmed_total) || 0 : collected;
     }
+    if (!hasMoney) {
+      $('totalCollectedLabel').textContent = 'حضور مؤكد';
+      $('totalCollected').textContent = fmt(data.attending_count);
+      $('totalSpent').textContent = fmt(data.participants_count);
+      document.querySelector('#totalSpent + span').textContent = 'مشارك';
+      $('totalRemainingLabel').textContent = 'تذاكر مؤكدة';
+      $('totalRemaining').textContent = fmt(data.tickets_confirmed_count);
+    } else {
     $('totalCollected').textContent = pureShare && !shareSum
       ? 'تعذّر التحقق حاليًا' : fmtMoney(collected);
     $('totalSpent').textContent = fmtMoney(spent);
@@ -389,32 +411,42 @@
       $('totalRemainingLabel').textContent = 'المتبقي';
       $('totalRemaining').textContent = fmtMoney(remaining);
     }
+    }
 
     var summary = $('summaryRows');
     summary.textContent = '';
-    if (pureShare && shareSum) {
-      addRow(summary, 'حصة مؤكد (من دفعات الحصص وحدها)',
+    if (!hasMoney) {
+      addRow(summary, 'حضور مؤكد', fmt(data.attending_count));
+      addRow(summary, 'مشاركون', fmt(data.participants_count));
+      if (Number(data.tickets_confirmed_count) > 0) {
+        addRow(summary, 'تذاكر مؤكدة', fmt(data.tickets_confirmed_count));
+      }
+      if (Number(data.ratings_count) > 0) {
+        addRow(summary, 'تقييمات', fmt(data.ratings_count));
+      }
+    } else if (pureShare && shareSum) {
+      addRow(summary, 'شير مؤكد (من دفعات الشير وحدها)',
         fmtMoney(shareSum.confirmed_total)
           + ' · سددوا ' + fmt(shareSum.confirmed_count));
-      addRow(summary, 'المتوقع من الحصة',
+      addRow(summary, 'المتوقع من الشير',
         fmtMoney(shareSum.expected_total)
           + ' من ' + fmt(shareSum.expected_attendees) + ' حاضر');
-      addRow(summary, 'دفعات حصة بانتظار التأكيد',
+      addRow(summary, 'دفعات شير بانتظار التأكيد',
         fmtMoney(shareSum.pending_total)
           + ' (' + fmt(shareSum.pending_count) + ' دفعة)');
       if (Number(shareSum.rejected_count) > 0) {
-        addRow(summary, 'دفعات حصة مرفوضة (خارج المنتظر)',
+        addRow(summary, 'دفعات شير مرفوضة (خارج المنتظر)',
           fmt(shareSum.rejected_count));
       }
-      addRow(summary, 'لم دفعوا الحصة',
+      addRow(summary, 'لم دفعوا الشير',
         fmt(shareSum.remaining_people) + ' · المتبقي '
           + fmtMoney(shareSum.remaining_total));
       if (Number(data.contributions_confirmed) > 0) {
-        addRow(summary, 'مساهمات قديمة مؤكدة (منفصلة عن مجموع الحصة)',
+        addRow(summary, 'مساهمات قديمة مؤكدة (منفصلة عن مجموع الشير)',
           fmtMoney(data.contributions_confirmed));
       }
     } else if (pureShare) {
-      addRow(summary, 'أرقام الحصة', 'تعذّر التحقق حاليًا من أرقام الحصة');
+      addRow(summary, 'أرقام الشير', 'تعذّر التحقق حاليًا من أرقام الشير');
     } else {
       if (Number(data.contributions_confirmed) > 0
           || (!Number(data.share_confirmed)
@@ -424,7 +456,7 @@
             ? data.contributions_confirmed : collected));
       }
       if (Number(data.share_confirmed) > 0) {
-        addRow(summary, 'حصة مؤكد (من دفعات الحصص وحدها)',
+        addRow(summary, 'شير مؤكد (من دفعات الشير وحدها)',
           fmtMoney(data.share_confirmed));
       }
       if (Number(data.tickets_revenue) > 0) {
@@ -433,46 +465,46 @@
       }
       addRow(summary, 'عدد المساهمين المؤكدين', fmt(data.confirmed_count));
     }
-    if (remaining < 0) {
+    if (hasMoney && remaining < 0) {
       addRow(summary, 'العجز', 'الصرف زاد عن الجمع بـ' + fmtMoney(-remaining));
     }
-    if (Number(data.pending_count) > 0) {
+    if (hasMoney && Number(data.pending_count) > 0) {
       addRow(summary, 'مساهمات بقيت بانتظار التأكيد (لا تدخل المجاميع)',
         fmt(data.pending_count));
     }
-    if (Number(data.share_pending_count) > 0 && !pureShare) {
-      addRow(summary, 'دفعات حصة بانتظار التأكيد (لا تدخل المؤكد)',
+    if (hasMoney && Number(data.share_pending_count) > 0 && !pureShare) {
+      addRow(summary, 'دفعات شير بانتظار التأكيد (لا تدخل المؤكد)',
         fmt(data.share_pending_count));
     }
-    if (Number(data.tickets_pending_paid_count) > 0) {
+    if (hasMoney && Number(data.tickets_pending_paid_count) > 0) {
       addRow(summary, 'تذاكر مدفوعة بانتظار التأكيد (لا تدخل المؤكد)',
         fmt(data.tickets_pending_paid_count));
     }
-    if (Number(data.expenses_pending_count) > 0) {
+    if (hasMoney && Number(data.expenses_pending_count) > 0) {
       addRow(summary, 'مصروفات بانتظار التأكيد (لا تدخل الصرف)',
         fmt(data.expenses_pending_count));
     }
-    if (Number(data.budget) > 0) {
+    if (hasMoney && Number(data.budget) > 0) {
       addRow(summary, 'هدف الكشف', fmtMoney(data.budget));
     }
     var sealText = sealLine(data.beneficiary_seal);
-    if (sealText) addRow(summary, 'تأكيد الاستلام', sealText.replace(/^تأكيد الاستلام: /, ''));
+    if (hasMoney && sealText) addRow(summary, 'تأكيد الاستلام', sealText.replace(/^تأكيد الاستلام: /, ''));
     var surplusText = surplusLine(data.surplus_seal);
-    if (surplusText) addRow(summary, 'تأكيد وصول المبلغ المتبقي', surplusText);
-    if (data.surplus_seal
+    if (hasMoney && surplusText) addRow(summary, 'تأكيد وصول المبلغ المتبقي', surplusText);
+    if (hasMoney && data.surplus_seal
         && data.surplus_seal.state === 'awaiting_decisions') {
       $('sealTitle').innerHTML = 'في إجراءات<br>بانتظار قرار';
-    } else if (data.surplus_seal
+    } else if (hasMoney && data.surplus_seal
         && data.surplus_seal.state === 'closed_deficit') {
       $('sealTitle').innerHTML = 'الصرف زاد<br>عن الجمع';
-    } else if (data.surplus_seal && data.surplus_seal.state === 'awaiting_surplus') {
+    } else if (hasMoney && data.surplus_seal && data.surplus_seal.state === 'awaiting_surplus') {
       $('sealTitle').innerHTML = 'بانتظار تنفيذ<br>المبلغ المتبقي';
-    } else if (data.surplus_seal && (data.surplus_seal.state === 'completed'
+    } else if (hasMoney && data.surplus_seal && (data.surplus_seal.state === 'completed'
         || data.surplus_seal.state === 'completed_no_surplus')) {
       $('sealTitle').innerHTML = 'اكتمل<br>الكشف';
     }
     var contractText = contractLine(data);
-    if (contractText) addRow(summary, 'إغلاق المساهمات والمبلغ المتبقي', contractText.replace(/^إغلاق المساهمات والمبلغ المتبقي: /, ''));
+    if (hasMoney && contractText) addRow(summary, 'إغلاق المساهمات والمبلغ المتبقي', contractText.replace(/^إغلاق المساهمات والمبلغ المتبقي: /, ''));
 
     var expenses = Array.isArray(data.expenses) ? data.expenses : [];
     var expenseRows = $('expenseRows');
@@ -484,23 +516,29 @@
     });
     $('expensesSection').hidden = !expenseRows.children.length;
 
-    renderTrust(data);
+    if (hasMoney) renderTrust(data); else $('trustTriangle').hidden = true;
     $('closureBody').hidden = false;
 
     // نص مشاركة واتساب: نفس روح ملخص الشفافية العام، بلا أسماء.
-    var lines = [
+    var lines = !hasMoney ? [
+      'ملخص بعد القفل — ' + titleEl.textContent,
+      'حضور مؤكد: ' + fmt(data.attending_count),
+      'مشاركون: ' + fmt(data.participants_count),
+      'التفاصيل: ' + closureUrl(),
+      'عندك مناسبة أو تجمع أو حملة؟ أنشئ فعاليتك بقالب مشابه من صفحة الإغلاق نفسها.'
+    ] : [
       'ملخص بعد القفل — ' + titleEl.textContent,
       pureShare
-        ? 'حصة مؤكد: ' + (shareSum
+        ? 'شير مؤكد: ' + (shareSum
             ? fmtMoney(shareSum.confirmed_total)
-            : 'تعذّر التحقق حاليًا من أرقام الحصة')
+            : 'تعذّر التحقق حاليًا من أرقام الشير')
         : 'جُمع مؤكدًا: ' + fmtMoney(collected),
       'صُرف مؤكدًا: ' + fmtMoney(spent),
       remaining < 0
         ? 'العجز: الصرف زاد عن الجمع بـ' + fmtMoney(-remaining)
         : 'المتبقي: ' + fmtMoney(remaining),
       pureShare && shareSum
-        ? 'سددوا الحصة: ' + fmt(shareSum.confirmed_count)
+        ? 'سددوا الشير: ' + fmt(shareSum.confirmed_count)
         : 'عدد المساهمين المؤكدين: ' + fmt(data.confirmed_count),
       sealText,
       surplusText,
