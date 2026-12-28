@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>تأكيد الاستلام — الكشف</title>
 <meta name="description" content="تأكيد استلام المستلم أو المورّد في تطبيق الكشف، برابط خاص يعمل مرة واحدة.">
-<!-- رابط يحمل كود تأكيد في جزء الرابط بعد #: لا فهرسة ولا تسريب Referer -->
+<!-- رابط يحمل رمز تأكيد في جزء الرابط بعد #: لا فهرسة ولا تسريب Referer -->
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <style>
@@ -83,10 +83,10 @@
   function $(id) { return document.getElementById(id); }
   function setMsg(el, text) { el.textContent = text; el.hidden = !text; }
 
-  // الكود في جزء الرابط بعد # فقط: لا يصل إلى خادم الصفحات ولا سجلاته.
+  // الرمز في جزء الرابط بعد # فقط: لا يصل إلى خادم الصفحات ولا سجلاته.
   var code = decodeURIComponent((window.location.hash || '').replace(/^#/, ''))
     .replace(/[^A-Za-z0-9]/g, '').toUpperCase();
-  // إزالة الكود من شريط العنوان بعد قراءته حتى لا يبقى في سجل المتصفح ظاهرًا.
+  // إزالة الرمز من شريط العنوان بعد قراءته حتى لا يبقى في سجل المتصفح ظاهرًا.
   if (window.history && history.replaceState) {
     history.replaceState(null, '', window.location.pathname + window.location.search);
   }

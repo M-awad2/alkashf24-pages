@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>الدخول إلى فعالية بكود — الكشف</title>
-<meta name="description" content="ادخل بكود الانضمام لعرض فعالية في تطبيق الكشف وتأكيد الحضور أو المساهمة دون حساب.">
+<title>الدخول إلى فعالية برمز — الكشف</title>
+<meta name="description" content="ادخل برمز الانضمام لعرض فعالية في تطبيق الكشف وتأكيد الحضور أو المساهمة دون حساب.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <meta property="og:type" content="website">
-<meta property="og:title" content="الدخول إلى فعالية بكود — الكشف">
+<meta property="og:title" content="الدخول إلى فعالية برمز — الكشف">
 <meta property="og:description" content="اعرض الفعالية وأكّد حضورك أو ساهم دون حساب ودون تحميل التطبيق.">
 <meta property="og:locale" content="ar_SD">
 <style>
@@ -43,11 +43,11 @@
   <div class="card">
     <div class="logo" aria-hidden="true">ك</div>
     <h1>الكشف</h1>
-    <p class="tagline">كل كشف صفحة، وكل مشاركة سطر، وكل تأكيد يطمّن.</p>
-    <p class="intro">معك كود انضمام أرسله منظم فعالية؟ أدخله لعرض الفعالية وتأكيد حضورك أو المساهمة فيها، دون حساب ودون تحميل التطبيق.</p>
+    <p class="tagline">فعالياتك في مكان واحد.</p>
+    <p class="intro">معك رمز انضمام أرسله منظم فعالية؟ أدخله لعرض الفعالية وتأكيد حضورك أو المساهمة فيها، دون حساب ودون تحميل التطبيق.</p>
 
     <form id="codeForm">
-      <label for="codeInput">كود الانضمام</label>
+      <label for="codeInput">رمز الانضمام</label>
       <input type="text" id="codeInput" dir="ltr" autocomplete="off" autocapitalize="characters" maxlength="17" placeholder="ABCD-EFGH-JKMN" required>
       <button class="btn btn-primary" type="submit">عرض الفعالية</button>
       <div class="msg error" id="error" role="alert" hidden></div>
@@ -59,7 +59,7 @@
       href="#" وأزل aria-disabled وملاحظة «قريبًا».
     -->
     <a class="btn btn-secondary" id="downloadApp" href="#" aria-disabled="true">حمّل تطبيق الكشف (قريبًا على المتجر)</a>
-    <p class="note">لا نطلب رقم هاتفك ولا أي بيانات حساب في هذه الصفحة. الكود وحده يكفي لعرض الفعالية.</p>
+    <p class="note">لا نطلب رقم هاتفك ولا أي بيانات حساب في هذه الصفحة. الرمز وحده يكفي لعرض الفعالية.</p>
   </div>
 
   <footer>
@@ -71,8 +71,8 @@
 <script>
 (function () {
   'use strict';
-  // صفحة دخول فقط: تتحقق من شكل الكود ثم تنقل إلى event.html?code=…
-  // حيث يتحقق الخادم (guest_event_view) من الكود فعليًا. لا تُحفظ
+  // صفحة دخول فقط: تتحقق من شكل الرمز ثم تنقل إلى event.html?code=…
+  // حيث يتحقق الخادم (guest_event_view) من الرمز فعليًا. لا تُحفظ
   // أي بيانات هنا ولا تُرسل إلى أي جهة.
   var CODE_SHAPE = /^[A-Za-z0-9-]{8,17}$/;
 
@@ -82,7 +82,7 @@
     var errorBox = document.getElementById('error');
     var code = input.value.trim().replace(/[^A-Za-z0-9]/g, '').toUpperCase().replace(/O/g,'0').replace(/[IL]/g,'1');
     if (code.length !== 8 && code.length !== 12) {
-      errorBox.textContent = 'الكود غير مكتمل. انسخه كما أرسله القائد تمامًا، دون مسافات.';
+      errorBox.textContent = 'الرمز غير مكتمل. انسخه كما أرسله القائد تمامًا، دون مسافات.';
       errorBox.hidden = false;
       input.focus();
       return;

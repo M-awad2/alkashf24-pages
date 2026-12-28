@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ملخص بعد القفل</title>
 <meta name="description" content="إغلاق موثق لفعالية في تطبيق الكشف: ما جُمع وما صُرف وما تبقى، دون أسماء أو هواتف أو إيصالات.">
-<!-- صفحة مشاركة قد تحمل كود وصول في الرابط: لا فهرسة ولا تسريب Referer -->
+<!-- صفحة مشاركة قد تحمل رمز وصول في الرابط: لا فهرسة ولا تسريب Referer -->
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <meta property="og:type" content="website">
@@ -79,7 +79,7 @@
     <div class="head">
       <div class="logo" aria-hidden="true">ك</div>
       <h1>الكشف</h1>
-      <p class="tagline">كل كشف صفحة، وكل مشاركة سطر، وكل تأكيد يطمّن.</p>
+      <p class="tagline">فعالياتك في مكان واحد.</p>
 
       <p class="event-title" id="eventTitle" hidden></p>
       <p class="event-meta" id="eventMeta" hidden></p>
@@ -106,7 +106,7 @@
       </div>
 
       <div class="trust" id="trustTriangle" hidden>
-        <h2>منو أكّد؟</h2>
+        <h2>من أكّد؟</h2>
         <div class="trust-row" id="trustRow"></div>
       </div>
 
@@ -121,7 +121,7 @@
       <button class="btn btn-secondary" type="button" id="copyLink" hidden>نسخ رابط الإغلاق</button>
       <div class="msg ok" id="copyMsg" role="status" hidden></div>
       <button class="btn btn-secondary" type="button" id="printBtn" hidden>طباعة أو حفظ PDF</button>
-      <a class="btn btn-primary" id="createApp" href="#" hidden>عندك مناسبة؟ أنشئ كشفك بقالب مشابه</a>
+      <a class="btn btn-primary" id="createApp" href="#" hidden>عندك مناسبة؟ أنشئ فعاليتك بقالب مشابه</a>
       <a class="btn btn-secondary" id="eventLink" href="#" hidden>صفحة الفعالية</a>
       <a class="btn btn-primary" id="openApp" href="#" hidden>افتح في تطبيق الكشف</a>
       <!--
@@ -130,12 +130,12 @@
         href="#" وأزل aria-disabled وملاحظة «قريبًا».
       -->
       <a class="btn btn-primary" id="downloadApp" href="#" aria-disabled="true">حمّل تطبيق الكشف (قريبًا على المتجر)</a>
-      <p class="note" id="shareNote" hidden>تنبيه: رابط هذه الصفحة قد يحتوي كود وصول الفعالية، فشاركه فقط مع من تريدهم أن يروا الإغلاق.</p>
+      <p class="note" id="shareNote" hidden>تنبيه: رابط هذه الصفحة قد يحتوي رمز وصول الفعالية، فشاركه فقط مع من تريدهم أن يروا الإغلاق.</p>
     </div>
   </div>
 
   <footer>
-    <a href="guest.html">الدخول بكود</a> ·
+    <a href="guest.html">الدخول برمز</a> ·
     <a href="privacy.html">سياسة الخصوصية</a> ·
     <a href="delete-account.html">حذف الحساب</a>
   </footer>
@@ -154,9 +154,9 @@
 
   /* ── عقد public_closure(p_event_id text, p_code text) ───────────────
      POST إلى {SUPABASE_URL}/rest/v1/rpc/public_closure بترويسات anon.
-     يُرجع إغلاق فعالية عامة بالمعرّف، أو خاصة بالكود الصحيح، وفقط
+     يُرجع إغلاق فعالية عامة بالمعرّف، أو خاصة بالرمز الصحيح، وفقط
      بعد إغلاقها فعلًا. مجاميع وعناوين مصروفات فقط — لا أسماء مساهمين
-     ولا هواتف ولا إيصالات، كما في ملخص الشفافية العام بالتطبيق
+     ولا هواتف ولا إيصالات، كلا يوجد ملخص الشفافية العام بالتطبيق
      (utils/exportReport.ts). الرد المفضل jsonb واحد:
        { ok: true, id, title, organizer_name, date, closed_at,
          currency, collected, spent, remaining, confirmed_count,
@@ -217,8 +217,8 @@
     if (/medical|علاج|طبي/.test(hay)) return 'medical';
     if (/^tickets/.test(type)) return 'tickets';
     if (/^tasks/.test(type)) return /cleaning|نظافة/.test(hay) ? 'cleaning' : 'tasks';
-    if (/^share/.test(type) || /جمعة/.test(hay)) return 'jamaa';
-    if (/trip|رحلة|طلعة/.test(hay)) return 'trip';
+    if (/^share/.test(type) || /تجمع/.test(hay)) return 'jamaa';
+    if (/trip|رحلة|رحلة/.test(hay)) return 'trip';
     if (/wedding|زواج|عرس/.test(hay)) return 'wedding';
     if (/birth|مولود|سماية/.test(hay)) return 'baby';
     if (/cleaning|نظافة/.test(hay)) return 'cleaning';
@@ -227,7 +227,7 @@
   }
 
   function closureUrl() {
-    // رابط المشاركة هو رابط الصفحة الحالي نفسه (بالمعرّف والكود إن وُجدا).
+    // رابط المشاركة هو رابط الصفحة الحالي نفسه (بالمعرّف والرمز إن وُجدا).
     return window.location.href.split('#')[0];
   }
 
@@ -251,12 +251,12 @@
 
 
 
-  // تأكيد وصول الباقي (52): بانتظار تنفيذه حتى يشهد مستلمه؛ لا اكتمال قبلها.
+  // تأكيد وصول المبلغ المتبقي (52): بانتظار تنفيذه حتى يشهد مستلمه؛ لا اكتمال قبلها.
   function pendingLine(s) {
     var p = (s && s.pending) || {};
     var parts = [];
     if (Number(p.contributions) > 0) parts.push(fmt(p.contributions) + ' مساهمة');
-    if (Number(p.share) > 0) parts.push(fmt(p.share) + ' دفعة شير');
+    if (Number(p.share) > 0) parts.push(fmt(p.share) + ' دفعة حصة');
     if (Number(p.tickets_paid) > 0) parts.push(fmt(p.tickets_paid) + ' تذكرة مدفوعة');
     if (Number(p.expenses) > 0) parts.push(fmt(p.expenses) + ' مصروف');
     return parts.join(' · ');
@@ -266,58 +266,58 @@
     if (!s || !s.state || s.state === 'collecting' || s.state === 'closed_no_contract') return '';
     if (s.state === 'awaiting_decisions') {
       var pend = pendingLine(s);
-      return 'أُغلق الجمع — في حاجات منتظرة قرار'
-        + (pend ? ': ' + pend : '') + '. لسه ما انتهى الكشف.';
+      return 'أُغلق الجمع — في إجراءات بانتظار قرار'
+        + (pend ? ': ' + pend : '') + '. لم انتهى الكشف.';
     }
     if (s.state === 'closed_deficit') {
-      return 'أُغلق الجمع — الصرف زاد عن الجمع. لسه العجز ما اتحسم.';
+      return 'أُغلق الجمع — الصرف زاد عن الجمع. لا يزال العجز ما اتحسم.';
     }
     var fate = {
       beneficiary: 'يُسلَّم للمستلم', return: 'يُرد للمساهمين',
       next_occasion: 'يُرحَّل للمناسبة التالية', charity: 'يُتصدَّق به'
     }[s.policy] || '';
-    if (s.state === 'completed_no_surplus') return 'اكتمل الكشف: أُغلق الجمع ولا باقي متبقيًا لتنفيذه.';
+    if (s.state === 'completed_no_surplus') return 'اكتملت الفعالية: أُغلق الجمع ولا متبقٍ متبقيًا لتنفيذه.';
     var who = s.confirmed_label ? String(s.confirmed_label).slice(0, 80)
       : s.recipient_label ? String(s.recipient_label).slice(0, 80) : '';
     var dest = s.destination_label ? String(s.destination_label).slice(0, 120) : '';
     if (s.state === 'completed') {
-      return 'اكتمل الكشف: نُفّذ الباقي كما أُعلن' + (fate ? ' (' + fate + ')' : '')
+      return 'اكتملت الفعالية: نُفّذ المبلغ المتبقي كما أُعلن' + (fate ? ' (' + fate + ')' : '')
         + (who ? '، وشهد ' + who + ' بتنفيذه بنفسه' : '، وشهد مستلمه بتنفيذه بنفسه')
         + (dest ? ' — المناسبة التالية: ' + dest : '') + '.'
         + (s.policy === 'return' ? ' شهادة الشاهد المستقل لا توثّق استلام كل مساهم على حدة.' : '')
-        + (s.policy === 'next_occasion' ? ' التطبيق لا ينقل مالًا بين كشفين.' : '');
+        + (s.policy === 'next_occasion' ? ' التطبيق لا ينقل مالًا بين فعاليتين.' : '');
     }
-    var base = 'لسه ما اتأكد وصول الباقي: أُغلق الجمع وفي باقي'
+    var base = 'لم يُؤكَّد وصول المبلغ المتبقي: أُغلق الجمع وفي متبقٍ'
       + (fate ? '، والمصير المعلن أنه ' + fate : '');
-    if (s.seal_status === 'stale') return base + '. تغيّر مقدار الباقي بعد إصدار رابط الشهادة، فلا تُقبل شهادة اللقطة القديمة — يلزم رابط جديد بالمقدار الحالي.';
-    if (s.seal_status === 'pending') return base + '. رابط شهادة التنفيذ بانتظار ' + (who || 'مستلم الباقي') + ' — لم يشهد بالتنفيذ بعد.';
+    if (s.seal_status === 'stale') return base + '. تغيّر مقدار المبلغ المتبقي بعد إصدار رابط الشهادة، فلا تُقبل شهادة اللقطة القديمة — يلزم رابط جديد بالمقدار الحالي.';
+    if (s.seal_status === 'pending') return base + '. رابط شهادة التنفيذ بانتظار ' + (who || 'مستلم المبلغ المتبقي') + ' — لم يشهد بالتنفيذ بعد.';
     if (s.seal_status === 'expired') return base + '. انتهت صلاحية رابط الشهادة دون تأكيد — لم يُشهد بالتنفيذ بعد.';
     if (s.seal_status === 'revoked') return base + '. أُلغي رابط الشهادة — لم يُشهد بالتنفيذ بعد.';
     return base + ' — لم يُشهد بتنفيذه بعد.';
   }
 
-  // القفل والباقي من البداية المعلن من البداية (50).
+  // إغلاق المساهمات والمبلغ المتبقي المعلن من البداية (50).
   function contractLine(ev) {
     var surplus = {
-      beneficiary: 'الباقي يُسلَّم للمستلم',
-      return: 'الباقي يُرد للمساهمين',
-      next_occasion: 'الباقي يُرحَّل للمناسبة التالية',
-      charity: 'الباقي يُتصدَّق به'
+      beneficiary: 'المبلغ المتبقي يُسلَّم للمستلم',
+      return: 'المبلغ المتبقي يُرد للمساهمين',
+      next_occasion: 'المبلغ المتبقي يُرحَّل للمناسبة التالية',
+      charity: 'المبلغ المتبقي يُتصدَّق به'
     };
     var parts = [];
     if (ev.collection_closes_at) {
       var closes = new Date(ev.collection_closes_at);
       if (!isNaN(closes.getTime())) {
         parts.push((closes.getTime() <= Date.now()
-          ? 'أُغلق الجمع في ' : 'لسه بنستقبل مساهمات حتى ') + fmtDate(ev.collection_closes_at));
+          ? 'أُغلق الجمع في ' : 'المساهمات مفتوحة حتى ') + fmtDate(ev.collection_closes_at));
       }
     }
     if (surplus[ev.surplus_policy]) parts.push(surplus[ev.surplus_policy]);
-    if (ev.cash_only) parts.push('الدفع كاش فقط');
-    return parts.length ? 'القفل والباقي من البداية: ' + parts.join(' · ') : '';
+    if (ev.cash_only) parts.push('الدفع نقدًا فقط');
+    return parts.length ? 'إغلاق المساهمات والمبلغ المتبقي: ' + parts.join(' · ') : '';
   }
 
-  // منو أكّد؟ عند الإغلاق: مساهمون · قائد · مستلم بحالات صادقة.
+  // من أكّد؟ عند الإغلاق: مساهمون · قائد · مستلم بحالات صادقة.
   function renderTrust(data) {
     var confirmed = Number(data.confirmed_count) || 0;
     var pending = Number(data.pending_count) || 0;
@@ -325,7 +325,7 @@
     var vertices = [
       { label: 'المساهمون', done: confirmed > 0,
         detail: confirmed > 0 ? fmt(confirmed) + ' مساهمة مؤكدة'
-          : pending > 0 ? 'مساهمات بقيت منتظر التأكيد' : 'لا مساهمات مؤكدة' },
+          : pending > 0 ? 'مساهمات بقيت بانتظار التأكيد' : 'لا مساهمات مؤكدة' },
       { label: 'القائد', done: true, detail: 'أغلق الكشف ونشر ملخصه' },
       { label: 'المستلم', done: !!(seal && seal.status === 'confirmed'),
         detail: seal && seal.status === 'confirmed' ? 'أكّد الاستلام بنفسه'
@@ -376,11 +376,11 @@
     var remaining = data.remaining != null
       ? Number(data.remaining) : collected - spent;
     if (pureShare) {
-      $('totalCollectedLabel').textContent = 'شير مؤكد';
+      $('totalCollectedLabel').textContent = 'حصة مؤكد';
       collected = shareSum ? Number(shareSum.confirmed_total) || 0 : collected;
     }
     $('totalCollected').textContent = pureShare && !shareSum
-      ? 'ما قدرنا نتأكد هسي' : fmtMoney(collected);
+      ? 'تعذّر التحقق حاليًا' : fmtMoney(collected);
     $('totalSpent').textContent = fmtMoney(spent);
     if (remaining < 0) {
       $('totalRemainingLabel').textContent = 'العجز: الصرف زاد عن الجمع';
@@ -393,28 +393,28 @@
     var summary = $('summaryRows');
     summary.textContent = '';
     if (pureShare && shareSum) {
-      addRow(summary, 'شير مؤكد (من دفعات الشير وحدها)',
+      addRow(summary, 'حصة مؤكد (من دفعات الحصص وحدها)',
         fmtMoney(shareSum.confirmed_total)
           + ' · سددوا ' + fmt(shareSum.confirmed_count));
-      addRow(summary, 'المتوقع من الشير',
+      addRow(summary, 'المتوقع من الحصة',
         fmtMoney(shareSum.expected_total)
           + ' من ' + fmt(shareSum.expected_attendees) + ' حاضر');
-      addRow(summary, 'دفعات شير منتظرة التأكيد',
+      addRow(summary, 'دفعات حصة بانتظار التأكيد',
         fmtMoney(shareSum.pending_total)
           + ' (' + fmt(shareSum.pending_count) + ' دفعة)');
       if (Number(shareSum.rejected_count) > 0) {
-        addRow(summary, 'دفعات شير مرفوضة (خارج المنتظر)',
+        addRow(summary, 'دفعات حصة مرفوضة (خارج المنتظر)',
           fmt(shareSum.rejected_count));
       }
-      addRow(summary, 'لسه ما دفعوا الشير',
+      addRow(summary, 'لم دفعوا الحصة',
         fmt(shareSum.remaining_people) + ' · المتبقي '
           + fmtMoney(shareSum.remaining_total));
       if (Number(data.contributions_confirmed) > 0) {
-        addRow(summary, 'مساهمات قديمة مؤكدة (براها عن مجموع الشير)',
+        addRow(summary, 'مساهمات قديمة مؤكدة (منفصلة عن مجموع الحصة)',
           fmtMoney(data.contributions_confirmed));
       }
     } else if (pureShare) {
-      addRow(summary, 'أرقام الشير', 'ما قدرنا نتأكد هسي من أرقام الشير');
+      addRow(summary, 'أرقام الحصة', 'تعذّر التحقق حاليًا من أرقام الحصة');
     } else {
       if (Number(data.contributions_confirmed) > 0
           || (!Number(data.share_confirmed)
@@ -424,7 +424,7 @@
             ? data.contributions_confirmed : collected));
       }
       if (Number(data.share_confirmed) > 0) {
-        addRow(summary, 'شير مؤكد (من دفعات الشير وحدها)',
+        addRow(summary, 'حصة مؤكد (من دفعات الحصص وحدها)',
           fmtMoney(data.share_confirmed));
       }
       if (Number(data.tickets_revenue) > 0) {
@@ -437,19 +437,19 @@
       addRow(summary, 'العجز', 'الصرف زاد عن الجمع بـ' + fmtMoney(-remaining));
     }
     if (Number(data.pending_count) > 0) {
-      addRow(summary, 'مساهمات بقيت منتظر التأكيد (لا تدخل المجاميع)',
+      addRow(summary, 'مساهمات بقيت بانتظار التأكيد (لا تدخل المجاميع)',
         fmt(data.pending_count));
     }
     if (Number(data.share_pending_count) > 0 && !pureShare) {
-      addRow(summary, 'دفعات شير منتظرة التأكيد (لا تدخل المؤكد)',
+      addRow(summary, 'دفعات حصة بانتظار التأكيد (لا تدخل المؤكد)',
         fmt(data.share_pending_count));
     }
     if (Number(data.tickets_pending_paid_count) > 0) {
-      addRow(summary, 'تذاكر مدفوعة منتظرة التأكيد (لا تدخل المؤكد)',
+      addRow(summary, 'تذاكر مدفوعة بانتظار التأكيد (لا تدخل المؤكد)',
         fmt(data.tickets_pending_paid_count));
     }
     if (Number(data.expenses_pending_count) > 0) {
-      addRow(summary, 'مصروفات منتظرة التأكيد (لا تدخل الصرف)',
+      addRow(summary, 'مصروفات بانتظار التأكيد (لا تدخل الصرف)',
         fmt(data.expenses_pending_count));
     }
     if (Number(data.budget) > 0) {
@@ -458,21 +458,21 @@
     var sealText = sealLine(data.beneficiary_seal);
     if (sealText) addRow(summary, 'تأكيد الاستلام', sealText.replace(/^تأكيد الاستلام: /, ''));
     var surplusText = surplusLine(data.surplus_seal);
-    if (surplusText) addRow(summary, 'تأكيد وصول الباقي', surplusText);
+    if (surplusText) addRow(summary, 'تأكيد وصول المبلغ المتبقي', surplusText);
     if (data.surplus_seal
         && data.surplus_seal.state === 'awaiting_decisions') {
-      $('sealTitle').innerHTML = 'في حاجات<br>منتظرة قرار';
+      $('sealTitle').innerHTML = 'في إجراءات<br>بانتظار قرار';
     } else if (data.surplus_seal
         && data.surplus_seal.state === 'closed_deficit') {
       $('sealTitle').innerHTML = 'الصرف زاد<br>عن الجمع';
     } else if (data.surplus_seal && data.surplus_seal.state === 'awaiting_surplus') {
-      $('sealTitle').innerHTML = 'بانتظار تنفيذ<br>الباقي';
+      $('sealTitle').innerHTML = 'بانتظار تنفيذ<br>المبلغ المتبقي';
     } else if (data.surplus_seal && (data.surplus_seal.state === 'completed'
         || data.surplus_seal.state === 'completed_no_surplus')) {
       $('sealTitle').innerHTML = 'اكتمل<br>الكشف';
     }
     var contractText = contractLine(data);
-    if (contractText) addRow(summary, 'القفل والباقي من البداية', contractText.replace(/^القفل والباقي من البداية: /, ''));
+    if (contractText) addRow(summary, 'إغلاق المساهمات والمبلغ المتبقي', contractText.replace(/^إغلاق المساهمات والمبلغ المتبقي: /, ''));
 
     var expenses = Array.isArray(data.expenses) ? data.expenses : [];
     var expenseRows = $('expenseRows');
@@ -491,23 +491,23 @@
     var lines = [
       'ملخص بعد القفل — ' + titleEl.textContent,
       pureShare
-        ? 'شير مؤكد: ' + (shareSum
+        ? 'حصة مؤكد: ' + (shareSum
             ? fmtMoney(shareSum.confirmed_total)
-            : 'ما قدرنا نتأكد هسي من أرقام الشير')
+            : 'تعذّر التحقق حاليًا من أرقام الحصة')
         : 'جُمع مؤكدًا: ' + fmtMoney(collected),
       'صُرف مؤكدًا: ' + fmtMoney(spent),
       remaining < 0
         ? 'العجز: الصرف زاد عن الجمع بـ' + fmtMoney(-remaining)
         : 'المتبقي: ' + fmtMoney(remaining),
       pureShare && shareSum
-        ? 'سددوا الشير: ' + fmt(shareSum.confirmed_count)
+        ? 'سددوا الحصة: ' + fmt(shareSum.confirmed_count)
         : 'عدد المساهمين المؤكدين: ' + fmt(data.confirmed_count),
       sealText,
       surplusText,
       contractText,
-      'منو أكّد؟: المساهمون ' + (Number(data.confirmed_count) > 0 ? '✓' : '…') + ' · القائد ✓ · المستلم ' + (data.beneficiary_seal && data.beneficiary_seal.status === 'confirmed' ? '✓' : '…'),
+      'من أكّد؟: المساهمون ' + (Number(data.confirmed_count) > 0 ? '✓' : '…') + ' · القائد ✓ · المستلم ' + (data.beneficiary_seal && data.beneficiary_seal.status === 'confirmed' ? '✓' : '…'),
       'التفاصيل الموثقة: ' + closureUrl(),
-      'عندك مناسبة أو جمعة أو حملة؟ أنشئ كشفك بقالب مشابه من صفحة الإغلاق نفسها.'
+      'عندك مناسبة أو تجمع أو حملة؟ أنشئ فعاليتك بقالب مشابه من صفحة الإغلاق نفسها.'
     ];
     lines = lines.filter(function (l) { return l; });
     var wa = $('shareWhatsapp');
@@ -585,9 +585,9 @@
         var kind = data ? String(data.error || '') : '';
         setMsg($('error'),
           kind === 'not_closed'
-            ? 'هذا الكشف لم يُغلق بعد، فلا يوجد تأكيد إغلاق لعرضه.'
+            ? 'هذه الفعالية لم يُغلق بعد، فلا يوجد تأكيد إغلاق لعرضه.'
             : kind === 'code_required'
-              ? 'هذا إغلاق فعالية خاصة، ويحتاج رابطًا يحمل كود الوصول. اطلب الرابط الكامل من القائد.'
+              ? 'هذا إغلاق فعالية خاصة، ويحتاج رابطًا يحمل رمز الوصول. اطلب الرابط الكامل من القائد.'
               : 'لم نجد تأكيد إغلاق لهذا الرابط. اطلب من القائد إعادة إرساله.',
           'error');
         if (kind === 'not_closed' && eventId) {

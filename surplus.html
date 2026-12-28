@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>تأكيد وصول الباقي — الكشف</title>
-<meta name="description" content="شهادة تنفيذ باقي كشف في تطبيق الكشف، برابط خاص يعمل مرة واحدة.">
-<!-- رابط يحمل كود تأكيد في جزء الرابط بعد #: لا فهرسة ولا تسريب Referer -->
+<title>تأكيد وصول المبلغ المتبقي — الكشف</title>
+<meta name="description" content="شهادة تنفيذ متبقٍ كشف في تطبيق الكشف، برابط خاص يعمل مرة واحدة.">
+<!-- رابط يحمل رمز تأكيد في جزء الرابط بعد #: لا فهرسة ولا تسريب Referer -->
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <style>
@@ -43,8 +43,8 @@
   <div class="card">
     <div class="head">
       <div class="logo" aria-hidden="true">ك</div>
-      <h1>تأكيد وصول الباقي</h1>
-      <p class="tagline">شهادة تأكيد وصول الباقي كما أُعلن للمساهمين</p>
+      <h1>تأكيد وصول المبلغ المتبقي</h1>
+      <p class="tagline">شهادة تأكيد وصول المبلغ المتبقي كما أُعلن للمساهمين</p>
     </div>
 
     <p class="msg info" id="loading">جارٍ التحقق من الرابط…</p>
@@ -58,7 +58,7 @@
       <input type="text" id="confirmName" maxlength="80" autocomplete="name"
              placeholder="مثال: اسمك أو اسم الجهة">
       <button class="btn btn-primary" id="confirmBtn" type="button">
-        أشهد أن الباقي نُفّذ كما أُعلن
+        أشهد أن المبلغ المتبقي نُفّذ كما أُعلن
       </button>
       <div class="msg error" id="confirmError" role="alert" hidden></div>
     </div>
@@ -78,10 +78,10 @@
   function $(id) { return document.getElementById(id); }
   function setMsg(el, text) { el.textContent = text; el.hidden = !text; }
 
-  // الكود في جزء الرابط بعد # فقط: لا يصل إلى خادم الصفحات ولا سجلاته.
+  // الرمز في جزء الرابط بعد # فقط: لا يصل إلى خادم الصفحات ولا سجلاته.
   var code = decodeURIComponent((window.location.hash || '').replace(/^#/, ''))
     .replace(/[^A-Za-z0-9]/g, '').toUpperCase();
-  // إزالة الكود من شريط العنوان بعد قراءته حتى لا يبقى في سجل المتصفح ظاهرًا.
+  // إزالة الرمز من شريط العنوان بعد قراءته حتى لا يبقى في سجل المتصفح ظاهرًا.
   if (window.history && history.replaceState) {
     history.replaceState(null, '', window.location.pathname + window.location.search);
   }
@@ -104,7 +104,7 @@
     });
   }
 
-  var INVALID = 'هذا الرابط غير صالح أو انتهت صلاحيته أو استُعمل من قبل. اطلب من قائد الكشف رابطًا جديدًا إن كنت مستلم الباقي أو الشاهد.';
+  var INVALID = 'هذا الرابط غير صالح أو انتهت صلاحيته أو استُعمل من قبل. اطلب من قائد الكشف رابطًا جديدًا إن كنت مستلم المبلغ المتبقي أو الشاهد.';
 
   if (code.length < 16) {
     $('loading').hidden = true;
@@ -121,10 +121,10 @@
           : INVALID);
       return;
     }
-    $('eventTitle').textContent = String(r.data.event_title || 'كشف');
+    $('eventTitle').textContent = String(r.data.event_title || 'فعالية');
     var whoLabel = r.data.witness_role === 'independent_witness'
       ? 'الشاهد المستقل: ' : r.data.witness_role === 'charity_representative'
-        ? 'جهة الصدقة: ' : 'مستلم الباقي: ';
+        ? 'جهة الصدقة: ' : 'مستلم المبلغ المتبقي: ';
     $('who').textContent = r.data.recipient_label
       ? whoLabel + String(r.data.recipient_label).slice(0, 80)
         + (r.data.destination_label
@@ -132,12 +132,12 @@
           : '')
       : '';
     var fate = {
-      beneficiary: 'المصير المعلن: الباقي يُسلَّم للمستلم. إذا وصلك الباقي، أكّد الاستلام بنفسك أسفل.',
-      charity: 'المصير المعلن: الباقي يُتصدَّق به عن المساهمين. إذا وصلت جهة الصدقة، أكّد الاستلام بنفسك أسفل.',
-      return: 'المصير المعلن: الباقي يُرد للمساهمين بنسب مساهماتهم. شهادتك كشاهد مستقل أن الرد تم، وهي لا توثّق استلام كل مساهم على حدة ولا يدّعي التطبيق ذلك.',
-      next_occasion: 'المصير المعلن: الباقي يُرحَّل للمناسبة التالية ويُعلن عنها. شهادتك كشاهد مستقل أن الترحيل تم وأُعلن؛ التطبيق لا ينقل مالًا بين كشفين.'
+      beneficiary: 'المصير المعلن: المبلغ المتبقي يُسلَّم للمستلم. إذا وصلك الباقي، أكّد الاستلام بنفسك أسفل.',
+      charity: 'المصير المعلن: المبلغ المتبقي يُتصدَّق به عن المساهمين. إذا وصلت جهة الصدقة، أكّد الاستلام بنفسك أسفل.',
+      return: 'المصير المعلن: المبلغ المتبقي يُرد للمساهمين بنسب مساهماتهم. شهادتك كشاهد مستقل أن الرد تم، وهي لا توثّق استلام كل مساهم على حدة ولا يدّعي التطبيق ذلك.',
+      next_occasion: 'المصير المعلن: المبلغ المتبقي يُرحَّل للمناسبة التالية ويُعلن عنها. شهادتك كشاهد مستقل أن الترحيل تم وأُعلن؛ التطبيق لا ينقل مالًا بين فعاليتين.'
     };
-    $('explain').textContent = (fate[r.data.policy] || 'إذا نُفّذ الباقي كما أُعلن للمساهمين، أكّد بنفسك أسفل.')
+    $('explain').textContent = (fate[r.data.policy] || 'إذا نُفّذ المبلغ المتبقي كما أُعلن للمساهمين، أكّد بنفسك أسفل.')
       + ' هذا الرابط خاص بك ويعمل مرة واحدة، وشهادتك لا تغيّر أي مبلغ ولا تلزمك بشيء آخر.'
       + ' إن لم يتم التنفيذ بعد، لا تؤكد، وتواصل مع قائد الكشف.';
     $('confirmBox').hidden = false;
@@ -164,7 +164,7 @@
       }
       $('confirmBox').hidden = true;
       var done = $('done');
-      done.textContent = 'تمت شهادة تأكيد وصول الباقي. جزاك الله خيرًا على شهادتك؛ '
+      done.textContent = 'تمت شهادة تأكيد وصول المبلغ المتبقي. جزاك الله خيرًا على شهادتك؛ '
         + 'اكتمل كشف «' + String(r.data.event_title || 'الكشف') + '» وسيظهر تأكيدك في إغلاقه.';
       done.hidden = false;
     }).catch(function () {
