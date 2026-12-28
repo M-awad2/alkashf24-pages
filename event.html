@@ -1014,9 +1014,13 @@
     $('statCollectedLabel').textContent = p.statCollected;
     $('statCountLabel').textContent = p.statCount;
     $('statRemainingLabel').textContent = p.statRemaining;
-    $('hint').textContent = ev.status === 'closed'
-      ? 'أُغلقت هذه الصفحة للمشاركة. لمتابعة التفاصيل افتح في تطبيق الكشف أو أدخل كود الانضمام فيه.'
-      : p.hint;
+    $('hint').textContent = ev.status === 'cancelled'
+      ? 'أُلغيت هذه الفعالية' + (ev.status_reason ? ' — ' + String(ev.status_reason).slice(0, 300) : '') + '. المشاركة مقفولة.'
+      : ev.status === 'postponed'
+        ? 'أُجّلت هذه الفعالية' + (ev.status_reason ? ' — ' + String(ev.status_reason).slice(0, 300) : '') + '. المشاركة مقفولة حتى تُفتح تاني.'
+        : ev.status === 'closed'
+          ? 'أُغلقت هذه الصفحة للمشاركة. لمتابعة التفاصيل افتح في تطبيق الكشف أو أدخل كود الانضمام فيه.'
+          : p.hint;
 
     /* غير مدفوعة: نموذج المساهمة مطوي تحت «دعم اختياري» أخيرًا،
        لا في وجه ضيف جاء يؤكد حضوره أو يرى مهامه. */
@@ -1032,7 +1036,7 @@
 
     // شير ثابت: مبلغه ظاهر قبل التحويل، ويبقى قابلًا للتعديل كما كان.
     var banner = $('shareBanner');
-    if (ev.has_share && Number(ev.share_amount) > 0 && ev.status !== 'closed') {
+    if (ev.has_share && Number(ev.share_amount) > 0 && ev.status === 'open') {
       banner.textContent = p.calm
         ? 'المبلغ الثابت المقترح على كل مشارك: ' + fmtMoney(Number(ev.share_amount)) + '. المساهمة اختيارية، تقبل الله منكم.'
         : 'الشير على كل مشارك: ' + fmtMoney(Number(ev.share_amount)) + ' — سدّد حصتك وسجّلها هنا، والقائد بيأكدها.';
@@ -1052,7 +1056,7 @@
     var list = $('ticketList');
     list.textContent = '';
     var types = Array.isArray(ev.ticket_types) ? ev.ticket_types : [];
-    if (!ev.has_tickets || !types.length || ev.status === 'closed') {
+    if (!ev.has_tickets || !types.length || ev.status !== 'open') {
       section.hidden = true;
       return;
     }
@@ -1231,6 +1235,14 @@
   // إغلاق الكشف وحده — موعد فات أو باقي بانتظار شهادة يظهران
   // هنا، فلا يُكتشف «أُغلق الجمع» بعد ملء النموذج.
   function collectionBadge(ev) {
+    if (ev.status === 'cancelled' || ev.status === 'postponed') {
+      var reason = ev.status_reason ? ' السبب: ' + String(ev.status_reason).slice(0, 300) : '';
+      return ev.status === 'cancelled'
+        ? { label: 'أُلغيت هذه الفعالية', closed: true,
+            detail: 'لا مساهمات ولا حجز جديد.' + reason + ' من دفع قبل الإلغاء، ردّ ماله بيتابَع مع القائد.' }
+        : { label: 'أُجّلت هذه الفعالية', closed: true,
+            detail: 'لا مساهمات ولا حجز جديد حتى تُفتح تاني.' + reason };
+    }
     var surplus = ev.surplus_seal || {};
     if (surplus.state === 'awaiting_surplus') {
       return { label: 'أُغلق الجمع — لسه ما اتأكد وصول الباقي', closed: true,
@@ -1315,9 +1327,10 @@
       descEl.hidden = false;
     }
 
-    var closed = ev.status === 'closed';
+    var closed = ev.status !== 'open';
     var badge = $('statusBadge');
-    var collection = profile.money ? collectionBadge(ev) : null;
+    var collection = (profile.money || ev.status === 'cancelled' || ev.status === 'postponed')
+      ? collectionBadge(ev) : null;
     badge.textContent = collection ? collection.label
       : closed ? profile.badgeClosed : profile.badgeOpen;
     badge.className = 'badge' + ((collection ? collection.closed : closed) ? ' closed' : '');
