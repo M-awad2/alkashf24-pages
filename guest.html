@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="application-name" content="Lamma">
-<title>الدخول إلى فعالية برمز — لَمّة</title>
-<meta name="description" content="ادخل برمز الانضمام لعرض فعالية في تطبيق لَمّة وتأكيد الحضور أو المساهمة دون حساب.">
+<title>الدخول إلى فعالية برمز — لمة</title>
+<meta name="description" content="ادخل برمز الانضمام لعرض فعالية في تطبيق لمة وتأكيد الحضور أو المساهمة دون حساب.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <meta property="og:type" content="website">
-<meta property="og:title" content="الدخول إلى فعالية برمز — لَمّة">
-<meta property="og:description" content="اعرض الفعالية وأكّد حضورك أو ساهم دون حساب ودون تحميل التطبيق.">
+<meta property="og:title" content="الدخول إلى فعالية برمز — لمة">
+<meta property="og:description" content="اعرض الفعالية وأكد حضورك أو ساهم دون حساب ودون تحميل التطبيق.">
 <meta property="og:locale" content="ar_SD">
 <style>
   :root{--green:#0E7A6E;--deep:#073D37;--sand:#F7F1E6;--bg:#F3F6F4;--ink:#10201D;--muted:#5F716D;--border:#E3ECE8;--red:#991B1B;--red-bg:#FEF2F2}
@@ -38,7 +38,7 @@
   footer a{color:var(--green)}
   [hidden]{display:none!important}
 
-  /* لَمّة: تنسيق موحد فاتحًا وداكنًا — الشعار بنفس ألوانه في الحالين */
+  /* لمة: تنسيق موحد فاتحا وداكنا — الشعار بنفس ألوانه في الحالين */
   @media (prefers-color-scheme:dark){
     :root,html[data-cat]{--green:#2FBFA9;--deep:#A7E8DC;--sand:#2A2417;--gold:#E3C26A;--bg:#0B1512;--ink:#E8F2EF;--muted:#A9BDB7;--border:#26423B;--red:#FCA5A5;--red-bg:#3A1717;--ok-bg:#12362B}
     .card,.btn-secondary,.large-text-btn,.trust,.ticket,.tier,details.optional-support{background:#12211D}
@@ -49,6 +49,9 @@
     .msg.ok{color:var(--ink)} .msg.info{color:#E3C26A} .seal{color:#E3C26A}
     footer a{color:var(--green)}
   }
+  /* خط العناوين والهوية: Readex Pro إن كان متوفرا على جهاز الزائر، وإلا بديل نظام عربي واضح؛ لا يحمل أي خط من خادم خارجي حفاظا على الخصوصية. */
+  h1,h2{font-family:"Readex Pro","Noto Kufi Arabic","Noto Sans Arabic","Segoe UI",Tahoma,"Geeza Pro",system-ui,sans-serif;font-weight:800}
+  .logo{font-family:"Readex Pro","Noto Kufi Arabic","Noto Sans Arabic","Segoe UI",Tahoma,"Geeza Pro",system-ui,sans-serif}
 </style>
 </head>
 <body>
@@ -67,11 +70,11 @@
     </form>
 
     <!--
-      زر التحميل: لا يوجد رابط متجر منشور بعد، فلا نضع رابطًا مخترعًا.
+      زر التحميل: لا يوجد رابط متجر منشور بعد، فلا نضع رابطا مخترعا.
       بعد نشر التطبيق على Google Play ضع رابط صفحة المتجر هنا مكان
-      href="#" وأزل aria-disabled وملاحظة «قريبًا».
+      href="#" وأزل aria-disabled وملاحظة «قريبا».
     -->
-    <a class="btn btn-secondary" id="downloadApp" href="#" aria-disabled="true">حمّل تطبيق لَمّة (قريبًا على المتجر)</a>
+    <a class="btn btn-secondary" id="downloadApp" href="#" aria-disabled="true">حمل تطبيق لمة (قريبا على المتجر)</a>
     <p class="note">لا نطلب رقم هاتفك ولا أي بيانات حساب في هذه الصفحة. الرمز وحده يكفي لعرض الفعالية.</p>
   </div>
 
@@ -85,8 +88,8 @@
 (function () {
   'use strict';
   // صفحة دخول فقط: تتحقق من شكل الرمز ثم تنقل إلى event.html?code=…
-  // حيث يتحقق الخادم (guest_event_view) من الرمز فعليًا. لا تُحفظ
-  // أي بيانات هنا ولا تُرسل إلى أي جهة.
+  // حيث يتحقق الخادم (guest_event_view) من الرمز فعليا. لا تحفظ
+  // أي بيانات هنا ولا ترسل إلى أي جهة.
   var CODE_SHAPE = /^[A-Za-z0-9-]{8,17}$/;
 
   document.getElementById('codeForm').addEventListener('submit', function (e) {
@@ -95,7 +98,7 @@
     var errorBox = document.getElementById('error');
     var code = input.value.trim().replace(/[^A-Za-z0-9]/g, '').toUpperCase().replace(/O/g,'0').replace(/[IL]/g,'1');
     if (code.length !== 8 && code.length !== 12) {
-      errorBox.textContent = 'الرمز غير مكتمل. انسخه كما أرسله القائد تمامًا، دون مسافات.';
+      errorBox.textContent = 'الرمز غير مكتمل. انسخه كما أرسله القائد تماما، دون مسافات.';
       errorBox.hidden = false;
       input.focus();
       return;

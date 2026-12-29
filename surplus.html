@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="application-name" content="Lamma">
-<title>تأكيد وصول المبلغ المتبقي — لَمّة</title>
-<meta name="description" content="شهادة تنفيذ المبلغ المتبقي من مساهمة كشف في تطبيق لَمّة، برابط خاص يعمل مرة واحدة.">
+<title>تأكيد وصول المبلغ المتبقي — لمة</title>
+<meta name="description" content="شهادة تنفيذ المبلغ المتبقي من مساهمة كشف في تطبيق لمة، برابط خاص يعمل مرة واحدة.">
 <!-- رابط يحمل رمز تأكيد في جزء الرابط بعد #: لا فهرسة ولا تسريب Referer -->
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
@@ -38,7 +38,7 @@
   footer a{color:var(--green)}
   [hidden]{display:none!important}
 
-  /* لَمّة: تنسيق موحد فاتحًا وداكنًا — الشعار بنفس ألوانه في الحالين */
+  /* لمة: تنسيق موحد فاتحا وداكنا — الشعار بنفس ألوانه في الحالين */
   @media (prefers-color-scheme:dark){
     :root,html[data-cat]{--green:#2FBFA9;--deep:#A7E8DC;--sand:#2A2417;--gold:#E3C26A;--bg:#0B1512;--ink:#E8F2EF;--muted:#A9BDB7;--border:#26423B;--red:#FCA5A5;--red-bg:#3A1717;--ok-bg:#12362B}
     .card,.btn-secondary,.large-text-btn,.trust,.ticket,.tier,details.optional-support{background:#12211D}
@@ -49,6 +49,9 @@
     .msg.ok{color:var(--ink)} .msg.info{color:#E3C26A} .seal{color:#E3C26A}
     footer a{color:var(--green)}
   }
+  /* خط العناوين والهوية: Readex Pro إن كان متوفرا على جهاز الزائر، وإلا بديل نظام عربي واضح؛ لا يحمل أي خط من خادم خارجي حفاظا على الخصوصية. */
+  h1,h2{font-family:"Readex Pro","Noto Kufi Arabic","Noto Sans Arabic","Segoe UI",Tahoma,"Geeza Pro",system-ui,sans-serif;font-weight:800}
+  .logo{font-family:"Readex Pro","Noto Kufi Arabic","Noto Sans Arabic","Segoe UI",Tahoma,"Geeza Pro",system-ui,sans-serif}
 </style>
 </head>
 <body>
@@ -57,10 +60,10 @@
     <div class="head">
       <div class="logo" aria-hidden="true">ل</div>
       <h1>تأكيد وصول المبلغ المتبقي</h1>
-      <p class="tagline">لَمّة · شهادة تأكيد وصول المبلغ المتبقي كما أُعلن للمساهمين</p>
+      <p class="tagline">لمة · شهادة تأكيد وصول المبلغ المتبقي كما أعلن للمساهمين</p>
     </div>
 
-    <p class="msg info" id="loading">جارٍ التحقق من الرابط…</p>
+    <p class="msg info" id="loading">جار التحقق من الرابط…</p>
     <div class="msg error" id="error" role="alert" hidden></div>
 
     <div id="confirmBox" hidden>
@@ -71,16 +74,16 @@
       <input type="text" id="confirmName" maxlength="80" autocomplete="name"
              placeholder="مثال: اسمك أو اسم الجهة">
       <button class="btn btn-primary" id="confirmBtn" type="button">
-        أشهد أن المبلغ المتبقي نُفّذ كما أُعلن
+        أشهد أن المبلغ المتبقي نفذ كما أعلن
       </button>
       <div class="msg error" id="confirmError" role="alert" hidden></div>
     </div>
 
     <div class="msg ok" id="done" hidden></div>
     <p class="note">لا تعرض هذه الصفحة مبالغ ولا أسماء مساهمين ولا أرقام هواتف ولا حسابات بنكية،
-      ولا تحتاج حسابًا في التطبيق.</p>
+      ولا تحتاج حسابا في التطبيق.</p>
   </div>
-  <footer>تطبيق لَمّة · <a href="privacy.html">سياسة الخصوصية</a></footer>
+  <footer>تطبيق لمة · <a href="privacy.html">سياسة الخصوصية</a></footer>
 </main>
 <script>
 (function () {
@@ -94,7 +97,7 @@
   // الرمز في جزء الرابط بعد # فقط: لا يصل إلى خادم الصفحات ولا سجلاته.
   var code = decodeURIComponent((window.location.hash || '').replace(/^#/, ''))
     .replace(/[^A-Za-z0-9]/g, '').toUpperCase();
-  // إزالة الرمز من شريط العنوان بعد قراءته حتى لا يبقى في سجل المتصفح ظاهرًا.
+  // إزالة الرمز من شريط العنوان بعد قراءته حتى لا يبقى في سجل المتصفح ظاهرا.
   if (window.history && history.replaceState) {
     history.replaceState(null, '', window.location.pathname + window.location.search);
   }
@@ -117,7 +120,7 @@
     });
   }
 
-  var INVALID = 'هذا الرابط غير صالح أو انتهت صلاحيته أو استُعمل من قبل. اطلب من قائد الفعالية رابطًا جديدًا إن كنت مستلم المبلغ المتبقي أو الشاهد.';
+  var INVALID = 'هذا الرابط غير صالح أو انتهت صلاحيته أو استعمل من قبل. اطلب من قائد الفعالية رابطا جديدا إن كنت مستلم المبلغ المتبقي أو الشاهد.';
 
   if (code.length < 16) {
     $('loading').hidden = true;
@@ -130,7 +133,7 @@
     if (!r.ok || !r.data || r.data.ok !== true) {
       setMsg($('error'),
         r.data && r.data.error === 'rate_limited'
-          ? 'محاولات كثيرة في وقت قصير. انتظر قليلًا ثم أعد فتح الرابط.'
+          ? 'محاولات كثيرة في وقت قصير. انتظر قليلا ثم أعد فتح الرابط.'
           : INVALID);
       return;
     }
@@ -145,18 +148,18 @@
           : '')
       : '';
     var fate = {
-      beneficiary: 'المصير المعلن: المبلغ المتبقي يُسلَّم للمستلم. إذا وصلك الباقي، أكّد الاستلام بنفسك أسفل.',
-      charity: 'المصير المعلن: المبلغ المتبقي يُتصدَّق به عن المساهمين. إذا وصلت جهة الصدقة، أكّد الاستلام بنفسك أسفل.',
-      return: 'المصير المعلن: المبلغ المتبقي يُرد للمساهمين بنسب مساهماتهم. شهادتك كشاهد مستقل أن الرد تم، وهي لا توثّق استلام كل مساهم على حدة ولا يدّعي التطبيق ذلك.',
-      next_occasion: 'المصير المعلن: المبلغ المتبقي يُرحَّل للمناسبة التالية ويُعلن عنها. شهادتك كشاهد مستقل أن الترحيل تم وأُعلن؛ التطبيق لا ينقل مالًا بين فعاليتين.'
+      beneficiary: 'المصير المعلن: المبلغ المتبقي يسلم للمستلم. إذا وصلك الباقي، أكد الاستلام بنفسك أسفل.',
+      charity: 'المصير المعلن: المبلغ المتبقي يتصدق به عن المساهمين. إذا وصلت جهة الصدقة، أكد الاستلام بنفسك أسفل.',
+      return: 'المصير المعلن: المبلغ المتبقي يرد للمساهمين بنسب مساهماتهم. شهادتك كشاهد مستقل أن الرد تم، وهي لا توثق استلام كل مساهم على حدة ولا يدعي التطبيق ذلك.',
+      next_occasion: 'المصير المعلن: المبلغ المتبقي يرحل للمناسبة التالية ويعلن عنها. شهادتك كشاهد مستقل أن الترحيل تم وأعلن؛ التطبيق لا ينقل مالا بين فعاليتين.'
     };
-    $('explain').textContent = (fate[r.data.policy] || 'إذا نُفّذ المبلغ المتبقي كما أُعلن للمساهمين، أكّد بنفسك أسفل.')
-      + ' هذا الرابط خاص بك ويعمل مرة واحدة، وشهادتك لا تغيّر أي مبلغ ولا تلزمك بشيء آخر.'
+    $('explain').textContent = (fate[r.data.policy] || 'إذا نفذ المبلغ المتبقي كما أعلن للمساهمين، أكد بنفسك أسفل.')
+      + ' هذا الرابط خاص بك ويعمل مرة واحدة، وشهادتك لا تغير أي مبلغ ولا تلزمك بشيء آخر.'
       + ' إن لم يتم التنفيذ بعد، لا تؤكد، وتواصل مع قائد الفعالية.';
     $('confirmBox').hidden = false;
   }).catch(function () {
     $('loading').hidden = true;
-    setMsg($('error'), 'تعذّر الاتصال بالخادم. تحقق من الإنترنت ثم أعد فتح الرابط.');
+    setMsg($('error'), 'تعذر الاتصال بالخادم. تحقق من الإنترنت ثم أعد فتح الرابط.');
   });
 
   $('confirmBtn').addEventListener('click', function () {
@@ -171,18 +174,18 @@
         btn.disabled = false;
         setMsg($('confirmError'),
           r.data && r.data.error === 'rate_limited'
-            ? 'محاولات كثيرة في وقت قصير. انتظر قليلًا ثم حاول مجددًا.'
+            ? 'محاولات كثيرة في وقت قصير. انتظر قليلا ثم حاول مجددا.'
             : INVALID);
         return;
       }
       $('confirmBox').hidden = true;
       var done = $('done');
-      done.textContent = 'تمت شهادة تأكيد وصول المبلغ المتبقي. جزاك الله خيرًا على شهادتك؛ '
+      done.textContent = 'تمت شهادة تأكيد وصول المبلغ المتبقي. جزاك الله خيرا على شهادتك؛ '
         + 'اكتملت فعالية «' + String(r.data.event_title || 'الفعالية') + '» وسيظهر تأكيدك في إغلاقها.';
       done.hidden = false;
     }).catch(function () {
       btn.disabled = false;
-      setMsg($('confirmError'), 'تعذّر الاتصال بالخادم. تحقق من الإنترنت ثم حاول مجددًا.');
+      setMsg($('confirmError'), 'تعذر الاتصال بالخادم. تحقق من الإنترنت ثم حاول مجددا.');
     });
   });
 })();

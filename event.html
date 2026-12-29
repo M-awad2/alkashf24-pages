@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="application-name" content="Lamma">
-<title>فعالية في تطبيق لَمّة</title>
-<meta name="description" content="افتح هذه الفعالية في تطبيق لَمّة: فعالياتك في مكان واحد.">
-<!-- صفحة رابط مشاركة: لا تُفهرس ولا تُسرّب معرّف الفعالية أو كودها عبر Referer -->
+<title>فعالية في تطبيق لمة</title>
+<meta name="description" content="افتح هذه الفعالية في تطبيق لمة: فعالياتك في مكان واحد.">
+<!-- صفحة رابط مشاركة: لا تفهرس ولا تسرب معرف الفعالية أو كودها عبر Referer -->
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <meta property="og:type" content="website">
-<meta property="og:title" content="فعالية في تطبيق لَمّة">
-<meta property="og:description" content="افتح الفعالية في تطبيق لَمّة لتأكيد الحضور أو المساهمة أو حجز تذكرة أو متابعة التقدم.">
+<meta property="og:title" content="فعالية في تطبيق لمة">
+<meta property="og:description" content="افتح الفعالية في تطبيق لمة لتأكيد الحضور أو المساهمة أو حجز تذكرة أو متابعة التقدم.">
 <meta property="og:locale" content="ar_SD">
 <style>
   :root{--green:#0E7A6E;--deep:#073D37;--sand:#F7F1E6;--gold:#C99A2C;--bg:#F3F6F4;--ink:#10201D;--muted:#5F716D;--border:#E3ECE8;--red:#991B1B;--red-bg:#FEF2F2;--ok-bg:#ECFDF5}
@@ -76,11 +76,11 @@
   footer a{color:var(--green)}
   [hidden]{display:none!important}
   /* ── تخصيص حسب نوع الفعالية ──────────────────────────────────────
-     نفس متغيرات الهوية، تُبدَّل قيمها فقط بحسب data-cat الذي يضعه
+     نفس متغيرات الهوية، تبدل قيمها فقط بحسب data-cat الذي يضعه
      السكربت بعد جلب الفعالية. الألوان هادئة مشتقة من ألوان فئات
      التطبيق (constants/theme.ts CategoryColors) بعد تعتيمها حتى
-     يبقى التباين واضحًا: نص أبيض على زر بلون الفئة، ونص deep على
-     خلفية sand. العزاء والطبي بألوان مطفأة تمامًا. */
+     يبقى التباين واضحا: نص أبيض على زر بلون الفئة، ونص deep على
+     خلفية sand. العزاء والطبي بألوان مطفأة تماما. */
   html[data-cat="wedding"]{--green:#8A6414;--deep:#5C430D;--sand:#FAF2DE;--gold:#D9B45C;--bg:#F8F5EE;--border:#EADFC4;--ok-bg:#FAF2DE}
   html[data-cat="birth"]{--green:#A82C4C;--deep:#6E1C33;--sand:#FBEFF3;--gold:#E3A7B8;--bg:#FAF3F5;--border:#F0D9E0;--ok-bg:#FBEFF3}
   html[data-cat="charity"]{--green:#0E7A6E;--deep:#073D37;--sand:#F7F1E6;--gold:#C99A2C;--bg:#F3F6F4;--border:#E3ECE8;--ok-bg:#ECFDF5}
@@ -128,7 +128,7 @@
   }
   @media (min-width:700px){main{max-width:560px}}
   @media (prefers-reduced-motion:reduce){.progress-fill{transition:none}}
-  /* خط كبير: تكبير متناسب للصفحة كلها بلا قصّ أفقي */
+  /* خط كبير: تكبير متناسب للصفحة كلها بلا قص أفقي */
   body.large-text main{zoom:1.18}
   .large-text-btn{display:block;margin:0 auto 14px;padding:10px 22px;min-height:44px;border-radius:999px;border:1.5px solid var(--border);background:#fff;color:var(--deep);font-family:inherit;font-size:15px;font-weight:800;cursor:pointer}
   body.large-text .large-text-btn{background:var(--green);color:#fff;border-color:var(--green)}
@@ -139,7 +139,7 @@
   .task-status{font-size:13px;font-weight:800;color:var(--muted);white-space:nowrap}
   .task-status.done{color:var(--green)}
 
-  /* لَمّة: تنسيق موحد فاتحًا وداكنًا — الشعار بنفس ألوانه في الحالين */
+  /* لمة: تنسيق موحد فاتحا وداكنا — الشعار بنفس ألوانه في الحالين */
   @media (prefers-color-scheme:dark){
     :root,html[data-cat]{--green:#2FBFA9;--deep:#A7E8DC;--sand:#2A2417;--gold:#E3C26A;--bg:#0B1512;--ink:#E8F2EF;--muted:#A9BDB7;--border:#26423B;--red:#FCA5A5;--red-bg:#3A1717;--ok-bg:#12362B}
     .card,.btn-secondary,.large-text-btn,.trust,.ticket,.tier,details.optional-support{background:#12211D}
@@ -150,6 +150,9 @@
     .msg.ok{color:var(--ink)} .msg.info{color:#E3C26A} .seal{color:#E3C26A}
     footer a{color:var(--green)}
   }
+  /* خط العناوين والهوية: Readex Pro إن كان متوفرا على جهاز الزائر، وإلا بديل نظام عربي واضح؛ لا يحمل أي خط من خادم خارجي حفاظا على الخصوصية. */
+  h1,h2{font-family:"Readex Pro","Noto Kufi Arabic","Noto Sans Arabic","Segoe UI",Tahoma,"Geeza Pro",system-ui,sans-serif;font-weight:800}
+  .logo{font-family:"Readex Pro","Noto Kufi Arabic","Noto Sans Arabic","Segoe UI",Tahoma,"Geeza Pro",system-ui,sans-serif}
 </style>
 </head>
 <body>
@@ -189,7 +192,7 @@
     </div>
 
     <div class="stats" id="statsRow" hidden>
-      <div class="stat"><b id="statCollected">—</b><span id="statCollectedLabel">جُمع مؤكدًا</span></div>
+      <div class="stat"><b id="statCollected">—</b><span id="statCollectedLabel">جمع مؤكدا</span></div>
       <div class="stat"><b id="statCount">—</b><span id="statCountLabel">مساهم مؤكد</span></div>
       <div class="stat"><b id="statRemaining">—</b><span id="statRemainingLabel">المتبقي للهدف</span></div>
     </div>
@@ -198,12 +201,12 @@
     <p class="msg info" id="surplusStatus" hidden></p>
     <p class="msg info" id="shareSummary" hidden></p>
     <div class="trust" id="trustTriangle" hidden>
-      <h2>من أكّد؟</h2>
+      <h2>من أكد؟</h2>
       <div class="trust-row" id="trustRow"></div>
     </div>
     </div>
 
-    <p class="msg info" id="loading" hidden>جارٍ تحميل تفاصيل الفعالية…</p>
+    <p class="msg info" id="loading" hidden>جار تحميل تفاصيل الفعالية…</p>
     <div class="msg error" id="error" role="alert" hidden></div>
 
     <!-- بوابة الرمز: فعالية خاصة وصل رابطها بلا رمز -->
@@ -232,7 +235,7 @@
       <div id="tripProgram"></div>
     </section>
 
-    <!-- مهام للقراءة فقط: العنوان والحالة، بلا أسماء مكلَّفين -->
+    <!-- مهام للقراءة فقط: العنوان والحالة، بلا أسماء مكلفين -->
     <section class="section" id="tasksSection" hidden>
       <h2 id="tasksTitle">المهام</h2>
       <p class="event-meta" id="tasksIntro"></p>
@@ -263,7 +266,7 @@
     <!-- مساهمة دون حساب: إعلان تحويل يراجعه القائد، بلا إيصال وبلا هاتف -->
     <form class="section" id="contribForm" hidden>
       <h2 id="contribTitle">المساهمة دون حساب</h2>
-      <p class="event-meta" id="contribIntro">حوّل المبلغ إلى حساب الفعالية ثم سجّل مساهمتك هنا، وسيؤكدها القائد بعد مراجعتها. لا نطلب رقم هاتف ولا صورة إيصال.</p>
+      <p class="event-meta" id="contribIntro">حول المبلغ إلى حساب الفعالية ثم سجل مساهمتك هنا، وسيؤكدها القائد بعد مراجعتها. لا نطلب رقم هاتف ولا صورة إيصال.</p>
       <div class="share-banner" id="shareBanner" hidden></div>
       <div class="bank" id="bankInfo" hidden>
         <p id="bankName"></p>
@@ -282,7 +285,7 @@
       <label for="cMethod">طريقة الدفع</label>
       <select id="cMethod">
         <option value="transfer">تحويل بنكي</option>
-        <option value="cash">نقدًا للقائد</option>
+        <option value="cash">نقدا للقائد</option>
       </select>
       <label for="cNote">ملاحظة (اختياري)</label>
       <textarea id="cNote" maxlength="280"></textarea>
@@ -290,9 +293,9 @@
       <div class="msg" id="cMsg" role="status" hidden></div>
       <!-- اربط مساهمتك بحسابك: رمز سري يربط مساهمة الضيف المؤكدة بحسابه بعد التسجيل -->
       <div class="claim-box" id="claimBox" hidden>
-        <p><strong>احفظ رمز مساهمتك:</strong> احفظ رمز ربط المساهمة هذا عندك. بعد تأكيد القائد لمساهمتك، سجّل في التطبيق وأدخله في «سجل المساندة» فتُربط مساهمتك بحسابك. لا تشاركه مع أحد غير نفسك؛ من يملكه يستطيع ربط المساهمة بحسابه. وهو نفسه رمزك لمتابعة ردّ مالك في «مالك وين؟» لو اتلغت الفعالية أو اتأجلت.</p>
+        <p><strong>احفظ رمز مساهمتك:</strong> احفظ رمز ربط المساهمة هذا عندك. بعد تأكيد القائد لمساهمتك، سجل في التطبيق وأدخله في «سجل المساندة» فتربط مساهمتك بحسابك. لا تشاركه مع أحد غير نفسك؛ من يملكه يستطيع ربط المساهمة بحسابه. وهو نفسه رمزك لمتابعة رد مالك في «مالك وين؟» لو اتلغت الفعالية أو اتأجلت.</p>
         <p class="claim-code" id="claimCode" dir="ltr"></p>
-        <p><strong>لو رفض القائد الإيصال: لا تحوّل مرة ثانية أبدًا</strong> — افتح التطبيق وصحّح صورة الإيصال في نفس مساهمتك بهذا الرمز، ومالك الأول هو نفسه.</p>
+        <p><strong>لو رفض القائد الإيصال: لا تحول مرة ثانية أبدا</strong> — افتح التطبيق وصحح صورة الإيصال في نفس مساهمتك بهذا الرمز، ومالك الأول هو نفسه.</p>
         <button class="btn btn-secondary" type="button" id="copyClaim">نسخ رمز ربط المساهمة</button>
         <a class="btn btn-secondary" id="whatsappClaim" href="#" target="_blank" rel="noopener">احفظه عندك في واتساب</a>
       </div>
@@ -315,7 +318,7 @@
         <div id="refundPayoutWrap" hidden>
           <label for="refundPayout">حساب استلام المبلغ (اختياري)</label>
           <input type="text" id="refundPayout" maxlength="120" autocomplete="off" placeholder="رقم حسابك أو محفظتك">
-          <p class="event-meta">يظهر للقائد فقط للتحويل، ولا يُنشر ولا يظهر في إشعار.</p>
+          <p class="event-meta">يظهر للقائد فقط للتحويل، ولا ينشر ولا يظهر في إشعار.</p>
           <button class="btn btn-secondary" type="button" id="refundPayoutSave">احفظ</button>
         </div>
       </div>
@@ -329,21 +332,21 @@
 
     <section class="section" id="createCard" hidden>
       <h2>عندك مناسبة أو تجمع أو حملة؟</h2>
-      <p class="event-meta">أنشئ فعاليتك بقالب مشابه لهذه الفعالية وشاركه مع أهلك في واتساب، وكل مساهمة تتسجل بشفافية دون أن يحتجز التطبيق مالًا.</p>
+      <p class="event-meta">أنشئ فعاليتك بقالب مشابه لهذه الفعالية وشاركه مع أهلك في واتساب، وكل مساهمة تتسجل بشفافية دون أن يحتجز التطبيق مالا.</p>
       <a class="btn btn-primary" id="createApp" href="#">أنشئ فعاليتك في التطبيق</a>
       <p class="event-meta">إن لم يكن التطبيق عندك بعد، فزر التحميل أسفل الصفحة.</p>
     </section>
 
     <a class="btn btn-secondary" id="closureLink" href="#" hidden>عرض ملخص بعد القفل</a>
-    <a class="btn btn-primary" id="openApp" href="#" hidden>افتح في تطبيق لَمّة</a>
+    <a class="btn btn-primary" id="openApp" href="#" hidden>افتح في تطبيق لمة</a>
     <!--
-      زر التحميل: لا يوجد رابط متجر منشور بعد، فلا نضع رابطًا مخترعًا.
+      زر التحميل: لا يوجد رابط متجر منشور بعد، فلا نضع رابطا مخترعا.
       بعد نشر التطبيق على Google Play ضع رابط صفحة المتجر هنا مكان
-      href="#" وأزل aria-disabled وملاحظة «قريبًا».
+      href="#" وأزل aria-disabled وملاحظة «قريبا».
     -->
-    <a class="btn btn-secondary" id="downloadApp" href="#" aria-disabled="true">حمّل تطبيق لَمّة (قريبًا على المتجر)</a>
+    <a class="btn btn-secondary" id="downloadApp" href="#" aria-disabled="true">حمل تطبيق لمة (قريبا على المتجر)</a>
 
-    <p class="note" id="hint">يمكنك تأكيد الحضور والمساهمة من هذه الصفحة دون حساب. وللمتابعة الكاملة افتح في تطبيق لَمّة أو أدخل رمز الانضمام فيه.</p>
+    <p class="note" id="hint">يمكنك تأكيد الحضور والمساهمة من هذه الصفحة دون حساب. وللمتابعة الكاملة افتح في تطبيق لمة أو أدخل رمز الانضمام فيه.</p>
   </div>
 
   <footer>
@@ -358,29 +361,29 @@
   'use strict';
 
   /* ════════════════════════════════════════════════════════════════════
-     إعداد Supabase — يُملأ قبل النشر (لا تنشر الصفحة قبل ملئه):
+     إعداد Supabase — يملأ قبل النشر (لا تنشر الصفحة قبل ملئه):
      - SUPABASE_URL: عنوان مشروع Supabase، مثال https://xxxx.supabase.co
      - SUPABASE_ANON_KEY: مفتاح anon العام (publishable). آمن لوضعه في
        صفحة عامة؛ الحماية الفعلية في صلاحيات RPCs وRLS على الخادم.
-       لا تضع هنا مفتاح service_role أبدًا.
-     ما دام أحد القيمتين فارغًا تعمل الصفحة كصفحة رابط فقط (فتح التطبيق
+       لا تضع هنا مفتاح service_role أبدا.
+     ما دام أحد القيمتين فارغا تعمل الصفحة كصفحة رابط فقط (فتح التطبيق
      والتحميل) وتختفي نماذج الضيف بدل أن تفشل بصمت.
      ════════════════════════════════════════════════════════════════════ */
   var SUPABASE_URL = 'https://rqwxjgpaqihhsucdqqsx.supabase.co';      // TODO قبل النشر: عنوان مشروع Supabase
   var SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJxd3hqZ3BhcWloaHN1Y2RxcXN4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzYzMTQ4MTMsImV4cCI6MjA5MTg5MDgxM30.9a8wIPwVq58OjTQ-Zehi75aTN0R1wliUgQV-kjXTbTo'; // TODO قبل النشر: مفتاح anon العام فقط
 
-  /* ── عقد RPCs الضيف (تُنشأ على الخادم بالتوازي، وهذه الصفحة مرجعها) ──
+  /* ── عقد RPCs الضيف (تنشأ على الخادم بالتوازي، وهذه الصفحة مرجعها) ──
      كل الاستدعاءات POST إلى {SUPABASE_URL}/rest/v1/rpc/<name>
      بترويسات apikey وAuthorization: Bearer <anon> وContent-Type: application/json.
      الوسائط باتفاقية المشروع p_…، والرد المفضل jsonb واحد:
        نجاح:  { "ok": true, ... }
        رفض متوقع: { "ok": false, "error": "code_required" | "not_found"
                     | "closed" | "invalid" }
-     الصفحة تقبل أيضًا رد جدول (مصفوفة فيها صف واحد) وأخطاء HTTP.
+     الصفحة تقبل أيضا رد جدول (مصفوفة فيها صف واحد) وأخطاء HTTP.
 
      guest_event_view(p_event_id text, p_code text)
-       يعرض فعالية عامة بالمعرّف، أو خاصة بالرمز الصحيح (أو بهما معًا).
-       لا يُرجع أبدًا هواتفًا أو إيصالات أو أسماء مساهمين. الحقول:
+       يعرض فعالية عامة بالمعرف، أو خاصة بالرمز الصحيح (أو بهما معا).
+       لا يرجع أبدا هواتفا أو إيصالات أو أسماء مساهمين. الحقول:
        { ok, id, title, type, category, description, date, event_time, place_name,
          organizer_name, is_public, status: "open"|"closed",
          budget, collected, confirmed_count, pending_count,
@@ -394,21 +397,21 @@
      guest_rsvp(p_event_id, p_code, p_name, p_attending boolean,
                 p_guests_count int, p_note, p_client_request_id text)
        تأكيد حضور بلا حساب. p_client_request_id مفتاح عدم تكرار:
-       إعادة الإرسال به نفسه لا تنشئ تأكيدًا ثانيًا.
+       إعادة الإرسال به نفسه لا تنشئ تأكيدا ثانيا.
        الرد: { ok, status }
 
      guest_contribute(p_event_id, p_code, p_name, p_amount numeric,
                       p_method "transfer"|"cash", p_is_anonymous boolean,
                       p_note, p_client_request_id text)
        تسجيل مساهمة «بانتظار التأكيد» يؤكدها القائد؛ بلا هاتف وبلا إيصال.
-       عند p_is_anonymous يُرسل p_name = "فاعل خير".
+       عند p_is_anonymous يرسل p_name = "فاعل خير".
        الرد: { ok, status: "pending", duplicate?: true }
 
      public_closure(p_event_id, p_code) — في closure.html.
      ──────────────────────────────────────────────────────────────────── */
 
   // نفس قاعدة التحقق في التطبيق (utils/eventShare.ts isSafeRouteId):
-  // معرّف آمن فقط، حتى لا تتحول الصفحة إلى محوّل روابط مفتوح.
+  // معرف آمن فقط، حتى لا تتحول الصفحة إلى محول روابط مفتوح.
   var SAFE_ID = /^[A-Za-z0-9_-]{1,128}$/;
   var params = new URLSearchParams(window.location.search);
   var eventId = (params.get('id') || '').trim();
@@ -456,7 +459,7 @@
         return ('0' + b.toString(16)).slice(-2);
       }).join('');
     }
-    // مفتاح عدم تكرار فقط لا سر: طابع وعدّاد، بلا Math.random.
+    // مفتاح عدم تكرار فقط لا سر: طابع وعداد، بلا Math.random.
     requestCounter += 1;
     return 'guest-' + Date.now().toString(36) + '-' + requestCounter;
   }
@@ -482,7 +485,7 @@
   var rsvpRequestId = storedId(rsvpKey);
   var contribRequestId = storedId(contribKey);
   // رمز زائر ثابت لهذا المتصفح (لحد المعدل ومنع تكرار الحضور)،
-  // وبصمة جهاز بسيطة احتياطًا إن مُسح التخزين.
+  // وبصمة جهاز بسيطة احتياطا إن مسح التخزين.
   function fingerprint() {
     var raw = [navigator.userAgent, navigator.language,
       screen.width + 'x' + screen.height,
@@ -496,7 +499,7 @@
   var visitorToken = storedId('kashf_guest_visitor') + ':' + fingerprint();
 
   /* ── اربط مساهمتك بحسابك: رمز مطالبة سري لمساهمة الضيف ──
-     يُولّد في المتصفح ويُحفظ مع مفتاح عدم التكرار نفسه، ولا يصل
+     يولد في المتصفح ويحفظ مع مفتاح عدم التكرار نفسه، ولا يصل
      الخادم إلا نسخة مشفرة من sha256. يظهر للضيف مرة بعد النجاح ليحفظه. */
   var claimKey = 'kashf_guest_claim_' + scopeKey;
   function storedClaimCode() {
@@ -535,10 +538,10 @@
   function showClaimBox(code) {
     if (!code) return;
     $('claimCode').textContent = formatClaimCode(code);
-    var text = 'رمز مساهمتك — لَمّة\nرمز ربط المساهمة: ' + formatClaimCode(code)
+    var text = 'رمز مساهمتك — لمة\nرمز ربط المساهمة: ' + formatClaimCode(code)
       + (lastTransferReference ? '\nرقم عملية التحويل: ' + lastTransferReference : '')
       + '\nاحتفظ بهذا الرمز عندك ولا تشاركه مع أحد غير نفسك.'
-      + '\nلو رفض القائد الإيصال: لا تحوّل مرة ثانية أبدًا — صحّح صورة الإيصال في نفس مساهمتك بهذا الرمز.';
+      + '\nلو رفض القائد الإيصال: لا تحول مرة ثانية أبدا — صحح صورة الإيصال في نفس مساهمتك بهذا الرمز.';
     $('whatsappClaim').href = 'https://wa.me/?text=' + encodeURIComponent(text);
     $('claimBox').hidden = false;
   }
@@ -553,15 +556,15 @@
 
   /* ── مالك وين؟ رد المال (67) ──
      guest_refund67(p_code, p_action, p_payout_account): الرمز رمز
-     استلام مساهمة الضيف أو رمز تذكرة، والرد صف الردّ وعنوان
-     الفعالية وحالتها، ورد عام عند رمز غلط فلا نكشف شيئًا.
-     returned = القائد قال حوّل، والاكتمال بتأكيد صاحب المال. */
+     استلام مساهمة الضيف أو رمز تذكرة، والرد صف الرد وعنوان
+     الفعالية وحالتها، ورد عام عند رمز غلط فلا نكشف شيئا.
+     returned = القائد قال حول، والاكتمال بتأكيد صاحب المال. */
   var refundBusy = false;
   function refundCodeValue() {
     return $('refundCode').value.replace(/[\s-]/g, '').toUpperCase().slice(0, 64);
   }
-  // تعبئة مسبقة من رمز محفوظ على هذا الجهاز فقط، في حقل مقنّع
-  // لا يظهر مفعالياتًا، وبلا توليد رمز جديد لمن لا رمز له.
+  // تعبئة مسبقة من رمز محفوظ على هذا الجهاز فقط، في حقل مقنع
+  // لا يظهر مفعالياتا، وبلا توليد رمز جديد لمن لا رمز له.
   function prefillRefundCode() {
     if ($('refundCode').value) return;
     var keys = [claimKey];
@@ -607,27 +610,27 @@
     var done = !!row.owner_confirmed_at;
     var statusText;
     if (done) {
-      statusText = 'وصل مالك، وأنت أكدت الاستلام. هكذا الردّ اكتمل.';
+      statusText = 'وصل مالك، وأنت أكدت الاستلام. هكذا الرد اكتمل.';
     } else if (row.status === 'waived') {
-      statusText = 'أنت تنازلت عن ردّ ' + kind + '. لو غيّرت رأيك، تستطيع تتراجع.';
+      statusText = 'أنت تنازلت عن رد ' + kind + '. لو غيرت رأيك، تستطيع تتراجع.';
     } else if (row.status === 'returned') {
-      statusText = 'القائد قال إنه حوّل مالك. شوف حسابك: وصلك؟';
+      statusText = 'القائد قال إنه حول مالك. شوف حسابك: وصلك؟';
     } else {
-      statusText = kind + ' في قائمة الردّ — لم اتردّت.';
+      statusText = kind + ' في قائمة الرد — لم اتردت.';
     }
     $('refundStatus').textContent = statusText;
     var meta = [];
     if (eventTitle) meta.push('الفعالية: ' + String(eventTitle).slice(0, 120));
-    if (eventStatus === 'cancelled') meta.push('أُلغيت');
-    else if (eventStatus === 'postponed') meta.push('أُجّلت');
-    else if (eventStatus === 'closed') meta.push('أُغلقت');
+    if (eventStatus === 'cancelled') meta.push('ألغيت');
+    else if (eventStatus === 'postponed') meta.push('أجلت');
+    else if (eventStatus === 'closed') meta.push('أغلقت');
     else if (eventStatus === 'open') meta.push('مفتوحة');
     if (row.amount != null && isFinite(Number(row.amount))) {
       meta.push('المبلغ البيرجع ليك: ' + fmt(row.amount)
         + ' ' + refundCurrency(row.currency_code));
     }
     if (row.leader_sent_at && !done) {
-      meta.push('القائد علّم التحويل يوم ' + fmtDate(row.leader_sent_at));
+      meta.push('القائد علم التحويل يوم ' + fmtDate(row.leader_sent_at));
     }
     $('refundMeta').textContent = meta.join(' · ');
 
@@ -648,12 +651,12 @@
     if (!done && row.status === 'returned') {
       addBtn('وصلني', 'confirm_received', true);
       addBtn('لم يصلني', 'not_received', false);
-      addBtn('أتنازل عن الردّ', 'waive', false,
+      addBtn('أتنازل عن الرد', 'waive', false,
         'متأكد؟ التنازل يعني ما حيرجع ليك المال هذا.');
     } else if (!done && row.status === 'waived') {
       addBtn('تراجع عن التنازل', 'unwaive', true);
     } else if (!done) {
-      addBtn('أتنازل عن الردّ', 'waive', false,
+      addBtn('أتنازل عن الرد', 'waive', false,
         'متأكد؟ التنازل يعني ما حيرجع ليك المال هذا.');
     }
     var showPayout = !done && row.status !== 'waived';
@@ -667,14 +670,14 @@
   function refundCall(action) {
     var codeValue = refundCodeValue();
     if (!codeValue) {
-      setMsg($('refundMsg'), 'اكتب رمز الاستلام أو رمز التذكرة أولًا.', 'error');
+      setMsg($('refundMsg'), 'اكتب رمز الاستلام أو رمز التذكرة أولا.', 'error');
       return;
     }
     if (refundBusy) return;
     refundBusy = true;
     $('refundSubmit').disabled = true;
     $('refundPayoutSave').disabled = true;
-    setMsg($('refundMsg'), 'جارٍ التأكد…', 'info');
+    setMsg($('refundMsg'), 'جار التأكد…', 'info');
     rpc('guest_refund67', {
       p_code: codeValue,
       p_action: action,
@@ -688,16 +691,16 @@
       if (!data || errorKind(data)) {
         $('refundResult').hidden = true;
         setMsg($('refundMsg'),
-          'لم نجد مالًا بهذا الرمز. تأكد منه وحاول مجددًا.', 'error');
+          'لم نجد مالا بهذا الرمز. تأكد منه وحاول مجددا.', 'error');
         return;
       }
       renderRefund(data);
       var doneMsg = {
-        confirm_received: 'تمام، سجّلنا إن مالك وصلك.',
-        not_received: 'تمام، بلّغنا القائد إن المال لا يزال لم يصلك.',
-        waive: 'تمام، سجّلنا تنازلك. تستطيع تتراجع في أي وقت من هنا.',
-        unwaive: 'تمام، مالك رجع لقائمة الردّ.',
-        set_payout: 'حُفظ. يظهر للقائد فقط.'
+        confirm_received: 'تمام، سجلنا إن مالك وصلك.',
+        not_received: 'تمام، بلغنا القائد إن المال لا يزال لم يصلك.',
+        waive: 'تمام، سجلنا تنازلك. تستطيع تتراجع في أي وقت من هنا.',
+        unwaive: 'تمام، مالك رجع لقائمة الرد.',
+        set_payout: 'حفظ. يظهر للقائد فقط.'
       }[action];
       setMsg($('refundMsg'), doneMsg || '', 'ok');
     }).catch(function (err) {
@@ -748,12 +751,12 @@
   // رسائل عربية عامة فقط: لا نعرض رسالة الخادم الخام للزائر.
   function friendlyError(err) {
     if (err && (err.status === 404 || err.status === 501)) {
-      return 'خدمة الضيف غير مفعّلة بعد على الخادم. جرّب فتح الفعالية في التطبيق.';
+      return 'خدمة الضيف غير مفعلة بعد على الخادم. جرب فتح الفعالية في التطبيق.';
     }
     if (err && err.status === 429) {
-      return 'محاولات كثيرة في وقت قصير. انتظر قليلًا ثم أعد المحاولة.';
+      return 'محاولات كثيرة في وقت قصير. انتظر قليلا ثم أعد المحاولة.';
     }
-    return 'تعذّر الاتصال بالخادم. تحقق من الإنترنت ثم أعد المحاولة.';
+    return 'تعذر الاتصال بالخادم. تحقق من الإنترنت ثم أعد المحاولة.';
   }
   function errorKind(data) {
     if (!data || typeof data !== 'object') return '';
@@ -765,7 +768,7 @@
      النوع المخزن في التطبيق "mode:category" (app/create.tsx)، والفئة
      قد تكون كلمة عربية مخصصة («مولود»، «تجمع»…). الألوان في CSS عبر
      data-cat، وهنا النصوص والرمز وترتيب الأقسام. اللهجة سودانية
-     خفيفة، والعزاء والطبي هادئان تمامًا بلا أي زخرفة مرحة — الرموز
+     خفيفة، والعزاء والطبي هادئان تماما بلا أي زخرفة مرحة — الرموز
      SVG مرسومة هنا، لا إيموجي في أي نص. الفئة تحدد النبرة واللون،
      والنمط (مساهمة/حضور/تذاكر/شير/مهام) يحدد ترتيب الأقسام. */
   var ICONS = {
@@ -785,226 +788,226 @@
 
   var PROFILE_BASE = {
     label: '', subtitle: 'شارك بالبتقدر عليه، وكل مشاركة بتتسجل هنا بشفافية.',
-    intro: 'هذه صفحة الفعالية في تطبيق لَمّة: أكّد حضورك أو ساهم من هنا دون حساب، والقائد بيأكد كل مشاركة بنفسه.',
+    intro: 'هذه صفحة الفعالية في تطبيق لمة: أكد حضورك أو ساهم من هنا دون حساب، والقائد بيأكد كل مشاركة بنفسه.',
     rsvpTitle: 'تأكيد الحضور',
     rsvpIntro: 'دون حساب ودون تحميل التطبيق. يصل تأكيدك إلى القائد مباشرة.',
     attYes: 'نعم، سأحضر', attMaybe: 'ربما', attNo: 'لن أستطيع',
     guestsLabel: 'عدد المرافقين معك', noteLabel: 'ملاحظة للقائد (اختياري)',
     rsvpSubmit: 'إرسال التأكيد',
-    rsvpYes: 'تم تأكيد حضورك، أهلًا بك. وصل تأكيدك إلى القائد.',
-    rsvpMaybe: 'تم تسجيل ردك، شكرًا لإخبار القائد.',
-    rsvpNo: 'تم تسجيل اعتذارك، شكرًا لإخبار القائد.',
+    rsvpYes: 'تم تأكيد حضورك، أهلا بك. وصل تأكيدك إلى القائد.',
+    rsvpMaybe: 'تم تسجيل ردك، شكرا لإخبار القائد.',
+    rsvpNo: 'تم تسجيل اعتذارك، شكرا لإخبار القائد.',
     contribTitle: 'المساهمة دون حساب',
-    contribIntro: 'حوّل المبلغ إلى حساب الفعالية ثم سجّل مساهمتك هنا، وسيؤكدها القائد بعد مراجعتها. لا نطلب رقم هاتف ولا صورة إيصال.',
+    contribIntro: 'حول المبلغ إلى حساب الفعالية ثم سجل مساهمتك هنا، وسيؤكدها القائد بعد مراجعتها. لا نطلب رقم هاتف ولا صورة إيصال.',
     amountLabel: 'المبلغ',
     anonLabel: 'المساهمة باسم «فاعل خير» دون إظهار اسمي',
     contribSubmit: 'تسجيل المساهمة',
     contribDone: 'تم تسجيل مساهمتك بمبلغ ',
     contribPending: 'ستظهر في المجموع بعد تأكيد القائد.',
-    statCollected: 'جُمع مؤكدًا', statCount: 'مساهم مؤكد', statRemaining: 'المتبقي للهدف',
-    progressPrefix: 'جُمع ',
-    badgeOpen: 'باب مساهمة الكشف مفتوح', badgeClosed: 'أُغلق هذه الفعالية',
-    closedMsg: 'أُغلق هذه الفعالية، فلم تعد المشاركة متاحة.',
-    hint: 'يمكنك تأكيد الحضور والمساهمة من هذه الصفحة دون حساب. وللمتابعة الكاملة افتح في تطبيق لَمّة أو أدخل رمز الانضمام فيه.',
+    statCollected: 'جمع مؤكدا', statCount: 'مساهم مؤكد', statRemaining: 'المتبقي للهدف',
+    progressPrefix: 'جمع ',
+    badgeOpen: 'باب مساهمة الكشف مفتوح', badgeClosed: 'أغلق هذه الفعالية',
+    closedMsg: 'أغلق هذه الفعالية، فلم تعد المشاركة متاحة.',
+    hint: 'يمكنك تأكيد الحضور والمساهمة من هذه الصفحة دون حساب. وللمتابعة الكاملة افتح في تطبيق لمة أو أدخل رمز الانضمام فيه.',
     calm: false
   };
 
   var PROFILES = {
     wedding: {
       label: 'كشف عريس', subtitle: 'نسأل الله يتمم على خير، وعقبال عندكم الأفراح',
-      intro: 'أهلًا بيك في كشف العريس. حضورك بيفرّح الأهل، ومساهمتك بتسند العريس في بداية حياته، وكل مشاركة بتتسجل هنا بوضوح.',
+      intro: 'أهلا بيك في كشف العريس. حضورك بيفرح الأهل، ومساهمتك بتسند العريس في بداية حياته، وكل مشاركة بتتسجل هنا بوضوح.',
       rsvpTitle: 'تأكيد حضور المناسبة',
-      rsvpIntro: 'أكّد حضورك دون حساب لكي الأهل يرتبوا الضيافة على العدد الصحيح.',
+      rsvpIntro: 'أكد حضورك دون حساب لكي الأهل يرتبوا الضيافة على العدد الصحيح.',
       attYes: 'نعم، قادم أبارك', attMaybe: 'لم متأكد', attNo: 'ما بقدر أجي',
       noteLabel: 'تهنئة أو ملاحظة للقائد (اختياري)',
-      rsvpYes: 'تم تأكيد حضورك، أهلًا بيك. وصل تأكيدك للقائد، وعقبال عندكم الأفراح.',
+      rsvpYes: 'تم تأكيد حضورك، أهلا بيك. وصل تأكيدك للقائد، وعقبال عندكم الأفراح.',
       contribTitle: 'المساهمة في كشف العريس',
-      contribIntro: 'حوّل مساهمتك لحساب الفعالية وسجّلها هنا، والقائد بيأكدها بعد المراجعة. ما بنطلب رقم هاتف ولا صورة إيصال.',
+      contribIntro: 'حول مساهمتك لحساب الفعالية وسجلها هنا، والقائد بيأكدها بعد المراجعة. ما بنطلب رقم هاتف ولا صورة إيصال.',
       amountLabel: 'مبلغ المساهمة',
       contribDone: 'تم تسجيل مساهمتك في كشف العريس بمبلغ ',
       contribPending: 'حتظهر في المجموع بعد تأكيد القائد.',
       statCount: 'مشارك مؤكد', progressPrefix: 'اتجمع ',
-      hint: 'تستطيع تأكد حضورك وتساهم من الصفحة هذه دون حساب. وللمتابعة الكاملة افتح في تطبيق لَمّة أو أدخل رمز الانضمام فيه.'
+      hint: 'تستطيع تأكد حضورك وتساهم من الصفحة هذه دون حساب. وللمتابعة الكاملة افتح في تطبيق لمة أو أدخل رمز الانضمام فيه.'
     },
     birth: {
       label: 'مولود جديد', subtitle: 'بارك الله لهم في الموهوب، والحمد لله على سلامة الأم والمولود',
-      intro: 'أهلًا بيك في كشف المولود. شارك الأسرة فرحتها بالحضور أو المساهمة، وكل مشاركة بتتسجل هنا بوضوح.',
+      intro: 'أهلا بيك في كشف المولود. شارك الأسرة فرحتها بالحضور أو المساهمة، وكل مشاركة بتتسجل هنا بوضوح.',
       rsvpTitle: 'تأكيد حضور السماية',
-      rsvpIntro: 'أكّد حضورك دون حساب لكي الأسرة ترتب الاستقبال والضيافة على العدد الصحيح.',
+      rsvpIntro: 'أكد حضورك دون حساب لكي الأسرة ترتب الاستقبال والضيافة على العدد الصحيح.',
       attYes: 'نعم، قادم أبارك', attMaybe: 'لم متأكد', attNo: 'ما بقدر أجي',
       noteLabel: 'تهنئة أو ملاحظة للقائد (اختياري)',
-      rsvpYes: 'تم تأكيد حضورك، أهلًا بيك. وصل تأكيدك للقائد.',
+      rsvpYes: 'تم تأكيد حضورك، أهلا بيك. وصل تأكيدك للقائد.',
       contribTitle: 'المساهمة في كشف المولود',
-      contribIntro: 'حوّل مساهمتك لحساب الفعالية وسجّلها هنا، والقائد بيأكدها بعد المراجعة. ما بنطلب رقم هاتف ولا صورة إيصال.',
+      contribIntro: 'حول مساهمتك لحساب الفعالية وسجلها هنا، والقائد بيأكدها بعد المراجعة. ما بنطلب رقم هاتف ولا صورة إيصال.',
       amountLabel: 'مبلغ المساهمة',
       contribDone: 'تم تسجيل مساهمتك في كشف المولود بمبلغ ',
       contribPending: 'حتظهر في المجموع بعد تأكيد القائد.',
       statCount: 'مشارك مؤكد', progressPrefix: 'اتجمع ',
-      hint: 'تستطيع تأكد حضورك وتساهم من الصفحة هذه دون حساب. وللمتابعة الكاملة افتح في تطبيق لَمّة أو أدخل رمز الانضمام فيه.'
+      hint: 'تستطيع تأكد حضورك وتساهم من الصفحة هذه دون حساب. وللمتابعة الكاملة افتح في تطبيق لمة أو أدخل رمز الانضمام فيه.'
     },
     charity: {
       label: 'كشف خيري', subtitle: 'تقبل الله منكم، وكل مساهمة بتفرق',
       intro: 'هذه حملة خيرية هدفها واضح، وكل مساهمة بتتسجل هنا بشفافية لحد ما يكتمل الهدف.',
       rsvpTitle: 'تأكيد الحضور أو التطوع',
-      rsvpIntro: 'لو حتشارك بنفسك يوم التنفيذ أو التوزيع، أكّد حضورك هنا دون حساب.',
+      rsvpIntro: 'لو حتشارك بنفسك يوم التنفيذ أو التوزيع، أكد حضورك هنا دون حساب.',
       attYes: 'نعم، مشارك معاكم', attMaybe: 'لم متأكد', attNo: 'ما بقدر أجي',
-      rsvpYes: 'تم تأكيد مشاركتك، جزاك الله خيرًا. وصل تأكيدك للقائد.',
+      rsvpYes: 'تم تأكيد مشاركتك، جزاك الله خيرا. وصل تأكيدك للقائد.',
       contribTitle: 'المساهمة في الحملة',
-      contribIntro: 'حوّل صدقتك لحساب الفعالية وسجّلها هنا، والقائد بيأكدها بعد المراجعة. ما بنطلب رقم هاتف ولا صورة إيصال.',
+      contribIntro: 'حول صدقتك لحساب الفعالية وسجلها هنا، والقائد بيأكدها بعد المراجعة. ما بنطلب رقم هاتف ولا صورة إيصال.',
       amountLabel: 'مبلغ المساهمة',
       contribDone: 'تقبل الله منك. تم تسجيل مساهمتك بمبلغ ',
       contribPending: 'حتظهر في المجموع بعد تأكيد القائد.',
       progressPrefix: 'اتجمع ',
-      hint: 'تستطيع تساهم وتأكد مشاركتك من الصفحة هذه دون حساب. وللمتابعة الكاملة افتح في تطبيق لَمّة أو أدخل رمز الانضمام فيه.'
+      hint: 'تستطيع تساهم وتأكد مشاركتك من الصفحة هذه دون حساب. وللمتابعة الكاملة افتح في تطبيق لمة أو أدخل رمز الانضمام فيه.'
     },
     building: {
       label: 'بناء وإنشاء', subtitle: 'صدقة جارية، وكل مساهمة بتبني خطوة',
       intro: 'مشروع بناء بنجمع لماذا على مراحل، وكل مساهمة بتتسجل هنا لكي الكل يعرف وصلنا أين.',
       rsvpTitle: 'تأكيد الحضور أو التطوع',
-      rsvpIntro: 'لو حتساعد بنفسك في الموقع أو في يوم عمل جماعي، أكّد حضورك هنا دون حساب.',
+      rsvpIntro: 'لو حتساعد بنفسك في الموقع أو في يوم عمل جماعي، أكد حضورك هنا دون حساب.',
       attYes: 'نعم، مشارك معاكم', attMaybe: 'لم متأكد', attNo: 'ما بقدر أجي',
-      rsvpYes: 'تم تأكيد مشاركتك، جزاك الله خيرًا. وصل تأكيدك للقائد.',
+      rsvpYes: 'تم تأكيد مشاركتك، جزاك الله خيرا. وصل تأكيدك للقائد.',
       contribTitle: 'المساهمة في البناء',
-      contribIntro: 'حوّل مساهمتك لحساب الفعالية وسجّلها هنا، والقائد بيأكدها بعد المراجعة. ما بنطلب رقم هاتف ولا صورة إيصال.',
+      contribIntro: 'حول مساهمتك لحساب الفعالية وسجلها هنا، والقائد بيأكدها بعد المراجعة. ما بنطلب رقم هاتف ولا صورة إيصال.',
       amountLabel: 'مبلغ المساهمة',
-      contribDone: 'جزاك الله خيرًا. تم تسجيل مساهمتك في البناء بمبلغ ',
+      contribDone: 'جزاك الله خيرا. تم تسجيل مساهمتك في البناء بمبلغ ',
       contribPending: 'حتظهر في المجموع بعد تأكيد القائد.',
       progressPrefix: 'اتجمع ',
-      hint: 'تستطيع تساهم وتأكد مشاركتك من الصفحة هذه دون حساب. وللمتابعة الكاملة افتح في تطبيق لَمّة أو أدخل رمز الانضمام فيه.'
+      hint: 'تستطيع تساهم وتأكد مشاركتك من الصفحة هذه دون حساب. وللمتابعة الكاملة افتح في تطبيق لمة أو أدخل رمز الانضمام فيه.'
     },
     funeral: {
       label: 'مساهمات عزاء', subtitle: 'إنا لله وإنا إليه راجعون', calm: true,
-      intro: 'هذه الفعالية لمساندة أهل الفقيد وتخفيف أعباء العزاء عنهم. تقبل الله منكم، ولا أراكم مكروهًا في عزيز.',
+      intro: 'هذه الفعالية لمساندة أهل الفقيد وتخفيف أعباء العزاء عنهم. تقبل الله منكم، ولا أراكم مكروها في عزيز.',
       rsvpTitle: 'إخبار الأهل بحضورك',
       rsvpIntro: 'إن كنت ستأتي للعزاء، أخبر القائد هنا دون حساب حتى يرتب الاستقبال بهدوء.',
       attYes: 'سأحضر للعزاء', attMaybe: 'ربما', attNo: 'لن أستطيع الحضور',
       noteLabel: 'كلمة تعزية أو دعاء (اختياري)', rsvpSubmit: 'إرسال',
-      rsvpYes: 'تم تسجيل حضورك. جزاك الله خيرًا على مواساتك لأهل الفقيد.',
-      rsvpNo: 'تم تسجيل اعتذارك، شكرًا لإخبار القائد. الدعاء يصل إن شاء الله.',
+      rsvpYes: 'تم تسجيل حضورك. جزاك الله خيرا على مواساتك لأهل الفقيد.',
+      rsvpNo: 'تم تسجيل اعتذارك، شكرا لإخبار القائد. الدعاء يصل إن شاء الله.',
       contribTitle: 'المساهمة في كشف العزاء',
       amountLabel: 'مبلغ المساهمة',
       contribDone: 'تقبل الله منك. تم تسجيل مساهمتك بمبلغ ',
       progressPrefix: 'وصلت المساهمات المؤكدة إلى ',
-      badgeOpen: 'باب المساهمة مفتوح', badgeClosed: 'أُغلق هذه الفعالية، تقبل الله منكم',
-      closedMsg: 'أُغلق هذه الفعالية، فلم تعد المساهمة متاحة. تقبل الله منكم.',
-      hint: 'يمكنك إخبار الأهل بحضورك والمساهمة من هذه الصفحة دون حساب. وللمتابعة الكاملة افتح في تطبيق لَمّة أو أدخل رمز الانضمام فيه.'
+      badgeOpen: 'باب المساهمة مفتوح', badgeClosed: 'أغلق هذه الفعالية، تقبل الله منكم',
+      closedMsg: 'أغلق هذه الفعالية، فلم تعد المساهمة متاحة. تقبل الله منكم.',
+      hint: 'يمكنك إخبار الأهل بحضورك والمساهمة من هذه الصفحة دون حساب. وللمتابعة الكاملة افتح في تطبيق لمة أو أدخل رمز الانضمام فيه.'
     },
     medical: {
       label: 'دعم علاج', subtitle: 'نسأل الله الشفاء العاجل وتمام العافية', calm: true,
-      intro: 'هذه الفعالية للمساهمة في تكاليف العلاج، وكل مساهمة مهما صغرت تقرّب الهدف. تقبل الله منكم ودفع عنكم البلاء.',
+      intro: 'هذه الفعالية للمساهمة في تكاليف العلاج، وكل مساهمة مهما صغرت تقرب الهدف. تقبل الله منكم ودفع عنكم البلاء.',
       rsvpTitle: 'تأكيد الحضور أو الزيارة',
       rsvpIntro: 'إن كنت ستزور المريض أو ترافقه، أخبر القائد هنا دون حساب حتى ينسق المواعيد بهدوء.',
       attYes: 'سأحضر إن شاء الله', attMaybe: 'ربما', attNo: 'لن أستطيع الحضور',
       noteLabel: 'دعاء بالشفاء أو ملاحظة للقائد (اختياري)',
-      rsvpYes: 'تم تسجيل حضورك، جزاك الله خيرًا. وصل تأكيدك إلى القائد.',
+      rsvpYes: 'تم تسجيل حضورك، جزاك الله خيرا. وصل تأكيدك إلى القائد.',
       contribTitle: 'المساهمة في تكاليف العلاج',
       amountLabel: 'مبلغ المساهمة',
       contribDone: 'تقبل الله منك ودفع عنك البلاء. تم تسجيل مساهمتك بمبلغ ',
       progressPrefix: 'وصلت المساهمات المؤكدة إلى ',
-      badgeOpen: 'باب المساهمة مفتوح', badgeClosed: 'أُغلق هذه الفعالية، تقبل الله منكم',
-      closedMsg: 'أُغلق هذه الفعالية، فلم تعد المساهمة متاحة. تقبل الله منكم.',
-      hint: 'يمكنك تأكيد الحضور والمساهمة من هذه الصفحة دون حساب. وللمتابعة الكاملة افتح في تطبيق لَمّة أو أدخل رمز الانضمام فيه.'
+      badgeOpen: 'باب المساهمة مفتوح', badgeClosed: 'أغلق هذه الفعالية، تقبل الله منكم',
+      closedMsg: 'أغلق هذه الفعالية، فلم تعد المساهمة متاحة. تقبل الله منكم.',
+      hint: 'يمكنك تأكيد الحضور والمساهمة من هذه الصفحة دون حساب. وللمتابعة الكاملة افتح في تطبيق لمة أو أدخل رمز الانضمام فيه.'
     },
     education: {
       label: 'تعليم', subtitle: 'نتعلم سوا، وكل شخص يستفيد',
-      intro: 'برنامج تعليمي منظم: أكّد تسجيلك أو ساهم في كلفته من هنا، وكل مشاركة بتتسجل بوضوح.',
+      intro: 'برنامج تعليمي منظم: أكد تسجيلك أو ساهم في كلفته من هنا، وكل مشاركة بتتسجل بوضوح.',
       rsvpTitle: 'تأكيد التسجيل والحضور',
-      rsvpIntro: 'أكّد حضورك دون حساب لكي القائد يعرف العدد ويرتب القاعة والمواد.',
+      rsvpIntro: 'أكد حضورك دون حساب لكي القائد يعرف العدد ويرتب القاعة والمواد.',
       attYes: 'نعم، مسجل وحاضر', attMaybe: 'لم متأكد', attNo: 'ما بقدر أجي',
       guestsLabel: 'عدد المرافقين أو الطلاب معك',
-      rsvpYes: 'تم تأكيد تسجيلك، أهلًا بيك. وصل تأكيدك للقائد.',
+      rsvpYes: 'تم تأكيد تسجيلك، أهلا بيك. وصل تأكيدك للقائد.',
       contribTitle: 'المساهمة أو سداد الرسوم',
-      contribIntro: 'حوّل المبلغ لحساب الفعالية وسجّله هنا، والقائد بيأكده بعد المراجعة. ما بنطلب رقم هاتف ولا صورة إيصال.',
+      contribIntro: 'حول المبلغ لحساب الفعالية وسجله هنا، والقائد بيأكده بعد المراجعة. ما بنطلب رقم هاتف ولا صورة إيصال.',
       contribDone: 'تم تسجيل مساهمتك بمبلغ ',
       contribPending: 'حتظهر في المجموع بعد تأكيد القائد.',
       statCount: 'مشارك مؤكد', progressPrefix: 'اتجمع ',
-      hint: 'تستطيع تأكد تسجيلك وتساهم من الصفحة هذه دون حساب. وللمتابعة الكاملة افتح في تطبيق لَمّة أو أدخل رمز الانضمام فيه.'
+      hint: 'تستطيع تأكد تسجيلك وتساهم من الصفحة هذه دون حساب. وللمتابعة الكاملة افتح في تطبيق لمة أو أدخل رمز الانضمام فيه.'
     },
     trip: {
-      label: 'رحلة', subtitle: 'نجتمع ونغيّر جو، والترتيب علينا كلنا',
-      intro: 'رحلة جماعية بنرتبها سوا: أكّد مقعدك وسدّد شيرك من هنا، وكل مشاركة بتتسجل بوضوح.',
+      label: 'رحلة', subtitle: 'نجتمع ونغير جو، والترتيب علينا كلنا',
+      intro: 'رحلة جماعية بنرتبها سوا: أكد مقعدك وسدد شيرك من هنا، وكل مشاركة بتتسجل بوضوح.',
       rsvpTitle: 'تأكيد مقعدك في الرحلة',
-      rsvpIntro: 'أكّد حضورك دون حساب لكي نعرف العدد ونرتب المواصلات على أساسه.',
+      rsvpIntro: 'أكد حضورك دون حساب لكي نعرف العدد ونرتب المواصلات على أساسه.',
       attYes: 'نعم، قادم معاكم', attMaybe: 'لم متأكد', attNo: 'ما بقدر أجي',
       guestsLabel: 'عدد المرافقين معك في الرحلة',
-      rsvpYes: 'تم تأكيد مقعدك، أهلًا بيك. وصل تأكيدك للقائد، وكون في نقطة التجمع مبكرًا.',
+      rsvpYes: 'تم تأكيد مقعدك، أهلا بيك. وصل تأكيدك للقائد، وكون في نقطة التجمع مبكرا.',
       contribTitle: 'سداد شير الرحلة',
-      contribIntro: 'حوّل شيرك لحساب الفعالية وسجّله هنا، والقائد بيأكدها بعد المراجعة. ما بنطلب رقم هاتف ولا صورة إيصال.',
+      contribIntro: 'حول شيرك لحساب الفعالية وسجله هنا، والقائد بيأكدها بعد المراجعة. ما بنطلب رقم هاتف ولا صورة إيصال.',
       amountLabel: 'مبلغ الشير', contribSubmit: 'تسجيل السداد',
       contribDone: 'تم تسجيل سدادك لشير الرحلة بمبلغ ',
       contribPending: 'حيظهر في المجموع بعد تأكيد القائد.',
-      statCollected: 'اتجمع مؤكدًا', statCount: 'مسدد مؤكد', progressPrefix: 'اتجمع ',
-      hint: 'تستطيع تأكد مقعدك وتسدد شيرك من الصفحة هذه دون حساب. وللمتابعة الكاملة افتح في تطبيق لَمّة أو أدخل رمز الانضمام فيه.'
+      statCollected: 'اتجمع مؤكدا', statCount: 'مسدد مؤكد', progressPrefix: 'اتجمع ',
+      hint: 'تستطيع تأكد مقعدك وتسدد شيرك من الصفحة هذه دون حساب. وللمتابعة الكاملة افتح في تطبيق لمة أو أدخل رمز الانضمام فيه.'
     },
     cleaning: {
       label: 'حملة نظافة', subtitle: 'بجهدنا سوا الحي بيبقى أنظف',
-      intro: 'حملة نظافة تطوعية في الحي: أكّد مشاركتك أو ساهم في كلفة الأدوات من هنا، وكل مشاركة بتتسجل بوضوح.',
+      intro: 'حملة نظافة تطوعية في الحي: أكد مشاركتك أو ساهم في كلفة الأدوات من هنا، وكل مشاركة بتتسجل بوضوح.',
       rsvpTitle: 'تأكيد المشاركة في الحملة',
-      rsvpIntro: 'أكّد حضورك دون حساب لكي القائد يوزع المهام والأدوات على العدد الصحيح.',
+      rsvpIntro: 'أكد حضورك دون حساب لكي القائد يوزع المهام والأدوات على العدد الصحيح.',
       attYes: 'نعم، مشارك معاكم', attMaybe: 'لم متأكد', attNo: 'ما بقدر أجي',
-      rsvpYes: 'تم تأكيد مشاركتك، جزاك الله خيرًا. وصل تأكيدك للقائد.',
+      rsvpYes: 'تم تأكيد مشاركتك، جزاك الله خيرا. وصل تأكيدك للقائد.',
       contribTitle: 'المساهمة في كلفة الأدوات',
-      contribIntro: 'حوّل مساهمتك لحساب الفعالية وسجّلها هنا، والقائد بيأكدها بعد المراجعة. ما بنطلب رقم هاتف ولا صورة إيصال.',
+      contribIntro: 'حول مساهمتك لحساب الفعالية وسجلها هنا، والقائد بيأكدها بعد المراجعة. ما بنطلب رقم هاتف ولا صورة إيصال.',
       amountLabel: 'مبلغ المساهمة',
-      contribDone: 'جزاك الله خيرًا. تم تسجيل مساهمتك بمبلغ ',
+      contribDone: 'جزاك الله خيرا. تم تسجيل مساهمتك بمبلغ ',
       contribPending: 'حتظهر في المجموع بعد تأكيد القائد.',
       statCount: 'مشارك مؤكد', progressPrefix: 'اتجمع ',
-      hint: 'تستطيع تأكد مشاركتك وتساهم من الصفحة هذه دون حساب. وللمتابعة الكاملة افتح في تطبيق لَمّة أو أدخل رمز الانضمام فيه.'
+      hint: 'تستطيع تأكد مشاركتك وتساهم من الصفحة هذه دون حساب. وللمتابعة الكاملة افتح في تطبيق لمة أو أدخل رمز الانضمام فيه.'
     },
     gathering: {
       label: 'تجمع عائلي', subtitle: 'نجتمع على خير، والشير ثابت على كل مشارك',
-      intro: 'تجمع بين الأهل والأصحاب: سدّد شيرك وأكّد حضورك من هنا، وكل سداد بيتسجل بوضوح.',
+      intro: 'تجمع بين الأهل والأصحاب: سدد شيرك وأكد حضورك من هنا، وكل سداد بيتسجل بوضوح.',
       rsvpTitle: 'تأكيد حضور التجمع',
-      rsvpIntro: 'أكّد حضورك دون حساب لكي المضيف يرتب الضيافة على العدد الصحيح.',
+      rsvpIntro: 'أكد حضورك دون حساب لكي المضيف يرتب الضيافة على العدد الصحيح.',
       attYes: 'نعم، قادم إن شاء الله', attMaybe: 'لم متأكد', attNo: 'ما بقدر أجي',
       noteLabel: 'ملاحظة للمضيف أو القائد (اختياري)',
-      rsvpYes: 'تم تأكيد حضورك، أهلًا بيك. وصل تأكيدك للقائد.',
+      rsvpYes: 'تم تأكيد حضورك، أهلا بيك. وصل تأكيدك للقائد.',
       contribTitle: 'سداد شير التجمع',
-      contribIntro: 'حوّل الشير لحساب الفعالية وسجّل سدادك هنا، والقائد بيأكده بعد المراجعة. ما بنطلب رقم هاتف ولا صورة إيصال.',
+      contribIntro: 'حول الشير لحساب الفعالية وسجل سدادك هنا، والقائد بيأكده بعد المراجعة. ما بنطلب رقم هاتف ولا صورة إيصال.',
       amountLabel: 'مبلغ الشير', contribSubmit: 'تسجيل السداد',
       contribDone: 'تم تسجيل سدادك لشير التجمع بمبلغ ',
       contribPending: 'حيظهر في المجموع بعد تأكيد القائد.',
-      statCollected: 'اتجمع مؤكدًا', statCount: 'مسدد مؤكد', progressPrefix: 'اتجمع ',
-      badgeOpen: 'التجمع مفتوحة للسداد والحضور', badgeClosed: 'أُغلقت هذه التجمع',
-      closedMsg: 'أُغلقت هذه الجمعة، فلم يعد السداد متاحًا.',
-      hint: 'تستطيع تسدد شيرك وتأكد حضورك من الصفحة هذه دون حساب. وللمتابعة الكاملة افتح في تطبيق لَمّة أو أدخل رمز الانضمام فيه.'
+      statCollected: 'اتجمع مؤكدا', statCount: 'مسدد مؤكد', progressPrefix: 'اتجمع ',
+      badgeOpen: 'التجمع مفتوحة للسداد والحضور', badgeClosed: 'أغلقت هذه التجمع',
+      closedMsg: 'أغلقت هذه الجمعة، فلم يعد السداد متاحا.',
+      hint: 'تستطيع تسدد شيرك وتأكد حضورك من الصفحة هذه دون حساب. وللمتابعة الكاملة افتح في تطبيق لمة أو أدخل رمز الانضمام فيه.'
     },
     meetup: {
       label: 'لقاء', subtitle: 'نجتمع ونتونس ونطمن على بعض، بلا دفع',
-      intro: 'لقاء مجاني بين الأهل والأصحاب: أكّد حضورك من هنا لكي القائد يرتب المكان على العدد، ومرحب بيك.',
+      intro: 'لقاء مجاني بين الأهل والأصحاب: أكد حضورك من هنا لكي القائد يرتب المكان على العدد، ومرحب بيك.',
       rsvpTitle: 'تأكيد حضور اللقاء',
-      rsvpIntro: 'أكّد حضورك دون حساب لكي نعرف العدد ونرتب على أساسه.',
+      rsvpIntro: 'أكد حضورك دون حساب لكي نعرف العدد ونرتب على أساسه.',
       attYes: 'نعم، قادم إن شاء الله', attMaybe: 'لم متأكد', attNo: 'ما بقدر أجي',
-      rsvpYes: 'تم تأكيد حضورك، أهلًا بيك. وصل تأكيدك للقائد.',
+      rsvpYes: 'تم تأكيد حضورك، أهلا بيك. وصل تأكيدك للقائد.',
       contribTitle: 'مساهمة اختيارية',
-      contribIntro: 'اللقاء مجاني، والمساهمة اختيارية تمامًا إن حبيت تسند في كلفة الضيافة.',
+      contribIntro: 'اللقاء مجاني، والمساهمة اختيارية تماما إن حبيت تسند في كلفة الضيافة.',
       amountLabel: 'مبلغ المساهمة',
-      contribDone: 'جزاك الله خيرًا. تم تسجيل مساهمتك بمبلغ ',
+      contribDone: 'جزاك الله خيرا. تم تسجيل مساهمتك بمبلغ ',
       contribPending: 'حتظهر في المجموع بعد تأكيد القائد.',
       statCount: 'مشارك مؤكد', progressPrefix: 'اتجمع ',
-      hint: 'تستطيع تأكد حضورك من الصفحة هذه دون حساب. وللمتابعة الكاملة افتح في تطبيق لَمّة أو أدخل رمز الانضمام فيه.'
+      hint: 'تستطيع تأكد حضورك من الصفحة هذه دون حساب. وللمتابعة الكاملة افتح في تطبيق لمة أو أدخل رمز الانضمام فيه.'
     },
     occasion: {
       label: 'مناسبة', subtitle: 'مناسبة سعيدة عند الأهل، ونشاركهم الفرحة',
-      intro: 'أهلًا بيك في كشف المناسبة. حضورك بيفرّح الأهل، ومساهمتك بتسندهم، وكل مشاركة بتتسجل هنا بوضوح.',
+      intro: 'أهلا بيك في كشف المناسبة. حضورك بيفرح الأهل، ومساهمتك بتسندهم، وكل مشاركة بتتسجل هنا بوضوح.',
       rsvpTitle: 'تأكيد حضور المناسبة',
-      rsvpIntro: 'أكّد حضورك دون حساب لكي الأهل يرتبوا الضيافة على العدد الصحيح.',
+      rsvpIntro: 'أكد حضورك دون حساب لكي الأهل يرتبوا الضيافة على العدد الصحيح.',
       attYes: 'نعم، قادم أبارك', attMaybe: 'لم متأكد', attNo: 'ما بقدر أجي',
       noteLabel: 'تهنئة أو ملاحظة للقائد (اختياري)',
-      rsvpYes: 'تم تأكيد حضورك، أهلًا بيك. وصل تأكيدك للقائد.',
+      rsvpYes: 'تم تأكيد حضورك، أهلا بيك. وصل تأكيدك للقائد.',
       contribTitle: 'المساهمة في كشف المناسبة',
-      contribIntro: 'حوّل مساهمتك لحساب الفعالية وسجّلها هنا، والقائد بيأكدها بعد المراجعة. ما بنطلب رقم هاتف ولا صورة إيصال.',
+      contribIntro: 'حول مساهمتك لحساب الفعالية وسجلها هنا، والقائد بيأكدها بعد المراجعة. ما بنطلب رقم هاتف ولا صورة إيصال.',
       amountLabel: 'مبلغ المساهمة',
       contribDone: 'تم تسجيل مساهمتك في كشف المناسبة بمبلغ ',
       contribPending: 'حتظهر في المجموع بعد تأكيد القائد.',
       statCount: 'مشارك مؤكد', progressPrefix: 'اتجمع ',
-      hint: 'تستطيع تأكد حضورك وتساهم من الصفحة هذه دون حساب. وللمتابعة الكاملة افتح في تطبيق لَمّة أو أدخل رمز الانضمام فيه.'
+      hint: 'تستطيع تأكد حضورك وتساهم من الصفحة هذه دون حساب. وللمتابعة الكاملة افتح في تطبيق لمة أو أدخل رمز الانضمام فيه.'
     }
   };
 
-  /* حسم موحد مع سجل التطبيق (constants/eventTypes.ts) حرفيًا:
+  /* حسم موحد مع سجل التطبيق (constants/eventTypes.ts) حرفيا:
      نفس الأسماء المستعارة ونفس ترتيب الكلمات والهادئ يكسب من أي
-     مصدر، و«يوم الجمعة» يوم أسبوع، و«طبيعة» ليست طبيًا. */
+     مصدر، و«يوم الجمعة» يوم أسبوع، و«طبيعة» ليست طبيا. */
   var CATEGORY_ALIASES = {
     wedding: 'wedding', 'زواج': 'wedding', 'عريس': 'wedding', 'عرس': 'wedding',
     birth: 'birth', newborn: 'birth', 'مولود': 'birth', 'ولادة': 'birth',
@@ -1052,13 +1055,13 @@
   }
   var MODES = ['donation', 'attendance', 'tickets', 'share', 'tasks'];
   var MODE_LABELS = { donation: 'فعالية', attendance: 'حدث', tickets: 'فعالية', share: 'تجمع', tasks: 'حملة' };
-  /* عنوان الصفحة: لَمّة - نوع الفعالية - اسمها */
+  /* عنوان الصفحة: لمة - نوع الفعالية - اسمها */
   var MODE_KIND_LABELS = { donation: 'مساهمة كشف', attendance: 'حضور حدث', tickets: 'حجز تذكرة', share: 'دفع شير', tasks: 'أداء مهام' };
 
-  /* هل تجمع الفعالية مالًا فعلًا؟ نفس قاعدة التطبيق
-     (utils/closureContract.ts collectsMoney): مساهمة/تجمع دائمًا،
-     أو شير مفعّل بمبلغ، أو تذاكر مدفوعة. غير ذلك غير مدفوعة:
-     الملخص غير مالي أولًا والمساهمة مطوية تحت «دعم اختياري». */
+  /* هل تجمع الفعالية مالا فعلا؟ نفس قاعدة التطبيق
+     (utils/closureContract.ts collectsMoney): مساهمة/تجمع دائما،
+     أو شير مفعل بمبلغ، أو تذاكر مدفوعة. غير ذلك غير مدفوعة:
+     الملخص غير مالي أولا والمساهمة مطوية تحت «دعم اختياري». */
   function collectsMoney(ev, mode) {
     if (mode === 'donation' || mode === 'share') return true;
     if (ev.has_share && Number(ev.share_amount) > 0) return true;
@@ -1082,7 +1085,7 @@
 
     var fromColumn = resolveCategoryValue(category);
     var fromTail = resolveCategoryValue(tail);
-    /* الهادئ من أي مصدر يكسب دائمًا، كلا يوجد التطبيق. */
+    /* الهادئ من أي مصدر يكسب دائما، كلا يوجد التطبيق. */
     var key = (fromColumn === 'funeral' || fromColumn === 'medical') ? fromColumn
       : (fromTail === 'funeral' || fromTail === 'medical') ? fromTail
       : fromColumn || fromTail || 'other';
@@ -1097,8 +1100,8 @@
     p.money = collectsMoney(ev, eventMode);
     if (!p.label) p.label = MODE_LABELS[eventMode] || 'فعالية';
 
-    /* النمط يعدّل الوظيفة دون كسر نبرة الفئة: الشير يحوّل المساهمة
-       إلى سداد (إلا في الهادئ فيبقى مبلغًا ثابتًا مقترحًا)، والحضور
+    /* النمط يعدل الوظيفة دون كسر نبرة الفئة: الشير يحول المساهمة
+       إلى سداد (إلا في الهادئ فيبقى مبلغا ثابتا مقترحا)، والحضور
        يجعل المساهمة اختيارية، والمهام تجعل التأكيد مشاركة. */
     if (eventMode === 'share' && !p.calm &&
         (key === 'other' || key === 'trip' || key === 'education' || key === 'cleaning')) {
@@ -1113,58 +1116,58 @@
       /* غير مدفوعة: لا نص فعالية مساهمة في الواجهة، والدعم اختياري مطوي. */
       p.contribTitle = 'دعم اختياري';
       p.contribIntro = 'الفعالية بلا دفع، والحضور والمشاركة بلا مبلغ. '
-        + 'إن حبيت تسند بمساهمة اختيارية سجّلها هنا، والقائد بيأكدها بعد المراجعة. '
+        + 'إن حبيت تسند بمساهمة اختيارية سجلها هنا، والقائد بيأكدها بعد المراجعة. '
         + 'ما بنطلب رقم هاتف ولا صورة إيصال.';
       if (eventMode === 'attendance' && (key === 'wedding' || key === 'birth' || key === 'occasion')) {
-        p.intro = 'أهلًا بيك. هذه دعوة حضور بلا مساهمة: أكّد حضورك من هنا '
+        p.intro = 'أهلا بيك. هذه دعوة حضور بلا مساهمة: أكد حضورك من هنا '
           + 'لكي الأهل يرتبوا الضيافة على العدد الصحيح.';
         p.hint = 'تستطيع تأكد حضورك من الصفحة هذه دون حساب ودون دفع. '
-          + 'وللمتابعة الكاملة افتح في تطبيق لَمّة أو أدخل رمز الانضمام فيه.';
+          + 'وللمتابعة الكاملة افتح في تطبيق لمة أو أدخل رمز الانضمام فيه.';
       }
       if (eventMode === 'attendance' && key === 'trip') {
-        p.subtitle = 'نجتمع ونغيّر جو، والحضور بلا دفع';
-        p.hint = 'تستطيع تأكد مقعدك من الصفحة هذه دون حساب. وللمتابعة الكاملة افتح في تطبيق لَمّة أو أدخل رمز الانضمام فيه.';
-        p.intro = 'رحلة جماعية بلا دفع: أكّد حضورك من هنا '
-          + 'لكي نعرف العدد ونرتب المواصلات، وكون في نقطة التجمع مبكرًا.';
+        p.subtitle = 'نجتمع ونغير جو، والحضور بلا دفع';
+        p.hint = 'تستطيع تأكد مقعدك من الصفحة هذه دون حساب. وللمتابعة الكاملة افتح في تطبيق لمة أو أدخل رمز الانضمام فيه.';
+        p.intro = 'رحلة جماعية بلا دفع: أكد حضورك من هنا '
+          + 'لكي نعرف العدد ونرتب المواصلات، وكون في نقطة التجمع مبكرا.';
         p.contribTitle = 'دعم اختياري للرحلة';
       }
       if (key === 'gathering') {
         p.subtitle = 'نجتمع على خير، والحضور بلا دفع';
-        p.intro = 'تجمع بين الأهل والأصحاب: أكّد حضورك من هنا، ومرحب بيك.';
-        p.hint = 'تستطيع تأكد حضورك من الصفحة هذه دون حساب. وللمتابعة الكاملة افتح في تطبيق لَمّة أو أدخل رمز الانضمام فيه.';
-        p.closedMsg = 'أُغلق هذا التجمع، فلم تعد المشاركة متاحة.';
-        p.badgeClosed = 'أُغلق هذا التجمع';
+        p.intro = 'تجمع بين الأهل والأصحاب: أكد حضورك من هنا، ومرحب بيك.';
+        p.hint = 'تستطيع تأكد حضورك من الصفحة هذه دون حساب. وللمتابعة الكاملة افتح في تطبيق لمة أو أدخل رمز الانضمام فيه.';
+        p.closedMsg = 'أغلق هذا التجمع، فلم تعد المشاركة متاحة.';
+        p.badgeClosed = 'أغلق هذا التجمع';
       }
       if (eventMode === 'tasks') {
         p.intro = 'حملة مهام بنشتغل فيها كفريق: شوف المهام تحت، '
-          + 'وأكّد مشاركتك من هنا، واستلم مهمتك من التطبيق.';
+          + 'وأكد مشاركتك من هنا، واستلم مهمتك من التطبيق.';
         p.hint = 'تستطيع ترى المهام وتأكد مشاركتك من الصفحة هذه دون حساب. '
-          + 'ولاستلام مهمة ومتابعتها افتح في تطبيق لَمّة.';
+          + 'ولاستلام مهمة ومتابعتها افتح في تطبيق لمة.';
       }
       if (eventMode === 'tickets') {
         p.intro = 'فعالية بتذاكر مجانية: شوف أنواع التذاكر تحت، '
           + 'واحجز من التطبيق ليصلك رمز الدخول.';
-        p.hint = 'التذاكر مجانية والحجز من تطبيق لَمّة ليصلك رمز الدخول. '
+        p.hint = 'التذاكر مجانية والحجز من تطبيق لمة ليصلك رمز الدخول. '
           + 'تستطيع تأكد حضورك من الصفحة هذه دون حساب.';
       }
     }
     if (eventMode === 'tasks' && key === 'other') {
       p.rsvpTitle = 'تأكيد المشاركة في الحملة';
       p.attYes = 'نعم، مشارك معاكم';
-      p.rsvpYes = 'تم تأكيد مشاركتك، جزاك الله خيرًا. وصل تأكيدك للقائد.';
+      p.rsvpYes = 'تم تأكيد مشاركتك، جزاك الله خيرا. وصل تأكيدك للقائد.';
     }
     if (!p.calm && key !== 'gathering') {
-      if (eventMode === 'attendance') { p.badgeOpen = 'باب تأكيد الحضور مفتوح'; p.badgeClosed = 'أُغلق هذا الحدث'; }
-      if (eventMode === 'tickets') { p.badgeOpen = 'التذاكر متاحة'; p.badgeClosed = 'أُغلقت هذه الفعالية'; }
-      if (eventMode === 'tasks') { p.badgeOpen = 'الحملة مفتوحة للمشاركة'; p.badgeClosed = 'أُغلقت هذه الحملة'; }
-      if (eventMode === 'share') { p.badgeOpen = 'باب سداد الشير مفتوح'; p.badgeClosed = 'أُغلق باب السداد'; }
+      if (eventMode === 'attendance') { p.badgeOpen = 'باب تأكيد الحضور مفتوح'; p.badgeClosed = 'أغلق هذا الحدث'; }
+      if (eventMode === 'tickets') { p.badgeOpen = 'التذاكر متاحة'; p.badgeClosed = 'أغلقت هذه الفعالية'; }
+      if (eventMode === 'tasks') { p.badgeOpen = 'الحملة مفتوحة للمشاركة'; p.badgeClosed = 'أغلقت هذه الحملة'; }
+      if (eventMode === 'share') { p.badgeOpen = 'باب سداد الشير مفتوح'; p.badgeClosed = 'أغلق باب السداد'; }
     }
     p.closureLabel = 'عرض تأكيد إغلاق ' +
       (p.calm || key === 'gathering' ? (key === 'gathering' ? 'التجمع' : 'الكشف')
         : ({ donation: 'الكشف', attendance: 'الحدث', tickets: 'الفعالية', share: 'التجمع', tasks: 'الحملة' })[eventMode]);
 
-    /* ترتيب الأقسام: غير المالي أولًا في غير المدفوعة والمساهمة
-       مطوية أخيرة، والمال أولًا حيث الجمع هو الجوهر. */
+    /* ترتيب الأقسام: غير المالي أولا في غير المدفوعة والمساهمة
+       مطوية أخيرة، والمال أولا حيث الجمع هو الجوهر. */
     var order;
     if (!p.money) {
       order = eventMode === 'tickets'
@@ -1215,9 +1218,9 @@
         ? 'اكتملت السعة (' + cap + ' مقعد) — تأكيدك يدخل قائمة الانتظار'
           + (Number(ev.waitlist_count) > 0
             ? ' (' + ev.waitlist_count + ' بانتظار الآن)' : '')
-          + '، والمرافقون يُحسبون من السعة.'
-        : 'تبقّى ' + (cap - seats) + ' من ' + cap
-          + ' مقعد — المرافقون يُحسبون من السعة، والحد '
+          + '، والمرافقون يحسبون من السعة.'
+        : 'تبقى ' + (cap - seats) + ' من ' + cap
+          + ' مقعد — المرافقون يحسبون من السعة، والحد '
           + maxComp + ' لكل حاضر.';
       capEl.hidden = false;
     } else {
@@ -1236,16 +1239,16 @@
     $('statCountLabel').textContent = p.statCount;
     $('statRemainingLabel').textContent = p.statRemaining;
     $('hint').textContent = ev.status === 'cancelled'
-      ? 'أُلغيت هذه الفعالية' + (ev.status_reason ? ' — ' + String(ev.status_reason).slice(0, 300) : '') + '. المشاركة مقفولة.'
+      ? 'ألغيت هذه الفعالية' + (ev.status_reason ? ' — ' + String(ev.status_reason).slice(0, 300) : '') + '. المشاركة مقفولة.'
       : ev.status === 'postponed'
-        ? 'أُجّلت هذه الفعالية' + (ev.status_reason ? ' — ' + String(ev.status_reason).slice(0, 300) : '') + '. ' + postponeLine(ev) + ' المشاركة مقفولة حتى تُفتح مجددًا.'
+        ? 'أجلت هذه الفعالية' + (ev.status_reason ? ' — ' + String(ev.status_reason).slice(0, 300) : '') + '. ' + postponeLine(ev) + ' المشاركة مقفولة حتى تفتح مجددا.'
         : ev.status === 'closed'
-          ? 'أُغلقت هذه الصفحة للمشاركة. لمتابعة التفاصيل افتح في تطبيق لَمّة أو أدخل رمز الانضمام فيه.'
+          ? 'أغلقت هذه الصفحة للمشاركة. لمتابعة التفاصيل افتح في تطبيق لمة أو أدخل رمز الانضمام فيه.'
           : p.hint;
 
     updateRefundBox(ev);
 
-    /* غير مدفوعة: نموذج المساهمة مطوي تحت «دعم اختياري» أخيرًا،
+    /* غير مدفوعة: نموذج المساهمة مطوي تحت «دعم اختياري» أخيرا،
        لا في وجه ضيف جاء يؤكد حضوره أو يرى مهامه. */
     var optional = $('optionalSupport');
     if (!p.money) {
@@ -1257,12 +1260,12 @@
     var wrap = $('actionSections');
     p.order.forEach(function (id) { wrap.appendChild($(id)); });
 
-    // شير ثابتة: مبلغه ظاهر قبل التحويل، ويبقى قابلًا للتعديل كما كان.
+    // شير ثابتة: مبلغه ظاهر قبل التحويل، ويبقى قابلا للتعديل كما كان.
     var banner = $('shareBanner');
     if (ev.has_share && Number(ev.share_amount) > 0 && ev.status === 'open') {
       banner.textContent = p.calm
         ? 'المبلغ الثابت المقترح على كل مشارك: ' + fmtMoney(Number(ev.share_amount)) + '. المساهمة اختيارية، تقبل الله منكم.'
-        : 'الشير على كل مشارك: ' + fmtMoney(Number(ev.share_amount)) + ' — سدّد شيرك وسجّلها هنا، والقائد بيأكدها.';
+        : 'الشير على كل مشارك: ' + fmtMoney(Number(ev.share_amount)) + ' — سدد شيرك وسجلها هنا، والقائد بيأكدها.';
       banner.hidden = false;
     } else {
       banner.hidden = true;
@@ -1273,7 +1276,7 @@
   }
 
   /* التذاكر للعرض فقط هنا: الحجز ورمز الدخول من التطبيق، فلا نخترع
-     شراءً من المتصفح. البيانات كما يرجعها guest_event_view أصلًا. */
+     شراء من المتصفح. البيانات كما يرجعها guest_event_view أصلا. */
   function renderTickets(p, ev) {
     var section = $('ticketsSection');
     var list = $('ticketList');
@@ -1284,8 +1287,8 @@
       return;
     }
     $('ticketsIntro').textContent = p.calm
-      ? 'أنواع التذاكر وأسعارها موضحة هنا. الحجز يتم من تطبيق لَمّة.'
-      : 'هذه أنواع التذاكر وأسعارها. حجز التذكرة يتم من تطبيق لَمّة، ورمز الدخول يصلك بعد الحجز.';
+      ? 'أنواع التذاكر وأسعارها موضحة هنا. الحجز يتم من تطبيق لمة.'
+      : 'هذه أنواع التذاكر وأسعارها. حجز التذكرة يتم من تطبيق لمة، ورمز الدخول يصلك بعد الحجز.';
     types.slice(0, 10).forEach(function (t) {
       var box = document.createElement('div');
       box.className = 'ticket';
@@ -1308,7 +1311,7 @@
         meta.className = 'ticket-meta';
         meta.textContent = sold >= capacity
           ? 'اكتملت مقاعد هذه التذكرة'
-          : 'متبقٍ ' + fmt(capacity - sold) + ' مقعد من ' + fmt(capacity);
+          : 'متبق ' + fmt(capacity - sold) + ' مقعد من ' + fmt(capacity);
         box.appendChild(meta);
       }
       if (t.description) {
@@ -1322,8 +1325,8 @@
     section.hidden = false;
   }
 
-  /* المهام للقراءة فقط: العنوان والحالة كما يرجعها الخادم منقّحة،
-     بلا أسماء مكلَّفين وبلا وصف. الاستلام والمتابعة من التطبيق. */
+  /* المهام للقراءة فقط: العنوان والحالة كما يرجعها الخادم منقحة،
+     بلا أسماء مكلفين وبلا وصف. الاستلام والمتابعة من التطبيق. */
   function renderTasks(p, ev) {
     var section = $('tasksSection');
     var list = $('taskList');
@@ -1332,9 +1335,9 @@
     if (!ev.has_tasks || !tasks.length) { section.hidden = true; return; }
     var done = tasks.filter(function (t) { return t && t.status === 'completed'; }).length;
     $('tasksIntro').textContent = p.calm
-      ? 'المهام وحالتها موضحة هنا للاطلاع. الاستلام والمتابعة من تطبيق لَمّة.'
+      ? 'المهام وحالتها موضحة هنا للاطلاع. الاستلام والمتابعة من تطبيق لمة.'
       : 'هذه المهام وحالتها (' + fmt(done) + ' من ' + fmt(tasks.length)
-        + ' منجزة). استلم مهمتك وتابعها من تطبيق لَمّة.';
+        + ' منجزة). استلم مهمتك وتابعها من تطبيق لمة.';
     var labels = { completed: 'منجزة', in_progress: 'قيد التنفيذ', pending: 'بانتظار البدء' };
     tasks.slice(0, 50).forEach(function (t) {
       if (!t || !t.title) return;
@@ -1361,15 +1364,15 @@
     var who = seal.beneficiary_label ? String(seal.beneficiary_label).slice(0, 80) : '';
     if (seal.status === 'confirmed') {
       var by = seal.confirmed_label ? String(seal.confirmed_label).slice(0, 80) : who;
-      return by ? 'تأكيد الاستلام: أكّد ' + by + ' الاستلام بنفسه.'
-                : 'تأكيد الاستلام: أكّد المستلم الاستلام بنفسه.';
+      return by ? 'تأكيد الاستلام: أكد ' + by + ' الاستلام بنفسه.'
+                : 'تأكيد الاستلام: أكد المستلم الاستلام بنفسه.';
     }
     if (seal.status === 'pending') {
       return who ? 'بانتظار تأكيد الاستلام (' + who + ') — لم يؤكد الاستلام بعد.'
                  : 'بانتظار تأكيد الاستلام — لم يؤكد الاستلام بعد.';
     }
     if (seal.status === 'expired') return 'انتهت صلاحية رابط تأكيد الاستلام دون تأكيد — لم يؤكد الاستلام بعد.';
-    return 'أُلغي رابط تأكيد الاستلام — لم يؤكد الاستلام بعد.';
+    return 'ألغي رابط تأكيد الاستلام — لم يؤكد الاستلام بعد.';
   }
 
 
@@ -1389,58 +1392,58 @@
     if (!s || !s.state || s.state === 'collecting' || s.state === 'closed_no_contract') return '';
     if (s.state === 'awaiting_decisions') {
       var pend = pendingLine(s);
-      return 'أُغلق الجمع — في إجراءات بانتظار قرار'
+      return 'أغلق الجمع — في إجراءات بانتظار قرار'
         + (pend ? ': ' + pend : '') + '. لم تكتمل الفعالية بعد.';
     }
     if (s.state === 'closed_deficit') {
-      return 'أُغلق الجمع — الصرف زاد عن الجمع. لا يزال العجز ما اتحسم.';
+      return 'أغلق الجمع — الصرف زاد عن الجمع. لا يزال العجز ما اتحسم.';
     }
     var fate = {
-      beneficiary: 'يُسلَّم للمستلم', return: 'يُرد للمساهمين',
-      next_occasion: 'يُرحَّل للمناسبة التالية', charity: 'يُتصدَّق به'
+      beneficiary: 'يسلم للمستلم', return: 'يرد للمساهمين',
+      next_occasion: 'يرحل للمناسبة التالية', charity: 'يتصدق به'
     }[s.policy] || '';
-    if (s.state === 'completed_no_surplus') return 'اكتملت الفعالية: أُغلق الجمع ولا متبقٍ متبقيًا لتنفيذه.';
+    if (s.state === 'completed_no_surplus') return 'اكتملت الفعالية: أغلق الجمع ولا متبق متبقيا لتنفيذه.';
     var who = s.confirmed_label ? String(s.confirmed_label).slice(0, 80)
       : s.recipient_label ? String(s.recipient_label).slice(0, 80) : '';
     var dest = s.destination_label ? String(s.destination_label).slice(0, 120) : '';
     if (s.state === 'completed') {
-      return 'اكتملت الفعالية: نُفّذ المبلغ المتبقي كما أُعلن' + (fate ? ' (' + fate + ')' : '')
+      return 'اكتملت الفعالية: نفذ المبلغ المتبقي كما أعلن' + (fate ? ' (' + fate + ')' : '')
         + (who ? '، وشهد ' + who + ' بتنفيذه بنفسه' : '، وشهد مستلمه بتنفيذه بنفسه')
         + (dest ? ' — المناسبة التالية: ' + dest : '') + '.'
-        + (s.policy === 'return' ? ' شهادة الشاهد المستقل لا توثّق استلام كل مساهم على حدة.' : '')
-        + (s.policy === 'next_occasion' ? ' التطبيق لا ينقل مالًا بين فعاليتين.' : '');
+        + (s.policy === 'return' ? ' شهادة الشاهد المستقل لا توثق استلام كل مساهم على حدة.' : '')
+        + (s.policy === 'next_occasion' ? ' التطبيق لا ينقل مالا بين فعاليتين.' : '');
     }
-    var base = 'لم يُؤكَّد وصول المبلغ المتبقي: أُغلق الجمع وفي متبقٍ'
+    var base = 'لم يؤكد وصول المبلغ المتبقي: أغلق الجمع وفي متبق'
       + (fate ? '، والمصير المعلن أنه ' + fate : '');
-    if (s.seal_status === 'stale') return base + '. تغيّر مقدار المبلغ المتبقي بعد إصدار رابط الشهادة، فلا تُقبل شهادة اللقطة القديمة — يلزم رابط جديد بالمقدار الحالي.';
+    if (s.seal_status === 'stale') return base + '. تغير مقدار المبلغ المتبقي بعد إصدار رابط الشهادة، فلا تقبل شهادة اللقطة القديمة — يلزم رابط جديد بالمقدار الحالي.';
     if (s.seal_status === 'pending') return base + '. رابط شهادة التنفيذ بانتظار ' + (who || 'مستلم المبلغ المتبقي') + ' — لم يشهد بالتنفيذ بعد.';
-    if (s.seal_status === 'expired') return base + '. انتهت صلاحية رابط الشهادة دون تأكيد — لم يُشهد بالتنفيذ بعد.';
-    if (s.seal_status === 'revoked') return base + '. أُلغي رابط الشهادة — لم يُشهد بالتنفيذ بعد.';
-    return base + ' — لم يُشهد بتنفيذه بعد.';
+    if (s.seal_status === 'expired') return base + '. انتهت صلاحية رابط الشهادة دون تأكيد — لم يشهد بالتنفيذ بعد.';
+    if (s.seal_status === 'revoked') return base + '. ألغي رابط الشهادة — لم يشهد بالتنفيذ بعد.';
+    return base + ' — لم يشهد بتنفيذه بعد.';
   }
 
   // إغلاق المساهمات والمبلغ المتبقي المعلن من البداية (50).
   function contractLine(ev) {
     var surplus = {
-      beneficiary: 'المبلغ المتبقي يُسلَّم للمستلم',
-      return: 'المبلغ المتبقي يُرد للمساهمين',
-      next_occasion: 'المبلغ المتبقي يُرحَّل للمناسبة التالية',
-      charity: 'المبلغ المتبقي يُتصدَّق به'
+      beneficiary: 'المبلغ المتبقي يسلم للمستلم',
+      return: 'المبلغ المتبقي يرد للمساهمين',
+      next_occasion: 'المبلغ المتبقي يرحل للمناسبة التالية',
+      charity: 'المبلغ المتبقي يتصدق به'
     };
     var parts = [];
     if (ev.collection_closes_at) {
       var closes = new Date(ev.collection_closes_at);
       if (!isNaN(closes.getTime())) {
         parts.push((closes.getTime() <= Date.now()
-          ? 'أُغلق الجمع في ' : 'المساهمات مفتوحة حتى ') + fmtDate(ev.collection_closes_at));
+          ? 'أغلق الجمع في ' : 'المساهمات مفتوحة حتى ') + fmtDate(ev.collection_closes_at));
       }
     }
     if (surplus[ev.surplus_policy]) parts.push(surplus[ev.surplus_policy]);
-    if (ev.cash_only) parts.push('الدفع نقدًا فقط');
+    if (ev.cash_only) parts.push('الدفع نقدا فقط');
     return parts.length ? 'إغلاق المساهمات والمبلغ المتبقي: ' + parts.join(' · ') : '';
   }
 
-  // من أكّد؟: مساهمون · قائد · مستلم، كل رأس بحالته الصادقة.
+  // من أكد؟: مساهمون · قائد · مستلم، كل رأس بحالته الصادقة.
   function renderTrust(ev, closed) {
     var totals = ev.totals || {};
     var confirmed = Number(totals.confirmed_count ?? ev.confirmed_count) || 0;
@@ -1452,13 +1455,13 @@
           : pending > 0 ? 'مساهمات بانتظار التأكيد' : 'بانتظار أول مساهمة مؤكدة' },
       { label: 'القائد', done: closed || confirmed > 0,
         detail: closed ? 'أغلق الفعالية ونشر ملخصها'
-          : confirmed > 0 ? 'أكّد المساهمات الواصلة'
+          : confirmed > 0 ? 'أكد المساهمات الواصلة'
           : pending > 0 ? 'يراجع المساهمات الواصلة' : 'بانتظار وصول المساهمات' },
       { label: 'المستلم', done: !!(seal && seal.status === 'confirmed'),
-        detail: seal && seal.status === 'confirmed' ? 'أكّد الاستلام بنفسه'
+        detail: seal && seal.status === 'confirmed' ? 'أكد الاستلام بنفسه'
           : seal && seal.status === 'pending' ? 'بانتظار تأكيد الاستلام'
-          : seal && seal.status ? 'انتهى أو أُلغي رابط تأكيد الاستلام دون تأكيد'
-          : 'لم يُنشأ رابط تأكيد بعد' }
+          : seal && seal.status ? 'انتهى أو ألغي رابط تأكيد الاستلام دون تأكيد'
+          : 'لم ينشأ رابط تأكيد بعد' }
     ];
     var row = $('trustRow'); row.textContent = '';
     vertices.forEach(function (v) {
@@ -1473,73 +1476,73 @@
   }
 
   // شارة حالة الاستقبال (53): قبل النموذج، من حقائق الخادم لا من
-  // إغلاق الفعالية وحده — موعد فات أو متبقٍ بانتظار شهادة يظهران
-  // هنا، فلا يُكتشف «أُغلق الجمع» بعد ملء النموذج.
+  // إغلاق الفعالية وحده — موعد فات أو متبق بانتظار شهادة يظهران
+  // هنا، فلا يكتشف «أغلق الجمع» بعد ملء النموذج.
   function postponeLine(ev) {
     var was = ev.previous_date ? ' كان موعدها ' + ev.previous_date + '.' : '';
     if (ev.postponed_to) return 'الموعد الجديد: ' + ev.postponed_to + '.' + was;
     if (ev.postpone_decide_by) {
-      return 'الموعد الجديد لم يُحدد بعد — القائد بيحسم قبل '
+      return 'الموعد الجديد لم يحدد بعد — القائد بيحسم قبل '
         + ev.postpone_decide_by + '.' + was;
     }
-    return 'الموعد الجديد لم يُحدد بعد.' + was;
+    return 'الموعد الجديد لم يحدد بعد.' + was;
   }
   function collectionBadge(ev) {
     if (ev.status === 'cancelled' || ev.status === 'postponed') {
       var reason = ev.status_reason ? ' السبب: ' + String(ev.status_reason).slice(0, 300) : '';
       if (!profile.money) {
         return ev.status === 'cancelled'
-          ? { label: 'أُلغيت هذه الفعالية', closed: true,
+          ? { label: 'ألغيت هذه الفعالية', closed: true,
               detail: 'المشاركة مقفولة.' + reason }
-          : { label: 'أُجّلت هذه الفعالية', closed: true,
-              detail: 'المشاركة مقفولة حتى تُفتح مجددًا.' + reason + ' ' + postponeLine(ev) };
+          : { label: 'أجلت هذه الفعالية', closed: true,
+              detail: 'المشاركة مقفولة حتى تفتح مجددا.' + reason + ' ' + postponeLine(ev) };
       }
       return ev.status === 'cancelled'
-        ? { label: 'أُلغيت هذه الفعالية', closed: true,
-            detail: 'لا مساهمات ولا حجز جديد.' + reason + ' من دفع قبل الإلغاء، ردّ ماله بيتابَع مع القائد.' }
-        : { label: 'أُجّلت هذه الفعالية', closed: true,
-            detail: 'لا مساهمات ولا حجز جديد حتى تُفتح مجددًا.' + reason + ' ' + postponeLine(ev) };
+        ? { label: 'ألغيت هذه الفعالية', closed: true,
+            detail: 'لا مساهمات ولا حجز جديد.' + reason + ' من دفع قبل الإلغاء، رد ماله بيتابع مع القائد.' }
+        : { label: 'أجلت هذه الفعالية', closed: true,
+            detail: 'لا مساهمات ولا حجز جديد حتى تفتح مجددا.' + reason + ' ' + postponeLine(ev) };
     }
     var surplus = ev.surplus_seal || {};
     if (surplus.state === 'awaiting_decisions') {
       var pend = pendingLine(surplus);
-      return { label: 'أُغلق الجمع — في إجراءات بانتظار قرار', closed: true,
+      return { label: 'أغلق الجمع — في إجراءات بانتظار قرار', closed: true,
         detail: 'لا مساهمات جديدة.' + (pend ? ' المنتظر: ' + pend + '.' : '') };
     }
     if (surplus.state === 'closed_deficit') {
-      return { label: 'أُغلق الجمع — الصرف زاد عن الجمع', closed: true,
+      return { label: 'أغلق الجمع — الصرف زاد عن الجمع', closed: true,
         detail: 'لا مساهمات جديدة، والعجز لم اتحسم.' };
     }
     if (surplus.state === 'awaiting_surplus') {
-      return { label: 'أُغلق الجمع — لم يُؤكَّد وصول المبلغ المتبقي', closed: true,
-        detail: 'لا مساهمات جديدة. المبلغ المتبقي بانتظار شهادة مستلمه بتنفيذه كما أُعلن.' };
+      return { label: 'أغلق الجمع — لم يؤكد وصول المبلغ المتبقي', closed: true,
+        detail: 'لا مساهمات جديدة. المبلغ المتبقي بانتظار شهادة مستلمه بتنفيذه كما أعلن.' };
     }
     if (surplus.state === 'completed' || surplus.state === 'completed_no_surplus') {
       return { label: 'اكتملت الفعالية', closed: true,
-        detail: 'أُغلق الجمع وانتهى تنفيذه — لا مساهمات جديدة.' };
+        detail: 'أغلق الجمع وانتهى تنفيذه — لا مساهمات جديدة.' };
     }
     var closes = ev.collection_closes_at ? new Date(ev.collection_closes_at) : null;
     var closesValid = closes && !isNaN(closes.getTime());
     if (ev.status === 'closed') {
-      return { label: 'أُغلق الجمع', closed: true,
+      return { label: 'أغلق الجمع', closed: true,
         detail: closesValid
-          ? 'أُغلق هذه الفعالية، وكان آخر يوم للمساهمة المعلن ' + fmtDate(ev.collection_closes_at) + '. لا مساهمات جديدة.'
-          : 'أُغلق هذه الفعالية — لا مساهمات جديدة.' };
+          ? 'أغلق هذه الفعالية، وكان آخر يوم للمساهمة المعلن ' + fmtDate(ev.collection_closes_at) + '. لا مساهمات جديدة.'
+          : 'أغلق هذه الفعالية — لا مساهمات جديدة.' };
     }
     if (closesValid && closes.getTime() <= Date.now()) {
-      return { label: 'أُغلق الجمع', closed: true,
+      return { label: 'أغلق الجمع', closed: true,
         detail: 'فات آخر يوم للمساهمة المعلن (' + fmtDate(ev.collection_closes_at) + ') — لا مساهمات جديدة، والخادم يرفضها.' };
     }
     if (ev.can_contribute === false && (closesValid || ev.surplus_policy)) {
-      return { label: 'أُغلق الجمع', closed: true,
+      return { label: 'أغلق الجمع', closed: true,
         detail: 'لا مساهمات جديدة الآن.' };
     }
     if (closesValid) {
       var days = Math.ceil((closes.getTime() - Date.now()) / 86400000);
       var when = days <= 1 ? 'الجمع يقفل اليوم'
-        : days === 2 ? 'الجمع يقفل غدًا' : 'الجمع يقفل بعد ' + days + ' أيام';
+        : days === 2 ? 'الجمع يقفل غدا' : 'الجمع يقفل بعد ' + days + ' أيام';
       return { label: 'المساهمات مفتوحة', closed: false,
-        detail: when + ' — مفتوح حتى ' + fmtDate(ev.collection_closes_at) + ' كما أُعلن من البداية.' };
+        detail: when + ' — مفتوح حتى ' + fmtDate(ev.collection_closes_at) + ' كما أعلن من البداية.' };
     }
     return null;
   }
@@ -1560,9 +1563,9 @@
     titleEl.textContent = String(ev.title || titleParam || 'فعالية');
     titleEl.hidden = false;
     var kindLabel = MODE_KIND_LABELS[eventMode] || 'فعالية';
-    document.title = 'لَمّة - ' + kindLabel + ' - ' + titleEl.textContent;
+    document.title = 'لمة - ' + kindLabel + ' - ' + titleEl.textContent;
     var kindEl = $('eventKind');
-    if (kindEl) { kindEl.textContent = 'لَمّة - ' + kindLabel; kindEl.hidden = false; }
+    if (kindEl) { kindEl.textContent = 'لمة - ' + kindLabel; kindEl.hidden = false; }
 
     var metaParts = [];
     if (ev.organizer_name) metaParts.push('القائد: ' + ev.organizer_name);
@@ -1636,7 +1639,7 @@
       $('statCollectedLabel').textContent = 'شير مؤكد';
       $('statCountLabel').textContent = 'سددوا الشير';
       $('statRemainingLabel').textContent = 'المتبقي من الشير';
-      $('statCollected').textContent = 'تعذّر التحقق حاليًا';
+      $('statCollected').textContent = 'تعذر التحقق حاليا';
       $('statCount').textContent = '—';
       $('statRemaining').textContent = '—';
       budget = 0;
@@ -1667,12 +1670,12 @@
         + shareParts.join(' · ') + '.';
       shareEl.hidden = false;
     } else if (pureShare) {
-      shareEl.textContent = 'تعذّر التحقق حاليًا من أرقام الشير.';
+      shareEl.textContent = 'تعذر التحقق حاليا من أرقام الشير.';
       shareEl.hidden = false;
     } else {
       shareEl.hidden = true;
     }
-    /* غير مدفوعة: ملخص غير مالي أولًا (مقاعد/حضور/مهام) ولا ملخص
+    /* غير مدفوعة: ملخص غير مالي أولا (مقاعد/حضور/مهام) ولا ملخص
        مالي ولا مثلث ثقة مال، حتى لو بقي هدف افتراضي في البيانات. */
     var hideSummary = !profile.money;
     $('statsRow').hidden = hideSummary;
@@ -1695,12 +1698,12 @@
                  [fmt(seats), 'مشارك مؤكد'],
                  [fmt(Number(ev.waitlist_count) || 0), 'في الانتظار']];
       } else if (eventMode === 'tickets' && ticketTypes.length) {
-        cells = [[fmt(seatsLeft), 'مقعد متبقٍ'],
+        cells = [[fmt(seatsLeft), 'مقعد متبق'],
                  [fmt(seats), 'حضور مؤكد'],
                  [fmt(ticketTypes.length), 'نوع تذكرة']];
       } else {
         cells = [[fmt(seats), 'حضور مؤكد'],
-                 [cap > 0 ? fmt(Math.max(cap - seats, 0)) : 'بلا حد', 'مقعد متبقٍ'],
+                 [cap > 0 ? fmt(Math.max(cap - seats, 0)) : 'بلا حد', 'مقعد متبق'],
                  [fmt(Number(ev.waitlist_count) || 0), 'في الانتظار']];
       }
       cells.forEach(function (cell, i) {
@@ -1803,7 +1806,7 @@
     if (pureShare) {
       $('contribTitle').textContent = 'سداد الشير';
       $('contribIntro').textContent =
-        'حوّل مبلغ الشير الثابت إلى حساب الفعالية ثم سجّل سدادك هنا، '
+        'حول مبلغ الشير الثابت إلى حساب الفعالية ثم سجل سدادك هنا، '
         + 'والقائد بيأكده بعد المراجعة. المبلغ ثابت من الفعالية، '
         + 'ما بتختاره بنفسك.';
       $('cAmountLabel').textContent = 'مبلغ الشير الثابت (' + currency + ')';
@@ -1909,7 +1912,7 @@
         return;
       }
       setMsg($('error'),
-        'تعذّر التحقق حاليًا من حالة الفعالية — لم نصل إلى الخادم. ' + friendlyError(err),
+        'تعذر التحقق حاليا من حالة الفعالية — لم نصل إلى الخادم. ' + friendlyError(err),
         'error');
     });
   }
@@ -1922,7 +1925,7 @@
     code = entered;
     setMsg($('gateError'), '', 'error');
     show($('codeGate'), false);
-    // نعيد تحميل العرض بالرمز؛ إن كان خاطئًا تعود البوابة مع رسالة.
+    // نعيد تحميل العرض بالرمز؛ إن كان خاطئا تعود البوابة مع رسالة.
     show($('loading'), true);
     rpc('guest_event_view', {
       p_event_id: eventId || null,
@@ -1952,12 +1955,12 @@
     var attending = document.querySelector('input[name="attending"]:checked');
     var guests = Math.max(0, Math.min(10, parseInt($('rsvpGuests').value, 10) || 0));
     if (!name) {
-      setMsg($('rsvpMsg'), 'اكتب اسمك أولًا حتى يعرف القائد من أكّد الحضور.', 'error');
+      setMsg($('rsvpMsg'), 'اكتب اسمك أولا حتى يعرف القائد من أكد الحضور.', 'error');
       return;
     }
     var btn = $('rsvpSubmit');
     btn.disabled = true;
-    setMsg($('rsvpMsg'), 'جارٍ الإرسال…', 'info');
+    setMsg($('rsvpMsg'), 'جار الإرسال…', 'info');
     rpc('guest_rsvp', {
       p_event_id: eventId || null,
       p_join_code: code || null,
@@ -1971,7 +1974,7 @@
         setMsg($('rsvpMsg'),
           errorKind(data) === 'closed'
             ? profile.closedMsg
-            : 'تعذّر تسجيل التأكيد. تأكد من الرابط أو الرمز وحاول مرة أخرى.',
+            : 'تعذر تسجيل التأكيد. تأكد من الرابط أو الرمز وحاول مرة أخرى.',
           'error');
         return;
       }
@@ -1979,7 +1982,7 @@
       showCreateCard();
       setMsg($('rsvpMsg'),
         data && data.attendance_status === 'waitlisted'
-          ? 'اكتملت السعة الآن، فأنت في قائمة الانتظار. إن تحرّر مقعد يتسع لك ولمرافقيك يصبح حضورك مؤكدًا عند القائد.'
+          ? 'اكتملت السعة الآن، فأنت في قائمة الانتظار. إن تحرر مقعد يتسع لك ولمرافقيك يصبح حضورك مؤكدا عند القائد.'
           : (!attending || attending.value === 'yes') ? profile.rsvpYes
           : (attending.value === 'maybe' ? profile.rsvpMaybe : profile.rsvpNo),
         'ok');
@@ -2008,12 +2011,12 @@
     if (eventMode === 'share') {
       var shareName = $('cName').value.trim().slice(0, 80);
       if (!shareName) {
-        setMsg($('cMsg'), 'اكتب اسمك أولًا حتى يعرف القائد من سدّد الشير.', 'error');
+        setMsg($('cMsg'), 'اكتب اسمك أولا حتى يعرف القائد من سدد الشير.', 'error');
         return;
       }
       var shareBtn = $('cSubmit');
       shareBtn.disabled = true;
-      setMsg($('cMsg'), 'جارٍ التسجيل…', 'info');
+      setMsg($('cMsg'), 'جار التسجيل…', 'info');
       rpc('submit_share_payment', {
         p_event_id: eventId || null,
         p_name: shareName,
@@ -2024,7 +2027,7 @@
       }).then(function (data) {
         shareBtn.disabled = false;
         if (errorKind(data)) {
-          setMsg($('cMsg'), 'تعذّر تسجيل سداد الشير. تأكد من الرابط أو الرمز وحاول مرة أخرى.', 'error');
+          setMsg($('cMsg'), 'تعذر تسجيل سداد الشير. تأكد من الرابط أو الرمز وحاول مرة أخرى.', 'error');
           return;
         }
         contribRequestId = rotateId(contribKey);
@@ -2035,7 +2038,7 @@
           (data && data.duplicate
             ? 'سدادك مسجل من قبل، لم نكرره. '
             : 'تم تسجيل سداد الشير. ')
-          + 'حيظهر مؤكدًا بعد تأكيد القائد.'
+          + 'حيظهر مؤكدا بعد تأكيد القائد.'
           + (shareRef
             ? ' اكتب رقم عملية التحويل في ملاحظة التحويل: ' + shareRef + '.'
             : ''),
@@ -2056,7 +2059,7 @@
     var anonymous = $('cAnon').checked;
     var name = anonymous ? 'فاعل خير' : $('cName').value.trim().slice(0, 80);
     if (!isFinite(amount) || amount <= 0 || amount > 100000000) {
-      setMsg($('cMsg'), 'اكتب مبلغًا صحيحًا أكبر من صفر.', 'error');
+      setMsg($('cMsg'), 'اكتب مبلغا صحيحا أكبر من صفر.', 'error');
       return;
     }
     if (!name) {
@@ -2065,7 +2068,7 @@
     }
     var btn = $('cSubmit');
     btn.disabled = true;
-    setMsg($('cMsg'), 'جارٍ التسجيل…', 'info');
+    setMsg($('cMsg'), 'جار التسجيل…', 'info');
     var claimCodeUsed = storedClaimCode();
     claimCodeHash(claimCodeUsed).then(function (claimHash) {
     return rpc('guest_contribute', {
@@ -2086,7 +2089,7 @@
         setMsg($('cMsg'),
           errorKind(data) === 'closed'
             ? profile.closedMsg
-            : 'تعذّر تسجيل المساهمة. تأكد من الرابط أو الرمز وحاول مرة أخرى.',
+            : 'تعذر تسجيل المساهمة. تأكد من الرابط أو الرمز وحاول مرة أخرى.',
           'error');
         return;
       }
@@ -2116,7 +2119,7 @@
     var t = $('eventTitle');
     t.textContent = titleParam; // textContent فقط: لا حقن HTML من الرابط
     t.hidden = false;
-    document.title = 'لَمّة - ' + titleParam;
+    document.title = 'لمة - ' + titleParam;
   }
   if (code) {
     var codeEl = $('eventCode');
@@ -2136,15 +2139,15 @@
   if (!configured) {
     // قبل ملء إعداد Supabase: صفحة رابط فقط، بلا نماذج معطلة.
     setMsg($('error'),
-      'عرض الفعالية والمشاركة من المتصفح غير مفعّلين بعد. افتح في تطبيق لَمّة، أو أدخل رمز الانضمام فيه.',
+      'عرض الفعالية والمشاركة من المتصفح غير مفعلين بعد. افتح في تطبيق لمة، أو أدخل رمز الانضمام فيه.',
       'info');
     return;
   }
 
   loadEvent();
-  // ملاحظة: أُزيل الفتح التلقائي للتطبيق عند تحميل الصفحة؛ رابط الضيف
+  // ملاحظة: أزيل الفتح التلقائي للتطبيق عند تحميل الصفحة؛ رابط الضيف
   // يجب أن يعرض الفعالية ويسمح بالتأكيد والمساهمة دون حساب، وزر
-  // «افتح في تطبيق لَمّة» يبقى متاحًا لمن يريده.
+  // «افتح في تطبيق لمة» يبقى متاحا لمن يريده.
 })();
 </script>
 <script>

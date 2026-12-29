@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="application-name" content="Lamma">
-<title>تأكيد الاستلام — لَمّة</title>
-<meta name="description" content="تأكيد استلام المستلم أو المورّد في تطبيق لَمّة، برابط خاص يعمل مرة واحدة.">
+<title>تأكيد الاستلام — لمة</title>
+<meta name="description" content="تأكيد استلام المستلم أو المورد في تطبيق لمة، برابط خاص يعمل مرة واحدة.">
 <!-- رابط يحمل رمز تأكيد في جزء الرابط بعد #: لا فهرسة ولا تسريب Referer -->
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
@@ -38,7 +38,7 @@
   footer a{color:var(--green)}
   [hidden]{display:none!important}
 
-  /* لَمّة: تنسيق موحد فاتحًا وداكنًا — الشعار بنفس ألوانه في الحالين */
+  /* لمة: تنسيق موحد فاتحا وداكنا — الشعار بنفس ألوانه في الحالين */
   @media (prefers-color-scheme:dark){
     :root,html[data-cat]{--green:#2FBFA9;--deep:#A7E8DC;--sand:#2A2417;--gold:#E3C26A;--bg:#0B1512;--ink:#E8F2EF;--muted:#A9BDB7;--border:#26423B;--red:#FCA5A5;--red-bg:#3A1717;--ok-bg:#12362B}
     .card,.btn-secondary,.large-text-btn,.trust,.ticket,.tier,details.optional-support{background:#12211D}
@@ -49,6 +49,9 @@
     .msg.ok{color:var(--ink)} .msg.info{color:#E3C26A} .seal{color:#E3C26A}
     footer a{color:var(--green)}
   }
+  /* خط العناوين والهوية: Readex Pro إن كان متوفرا على جهاز الزائر، وإلا بديل نظام عربي واضح؛ لا يحمل أي خط من خادم خارجي حفاظا على الخصوصية. */
+  h1,h2{font-family:"Readex Pro","Noto Kufi Arabic","Noto Sans Arabic","Segoe UI",Tahoma,"Geeza Pro",system-ui,sans-serif;font-weight:800}
+  .logo{font-family:"Readex Pro","Noto Kufi Arabic","Noto Sans Arabic","Segoe UI",Tahoma,"Geeza Pro",system-ui,sans-serif}
 </style>
 </head>
 <body>
@@ -57,19 +60,19 @@
     <div class="head">
       <div class="logo" aria-hidden="true">ل</div>
       <h1>تأكيد الاستلام</h1>
-      <p class="tagline">تأكيد الاستلام في تطبيق لَمّة</p>
+      <p class="tagline">تأكيد الاستلام في تطبيق لمة</p>
     </div>
 
-    <p class="msg info" id="loading">جارٍ التحقق من الرابط…</p>
+    <p class="msg info" id="loading">جار التحقق من الرابط…</p>
     <div class="msg error" id="error" role="alert" hidden></div>
 
     <div id="confirmBox" hidden>
       <p class="event-title" id="eventTitle"></p>
       <p class="who" id="who"></p>
       <div class="explain">
-        هذا الرابط خاص بك ويعمل مرة واحدة. إذا وصلك ما خُصص لك في هذه
-        المناسبة، أكّد الاستلام بنفسك أسفل؛ تأكيدك شهادة أن الأمانة
-        وصلت، ولا يغيّر أي مبلغ ولا يلزمك بشيء آخر. إن لم يصلك شيء
+        هذا الرابط خاص بك ويعمل مرة واحدة. إذا وصلك ما خصص لك في هذه
+        المناسبة، أكد الاستلام بنفسك أسفل؛ تأكيدك شهادة أن الأمانة
+        وصلت، ولا يغير أي مبلغ ولا يلزمك بشيء آخر. إن لم يصلك شيء
         بعد، لا تؤكد، وتواصل مع قائد المناسبة.
       </div>
       <label for="confirmName">اسمك كما تريد أن يظهر في التأكيد (اختياري)</label>
@@ -83,9 +86,9 @@
 
     <div class="msg ok" id="done" hidden></div>
     <p class="note">لا تعرض هذه الصفحة مبالغ ولا أرقام هواتف ولا حسابات بنكية،
-      ولا تحتاج حسابًا في التطبيق.</p>
+      ولا تحتاج حسابا في التطبيق.</p>
   </div>
-  <footer>تطبيق لَمّة · <a href="privacy.html">سياسة الخصوصية</a></footer>
+  <footer>تطبيق لمة · <a href="privacy.html">سياسة الخصوصية</a></footer>
 </main>
 <script>
 (function () {
@@ -99,7 +102,7 @@
   // الرمز في جزء الرابط بعد # فقط: لا يصل إلى خادم الصفحات ولا سجلاته.
   var code = decodeURIComponent((window.location.hash || '').replace(/^#/, ''))
     .replace(/[^A-Za-z0-9]/g, '').toUpperCase();
-  // إزالة الرمز من شريط العنوان بعد قراءته حتى لا يبقى في سجل المتصفح ظاهرًا.
+  // إزالة الرمز من شريط العنوان بعد قراءته حتى لا يبقى في سجل المتصفح ظاهرا.
   if (window.history && history.replaceState) {
     history.replaceState(null, '', window.location.pathname + window.location.search);
   }
@@ -122,7 +125,7 @@
     });
   }
 
-  var INVALID = 'هذا الرابط غير صالح أو انتهت صلاحيته أو استُعمل من قبل. اطلب من قائد المناسبة رابطًا جديدًا إن كنت المستلم.';
+  var INVALID = 'هذا الرابط غير صالح أو انتهت صلاحيته أو استعمل من قبل. اطلب من قائد المناسبة رابطا جديدا إن كنت المستلم.';
 
   if (code.length < 16) {
     $('loading').hidden = true;
@@ -135,7 +138,7 @@
     if (!r.ok || !r.data || r.data.ok !== true) {
       setMsg($('error'),
         r.data && r.data.error === 'rate_limited'
-          ? 'محاولات كثيرة في وقت قصير. انتظر قليلًا ثم أعد فتح الرابط.'
+          ? 'محاولات كثيرة في وقت قصير. انتظر قليلا ثم أعد فتح الرابط.'
           : INVALID);
       return;
     }
@@ -145,7 +148,7 @@
     $('confirmBox').hidden = false;
   }).catch(function () {
     $('loading').hidden = true;
-    setMsg($('error'), 'تعذّر الاتصال بالخادم. تحقق من الإنترنت ثم أعد فتح الرابط.');
+    setMsg($('error'), 'تعذر الاتصال بالخادم. تحقق من الإنترنت ثم أعد فتح الرابط.');
   });
 
   $('confirmBtn').addEventListener('click', function () {
@@ -160,18 +163,18 @@
         btn.disabled = false;
         setMsg($('confirmError'),
           r.data && r.data.error === 'rate_limited'
-            ? 'محاولات كثيرة في وقت قصير. انتظر قليلًا ثم حاول مجددًا.'
+            ? 'محاولات كثيرة في وقت قصير. انتظر قليلا ثم حاول مجددا.'
             : INVALID);
         return;
       }
       $('confirmBox').hidden = true;
       var done = $('done');
-      done.textContent = 'تم تأكيد الاستلام. جزاك الله خيرًا على شهادتك؛ '
+      done.textContent = 'تم تأكيد الاستلام. جزاك الله خيرا على شهادتك؛ '
         + 'سيظهر تأكيدك في إغلاق «' + String(r.data.event_title || 'المناسبة') + '».';
       done.hidden = false;
     }).catch(function () {
       btn.disabled = false;
-      setMsg($('confirmError'), 'تعذّر الاتصال بالخادم. تحقق من الإنترنت ثم حاول مجددًا.');
+      setMsg($('confirmError'), 'تعذر الاتصال بالخادم. تحقق من الإنترنت ثم حاول مجددا.');
     });
   });
 })();
