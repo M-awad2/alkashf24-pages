@@ -3,14 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>فعالية في تطبيق الكشف</title>
-<meta name="description" content="افتح هذه الفعالية في تطبيق الكشف: فعالياتك في مكان واحد.">
+<meta name="application-name" content="Lamma">
+<title>فعالية في تطبيق لَمّة</title>
+<meta name="description" content="افتح هذه الفعالية في تطبيق لَمّة: فعالياتك في مكان واحد.">
 <!-- صفحة رابط مشاركة: لا تُفهرس ولا تُسرّب معرّف الفعالية أو كودها عبر Referer -->
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <meta property="og:type" content="website">
-<meta property="og:title" content="فعالية في تطبيق الكشف">
-<meta property="og:description" content="افتح الفعالية في تطبيق الكشف لتأكيد الحضور أو المساهمة أو حجز تذكرة أو متابعة التقدم.">
+<meta property="og:title" content="فعالية في تطبيق لَمّة">
+<meta property="og:description" content="افتح الفعالية في تطبيق لَمّة لتأكيد الحضور أو المساهمة أو حجز تذكرة أو متابعة التقدم.">
 <meta property="og:locale" content="ar_SD">
 <style>
   :root{--green:#0E7A6E;--deep:#073D37;--sand:#F7F1E6;--gold:#C99A2C;--bg:#F3F6F4;--ink:#10201D;--muted:#5F716D;--border:#E3ECE8;--red:#991B1B;--red-bg:#FEF2F2;--ok-bg:#ECFDF5}
@@ -23,6 +24,7 @@
   h1{font-size:22px;margin:0 0 6px;color:var(--deep)}
   h2{font-size:17px;margin:0 0 10px;color:var(--deep)}
   .tagline{color:var(--muted);font-size:14px;margin:0 0 8px}
+  .event-kind{color:var(--muted);font-size:13px;font-weight:700;margin:0}
   .event-title{font-size:20px;font-weight:800;margin:14px 0 4px;word-break:break-word}
   .event-meta{color:var(--muted);font-size:14px;margin:0}
   .event-desc{font-size:15px;margin:12px 0 0;white-space:pre-line;word-break:break-word}
@@ -136,6 +138,18 @@
   .task-row:first-of-type{border-top:none}
   .task-status{font-size:13px;font-weight:800;color:var(--muted);white-space:nowrap}
   .task-status.done{color:var(--green)}
+
+  /* لَمّة: تنسيق موحد فاتحًا وداكنًا — الشعار بنفس ألوانه في الحالين */
+  @media (prefers-color-scheme:dark){
+    :root,html[data-cat]{--green:#2FBFA9;--deep:#A7E8DC;--sand:#2A2417;--gold:#E3C26A;--bg:#0B1512;--ink:#E8F2EF;--muted:#A9BDB7;--border:#26423B;--red:#FCA5A5;--red-bg:#3A1717;--ok-bg:#12362B}
+    .card,.btn-secondary,.large-text-btn,.trust,.ticket,.tier,details.optional-support{background:#12211D}
+    input,select,textarea{background:#0E1B17;color:var(--ink)}
+    .logo{background:linear-gradient(135deg,#0E7A6E,#073D37);color:#fff}
+    .btn-primary,body.large-text .large-text-btn{background:#0E7A6E;color:#fff;border-color:#0E7A6E}
+    .btn-primary:hover,.btn-primary:focus{background:#0A5F55}
+    .msg.ok{color:var(--ink)} .msg.info{color:#E3C26A} .seal{color:#E3C26A}
+    footer a{color:var(--green)}
+  }
 </style>
 </head>
 <body>
@@ -143,10 +157,11 @@
   <button type="button" class="large-text-btn no-print" id="largeTextBtn" aria-pressed="false">خط كبير</button>
   <div class="card">
     <div class="head">
-      <div class="logo" id="logoMark" aria-hidden="true">ك</div>
+      <div class="logo" id="logoMark" aria-hidden="true">ل</div>
       <img id="coverImage" alt="" hidden style="width:100%;border-radius:16px;margin-top:14px;max-height:240px;object-fit:cover">
-      <h1>الكشف</h1>
+      <h1>لَمّة</h1>
       <p class="tagline">فعالياتك في مكان واحد.</p>
+      <p class="event-kind" id="eventKind" hidden></p>
 
       <p class="event-title" id="eventTitle" hidden></p>
       <div><span class="type-chip" id="typeChip" hidden></span></div>
@@ -320,15 +335,15 @@
     </section>
 
     <a class="btn btn-secondary" id="closureLink" href="#" hidden>عرض ملخص بعد القفل</a>
-    <a class="btn btn-primary" id="openApp" href="#" hidden>افتح في تطبيق الكشف</a>
+    <a class="btn btn-primary" id="openApp" href="#" hidden>افتح في تطبيق لَمّة</a>
     <!--
       زر التحميل: لا يوجد رابط متجر منشور بعد، فلا نضع رابطًا مخترعًا.
       بعد نشر التطبيق على Google Play ضع رابط صفحة المتجر هنا مكان
       href="#" وأزل aria-disabled وملاحظة «قريبًا».
     -->
-    <a class="btn btn-secondary" id="downloadApp" href="#" aria-disabled="true">حمّل تطبيق الكشف (قريبًا على المتجر)</a>
+    <a class="btn btn-secondary" id="downloadApp" href="#" aria-disabled="true">حمّل تطبيق لَمّة (قريبًا على المتجر)</a>
 
-    <p class="note" id="hint">يمكنك تأكيد الحضور والمساهمة من هذه الصفحة دون حساب. وللمتابعة الكاملة افتح في تطبيق الكشف أو أدخل رمز الانضمام فيه.</p>
+    <p class="note" id="hint">يمكنك تأكيد الحضور والمساهمة من هذه الصفحة دون حساب. وللمتابعة الكاملة افتح في تطبيق لَمّة أو أدخل رمز الانضمام فيه.</p>
   </div>
 
   <footer>
@@ -520,7 +535,7 @@
   function showClaimBox(code) {
     if (!code) return;
     $('claimCode').textContent = formatClaimCode(code);
-    var text = 'رمز مساهمتك — الكشف\nرمز ربط المساهمة: ' + formatClaimCode(code)
+    var text = 'رمز مساهمتك — لَمّة\nرمز ربط المساهمة: ' + formatClaimCode(code)
       + (lastTransferReference ? '\nرقم عملية التحويل: ' + lastTransferReference : '')
       + '\nاحتفظ بهذا الرمز عندك ولا تشاركه مع أحد غير نفسك.'
       + '\nلو رفض القائد الإيصال: لا تحوّل مرة ثانية أبدًا — صحّح صورة الإيصال في نفس مساهمتك بهذا الرمز.';
@@ -770,7 +785,7 @@
 
   var PROFILE_BASE = {
     label: '', subtitle: 'شارك بالبتقدر عليه، وكل مشاركة بتتسجل هنا بشفافية.',
-    intro: 'هذه صفحة الفعالية في تطبيق الكشف: أكّد حضورك أو ساهم من هنا دون حساب، والقائد بيأكد كل مشاركة بنفسه.',
+    intro: 'هذه صفحة الفعالية في تطبيق لَمّة: أكّد حضورك أو ساهم من هنا دون حساب، والقائد بيأكد كل مشاركة بنفسه.',
     rsvpTitle: 'تأكيد الحضور',
     rsvpIntro: 'دون حساب ودون تحميل التطبيق. يصل تأكيدك إلى القائد مباشرة.',
     attYes: 'نعم، سأحضر', attMaybe: 'ربما', attNo: 'لن أستطيع',
@@ -788,9 +803,9 @@
     contribPending: 'ستظهر في المجموع بعد تأكيد القائد.',
     statCollected: 'جُمع مؤكدًا', statCount: 'مساهم مؤكد', statRemaining: 'المتبقي للهدف',
     progressPrefix: 'جُمع ',
-    badgeOpen: 'الكشف مفتوح للمشاركة', badgeClosed: 'أُغلق هذه الفعالية',
+    badgeOpen: 'باب مساهمة الكشف مفتوح', badgeClosed: 'أُغلق هذه الفعالية',
     closedMsg: 'أُغلق هذه الفعالية، فلم تعد المشاركة متاحة.',
-    hint: 'يمكنك تأكيد الحضور والمساهمة من هذه الصفحة دون حساب. وللمتابعة الكاملة افتح في تطبيق الكشف أو أدخل رمز الانضمام فيه.',
+    hint: 'يمكنك تأكيد الحضور والمساهمة من هذه الصفحة دون حساب. وللمتابعة الكاملة افتح في تطبيق لَمّة أو أدخل رمز الانضمام فيه.',
     calm: false
   };
 
@@ -809,7 +824,7 @@
       contribDone: 'تم تسجيل مساهمتك في كشف العريس بمبلغ ',
       contribPending: 'حتظهر في المجموع بعد تأكيد القائد.',
       statCount: 'مشارك مؤكد', progressPrefix: 'اتجمع ',
-      hint: 'تستطيع تأكد حضورك وتساهم من الصفحة هذه دون حساب. وللمتابعة الكاملة افتح في تطبيق الكشف أو أدخل رمز الانضمام فيه.'
+      hint: 'تستطيع تأكد حضورك وتساهم من الصفحة هذه دون حساب. وللمتابعة الكاملة افتح في تطبيق لَمّة أو أدخل رمز الانضمام فيه.'
     },
     birth: {
       label: 'مولود جديد', subtitle: 'بارك الله لهم في الموهوب، والحمد لله على سلامة الأم والمولود',
@@ -825,7 +840,7 @@
       contribDone: 'تم تسجيل مساهمتك في كشف المولود بمبلغ ',
       contribPending: 'حتظهر في المجموع بعد تأكيد القائد.',
       statCount: 'مشارك مؤكد', progressPrefix: 'اتجمع ',
-      hint: 'تستطيع تأكد حضورك وتساهم من الصفحة هذه دون حساب. وللمتابعة الكاملة افتح في تطبيق الكشف أو أدخل رمز الانضمام فيه.'
+      hint: 'تستطيع تأكد حضورك وتساهم من الصفحة هذه دون حساب. وللمتابعة الكاملة افتح في تطبيق لَمّة أو أدخل رمز الانضمام فيه.'
     },
     charity: {
       label: 'كشف خيري', subtitle: 'تقبل الله منكم، وكل مساهمة بتفرق',
@@ -840,7 +855,7 @@
       contribDone: 'تقبل الله منك. تم تسجيل مساهمتك بمبلغ ',
       contribPending: 'حتظهر في المجموع بعد تأكيد القائد.',
       progressPrefix: 'اتجمع ',
-      hint: 'تستطيع تساهم وتأكد مشاركتك من الصفحة هذه دون حساب. وللمتابعة الكاملة افتح في تطبيق الكشف أو أدخل رمز الانضمام فيه.'
+      hint: 'تستطيع تساهم وتأكد مشاركتك من الصفحة هذه دون حساب. وللمتابعة الكاملة افتح في تطبيق لَمّة أو أدخل رمز الانضمام فيه.'
     },
     building: {
       label: 'بناء وإنشاء', subtitle: 'صدقة جارية، وكل مساهمة بتبني خطوة',
@@ -855,7 +870,7 @@
       contribDone: 'جزاك الله خيرًا. تم تسجيل مساهمتك في البناء بمبلغ ',
       contribPending: 'حتظهر في المجموع بعد تأكيد القائد.',
       progressPrefix: 'اتجمع ',
-      hint: 'تستطيع تساهم وتأكد مشاركتك من الصفحة هذه دون حساب. وللمتابعة الكاملة افتح في تطبيق الكشف أو أدخل رمز الانضمام فيه.'
+      hint: 'تستطيع تساهم وتأكد مشاركتك من الصفحة هذه دون حساب. وللمتابعة الكاملة افتح في تطبيق لَمّة أو أدخل رمز الانضمام فيه.'
     },
     funeral: {
       label: 'مساهمات عزاء', subtitle: 'إنا لله وإنا إليه راجعون', calm: true,
@@ -872,7 +887,7 @@
       progressPrefix: 'وصلت المساهمات المؤكدة إلى ',
       badgeOpen: 'باب المساهمة مفتوح', badgeClosed: 'أُغلق هذه الفعالية، تقبل الله منكم',
       closedMsg: 'أُغلق هذه الفعالية، فلم تعد المساهمة متاحة. تقبل الله منكم.',
-      hint: 'يمكنك إخبار الأهل بحضورك والمساهمة من هذه الصفحة دون حساب. وللمتابعة الكاملة افتح في تطبيق الكشف أو أدخل رمز الانضمام فيه.'
+      hint: 'يمكنك إخبار الأهل بحضورك والمساهمة من هذه الصفحة دون حساب. وللمتابعة الكاملة افتح في تطبيق لَمّة أو أدخل رمز الانضمام فيه.'
     },
     medical: {
       label: 'دعم علاج', subtitle: 'نسأل الله الشفاء العاجل وتمام العافية', calm: true,
@@ -888,7 +903,7 @@
       progressPrefix: 'وصلت المساهمات المؤكدة إلى ',
       badgeOpen: 'باب المساهمة مفتوح', badgeClosed: 'أُغلق هذه الفعالية، تقبل الله منكم',
       closedMsg: 'أُغلق هذه الفعالية، فلم تعد المساهمة متاحة. تقبل الله منكم.',
-      hint: 'يمكنك تأكيد الحضور والمساهمة من هذه الصفحة دون حساب. وللمتابعة الكاملة افتح في تطبيق الكشف أو أدخل رمز الانضمام فيه.'
+      hint: 'يمكنك تأكيد الحضور والمساهمة من هذه الصفحة دون حساب. وللمتابعة الكاملة افتح في تطبيق لَمّة أو أدخل رمز الانضمام فيه.'
     },
     education: {
       label: 'تعليم', subtitle: 'نتعلم سوا، وكل شخص يستفيد',
@@ -903,7 +918,7 @@
       contribDone: 'تم تسجيل مساهمتك بمبلغ ',
       contribPending: 'حتظهر في المجموع بعد تأكيد القائد.',
       statCount: 'مشارك مؤكد', progressPrefix: 'اتجمع ',
-      hint: 'تستطيع تأكد تسجيلك وتساهم من الصفحة هذه دون حساب. وللمتابعة الكاملة افتح في تطبيق الكشف أو أدخل رمز الانضمام فيه.'
+      hint: 'تستطيع تأكد تسجيلك وتساهم من الصفحة هذه دون حساب. وللمتابعة الكاملة افتح في تطبيق لَمّة أو أدخل رمز الانضمام فيه.'
     },
     trip: {
       label: 'رحلة', subtitle: 'نجتمع ونغيّر جو، والترتيب علينا كلنا',
@@ -919,7 +934,7 @@
       contribDone: 'تم تسجيل سدادك لشير الرحلة بمبلغ ',
       contribPending: 'حيظهر في المجموع بعد تأكيد القائد.',
       statCollected: 'اتجمع مؤكدًا', statCount: 'مسدد مؤكد', progressPrefix: 'اتجمع ',
-      hint: 'تستطيع تأكد مقعدك وتسدد شيرك من الصفحة هذه دون حساب. وللمتابعة الكاملة افتح في تطبيق الكشف أو أدخل رمز الانضمام فيه.'
+      hint: 'تستطيع تأكد مقعدك وتسدد شيرك من الصفحة هذه دون حساب. وللمتابعة الكاملة افتح في تطبيق لَمّة أو أدخل رمز الانضمام فيه.'
     },
     cleaning: {
       label: 'حملة نظافة', subtitle: 'بجهدنا سوا الحي بيبقى أنظف',
@@ -934,7 +949,7 @@
       contribDone: 'جزاك الله خيرًا. تم تسجيل مساهمتك بمبلغ ',
       contribPending: 'حتظهر في المجموع بعد تأكيد القائد.',
       statCount: 'مشارك مؤكد', progressPrefix: 'اتجمع ',
-      hint: 'تستطيع تأكد مشاركتك وتساهم من الصفحة هذه دون حساب. وللمتابعة الكاملة افتح في تطبيق الكشف أو أدخل رمز الانضمام فيه.'
+      hint: 'تستطيع تأكد مشاركتك وتساهم من الصفحة هذه دون حساب. وللمتابعة الكاملة افتح في تطبيق لَمّة أو أدخل رمز الانضمام فيه.'
     },
     gathering: {
       label: 'تجمع عائلي', subtitle: 'نجتمع على خير، والشير ثابت على كل مشارك',
@@ -952,7 +967,7 @@
       statCollected: 'اتجمع مؤكدًا', statCount: 'مسدد مؤكد', progressPrefix: 'اتجمع ',
       badgeOpen: 'التجمع مفتوحة للسداد والحضور', badgeClosed: 'أُغلقت هذه التجمع',
       closedMsg: 'أُغلقت هذه الجمعة، فلم يعد السداد متاحًا.',
-      hint: 'تستطيع تسدد شيرك وتأكد حضورك من الصفحة هذه دون حساب. وللمتابعة الكاملة افتح في تطبيق الكشف أو أدخل رمز الانضمام فيه.'
+      hint: 'تستطيع تسدد شيرك وتأكد حضورك من الصفحة هذه دون حساب. وللمتابعة الكاملة افتح في تطبيق لَمّة أو أدخل رمز الانضمام فيه.'
     },
     meetup: {
       label: 'لقاء', subtitle: 'نجتمع ونتونس ونطمن على بعض، بلا دفع',
@@ -967,7 +982,7 @@
       contribDone: 'جزاك الله خيرًا. تم تسجيل مساهمتك بمبلغ ',
       contribPending: 'حتظهر في المجموع بعد تأكيد القائد.',
       statCount: 'مشارك مؤكد', progressPrefix: 'اتجمع ',
-      hint: 'تستطيع تأكد حضورك من الصفحة هذه دون حساب. وللمتابعة الكاملة افتح في تطبيق الكشف أو أدخل رمز الانضمام فيه.'
+      hint: 'تستطيع تأكد حضورك من الصفحة هذه دون حساب. وللمتابعة الكاملة افتح في تطبيق لَمّة أو أدخل رمز الانضمام فيه.'
     },
     occasion: {
       label: 'مناسبة', subtitle: 'مناسبة سعيدة عند الأهل، ونشاركهم الفرحة',
@@ -983,7 +998,7 @@
       contribDone: 'تم تسجيل مساهمتك في كشف المناسبة بمبلغ ',
       contribPending: 'حتظهر في المجموع بعد تأكيد القائد.',
       statCount: 'مشارك مؤكد', progressPrefix: 'اتجمع ',
-      hint: 'تستطيع تأكد حضورك وتساهم من الصفحة هذه دون حساب. وللمتابعة الكاملة افتح في تطبيق الكشف أو أدخل رمز الانضمام فيه.'
+      hint: 'تستطيع تأكد حضورك وتساهم من الصفحة هذه دون حساب. وللمتابعة الكاملة افتح في تطبيق لَمّة أو أدخل رمز الانضمام فيه.'
     }
   };
 
@@ -1037,6 +1052,8 @@
   }
   var MODES = ['donation', 'attendance', 'tickets', 'share', 'tasks'];
   var MODE_LABELS = { donation: 'فعالية', attendance: 'حدث', tickets: 'فعالية', share: 'تجمع', tasks: 'حملة' };
+  /* عنوان الصفحة: لَمّة - نوع الفعالية - اسمها */
+  var MODE_KIND_LABELS = { donation: 'مساهمة كشف', attendance: 'حضور حدث', tickets: 'حجز تذكرة', share: 'دفع شير', tasks: 'أداء مهام' };
 
   /* هل تجمع الفعالية مالًا فعلًا؟ نفس قاعدة التطبيق
      (utils/closureContract.ts collectsMoney): مساهمة/تجمع دائمًا،
@@ -1102,11 +1119,11 @@
         p.intro = 'أهلًا بيك. هذه دعوة حضور بلا مساهمة: أكّد حضورك من هنا '
           + 'لكي الأهل يرتبوا الضيافة على العدد الصحيح.';
         p.hint = 'تستطيع تأكد حضورك من الصفحة هذه دون حساب ودون دفع. '
-          + 'وللمتابعة الكاملة افتح في تطبيق الكشف أو أدخل رمز الانضمام فيه.';
+          + 'وللمتابعة الكاملة افتح في تطبيق لَمّة أو أدخل رمز الانضمام فيه.';
       }
       if (eventMode === 'attendance' && key === 'trip') {
         p.subtitle = 'نجتمع ونغيّر جو، والحضور بلا دفع';
-        p.hint = 'تستطيع تأكد مقعدك من الصفحة هذه دون حساب. وللمتابعة الكاملة افتح في تطبيق الكشف أو أدخل رمز الانضمام فيه.';
+        p.hint = 'تستطيع تأكد مقعدك من الصفحة هذه دون حساب. وللمتابعة الكاملة افتح في تطبيق لَمّة أو أدخل رمز الانضمام فيه.';
         p.intro = 'رحلة جماعية بلا دفع: أكّد حضورك من هنا '
           + 'لكي نعرف العدد ونرتب المواصلات، وكون في نقطة التجمع مبكرًا.';
         p.contribTitle = 'دعم اختياري للرحلة';
@@ -1114,7 +1131,7 @@
       if (key === 'gathering') {
         p.subtitle = 'نجتمع على خير، والحضور بلا دفع';
         p.intro = 'تجمع بين الأهل والأصحاب: أكّد حضورك من هنا، ومرحب بيك.';
-        p.hint = 'تستطيع تأكد حضورك من الصفحة هذه دون حساب. وللمتابعة الكاملة افتح في تطبيق الكشف أو أدخل رمز الانضمام فيه.';
+        p.hint = 'تستطيع تأكد حضورك من الصفحة هذه دون حساب. وللمتابعة الكاملة افتح في تطبيق لَمّة أو أدخل رمز الانضمام فيه.';
         p.closedMsg = 'أُغلق هذا التجمع، فلم تعد المشاركة متاحة.';
         p.badgeClosed = 'أُغلق هذا التجمع';
       }
@@ -1122,12 +1139,12 @@
         p.intro = 'حملة مهام بنشتغل فيها كفريق: شوف المهام تحت، '
           + 'وأكّد مشاركتك من هنا، واستلم مهمتك من التطبيق.';
         p.hint = 'تستطيع ترى المهام وتأكد مشاركتك من الصفحة هذه دون حساب. '
-          + 'ولاستلام مهمة ومتابعتها افتح في تطبيق الكشف.';
+          + 'ولاستلام مهمة ومتابعتها افتح في تطبيق لَمّة.';
       }
       if (eventMode === 'tickets') {
         p.intro = 'فعالية بتذاكر مجانية: شوف أنواع التذاكر تحت، '
           + 'واحجز من التطبيق ليصلك رمز الدخول.';
-        p.hint = 'التذاكر مجانية والحجز من تطبيق الكشف ليصلك رمز الدخول. '
+        p.hint = 'التذاكر مجانية والحجز من تطبيق لَمّة ليصلك رمز الدخول. '
           + 'تستطيع تأكد حضورك من الصفحة هذه دون حساب.';
       }
     }
@@ -1223,7 +1240,7 @@
       : ev.status === 'postponed'
         ? 'أُجّلت هذه الفعالية' + (ev.status_reason ? ' — ' + String(ev.status_reason).slice(0, 300) : '') + '. ' + postponeLine(ev) + ' المشاركة مقفولة حتى تُفتح مجددًا.'
         : ev.status === 'closed'
-          ? 'أُغلقت هذه الصفحة للمشاركة. لمتابعة التفاصيل افتح في تطبيق الكشف أو أدخل رمز الانضمام فيه.'
+          ? 'أُغلقت هذه الصفحة للمشاركة. لمتابعة التفاصيل افتح في تطبيق لَمّة أو أدخل رمز الانضمام فيه.'
           : p.hint;
 
     updateRefundBox(ev);
@@ -1267,8 +1284,8 @@
       return;
     }
     $('ticketsIntro').textContent = p.calm
-      ? 'أنواع التذاكر وأسعارها موضحة هنا. الحجز يتم من تطبيق الكشف.'
-      : 'هذه أنواع التذاكر وأسعارها. حجز التذكرة يتم من تطبيق الكشف، ورمز الدخول يصلك بعد الحجز.';
+      ? 'أنواع التذاكر وأسعارها موضحة هنا. الحجز يتم من تطبيق لَمّة.'
+      : 'هذه أنواع التذاكر وأسعارها. حجز التذكرة يتم من تطبيق لَمّة، ورمز الدخول يصلك بعد الحجز.';
     types.slice(0, 10).forEach(function (t) {
       var box = document.createElement('div');
       box.className = 'ticket';
@@ -1315,9 +1332,9 @@
     if (!ev.has_tasks || !tasks.length) { section.hidden = true; return; }
     var done = tasks.filter(function (t) { return t && t.status === 'completed'; }).length;
     $('tasksIntro').textContent = p.calm
-      ? 'المهام وحالتها موضحة هنا للاطلاع. الاستلام والمتابعة من تطبيق الكشف.'
+      ? 'المهام وحالتها موضحة هنا للاطلاع. الاستلام والمتابعة من تطبيق لَمّة.'
       : 'هذه المهام وحالتها (' + fmt(done) + ' من ' + fmt(tasks.length)
-        + ' منجزة). استلم مهمتك وتابعها من تطبيق الكشف.';
+        + ' منجزة). استلم مهمتك وتابعها من تطبيق لَمّة.';
     var labels = { completed: 'منجزة', in_progress: 'قيد التنفيذ', pending: 'بانتظار البدء' };
     tasks.slice(0, 50).forEach(function (t) {
       if (!t || !t.title) return;
@@ -1373,7 +1390,7 @@
     if (s.state === 'awaiting_decisions') {
       var pend = pendingLine(s);
       return 'أُغلق الجمع — في إجراءات بانتظار قرار'
-        + (pend ? ': ' + pend : '') + '. لم انتهى الكشف.';
+        + (pend ? ': ' + pend : '') + '. لم تكتمل الفعالية بعد.';
     }
     if (s.state === 'closed_deficit') {
       return 'أُغلق الجمع — الصرف زاد عن الجمع. لا يزال العجز ما اتحسم.';
@@ -1434,7 +1451,7 @@
         detail: confirmed > 0 ? fmt(confirmed) + ' مساهمة مؤكدة'
           : pending > 0 ? 'مساهمات بانتظار التأكيد' : 'بانتظار أول مساهمة مؤكدة' },
       { label: 'القائد', done: closed || confirmed > 0,
-        detail: closed ? 'أغلق الكشف ونشر ملخصه'
+        detail: closed ? 'أغلق الفعالية ونشر ملخصها'
           : confirmed > 0 ? 'أكّد المساهمات الواصلة'
           : pending > 0 ? 'يراجع المساهمات الواصلة' : 'بانتظار وصول المساهمات' },
       { label: 'المستلم', done: !!(seal && seal.status === 'confirmed'),
@@ -1542,7 +1559,10 @@
     var titleEl = $('eventTitle');
     titleEl.textContent = String(ev.title || titleParam || 'فعالية');
     titleEl.hidden = false;
-    document.title = titleEl.textContent + ' — الكشف';
+    var kindLabel = MODE_KIND_LABELS[eventMode] || 'فعالية';
+    document.title = 'لَمّة - ' + kindLabel + ' - ' + titleEl.textContent;
+    var kindEl = $('eventKind');
+    if (kindEl) { kindEl.textContent = 'لَمّة - ' + kindLabel; kindEl.hidden = false; }
 
     var metaParts = [];
     if (ev.organizer_name) metaParts.push('القائد: ' + ev.organizer_name);
@@ -2096,7 +2116,7 @@
     var t = $('eventTitle');
     t.textContent = titleParam; // textContent فقط: لا حقن HTML من الرابط
     t.hidden = false;
-    document.title = titleParam + ' — الكشف';
+    document.title = 'لَمّة - ' + titleParam;
   }
   if (code) {
     var codeEl = $('eventCode');
@@ -2116,7 +2136,7 @@
   if (!configured) {
     // قبل ملء إعداد Supabase: صفحة رابط فقط، بلا نماذج معطلة.
     setMsg($('error'),
-      'عرض الفعالية والمشاركة من المتصفح غير مفعّلين بعد. افتح في تطبيق الكشف، أو أدخل رمز الانضمام فيه.',
+      'عرض الفعالية والمشاركة من المتصفح غير مفعّلين بعد. افتح في تطبيق لَمّة، أو أدخل رمز الانضمام فيه.',
       'info');
     return;
   }
@@ -2124,7 +2144,7 @@
   loadEvent();
   // ملاحظة: أُزيل الفتح التلقائي للتطبيق عند تحميل الصفحة؛ رابط الضيف
   // يجب أن يعرض الفعالية ويسمح بالتأكيد والمساهمة دون حساب، وزر
-  // «افتح في تطبيق الكشف» يبقى متاحًا لمن يريده.
+  // «افتح في تطبيق لَمّة» يبقى متاحًا لمن يريده.
 })();
 </script>
 <script>

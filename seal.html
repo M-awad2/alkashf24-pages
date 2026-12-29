@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>تأكيد الاستلام — الكشف</title>
-<meta name="description" content="تأكيد استلام المستلم أو المورّد في تطبيق الكشف، برابط خاص يعمل مرة واحدة.">
+<meta name="application-name" content="Lamma">
+<title>تأكيد الاستلام — لَمّة</title>
+<meta name="description" content="تأكيد استلام المستلم أو المورّد في تطبيق لَمّة، برابط خاص يعمل مرة واحدة.">
 <!-- رابط يحمل رمز تأكيد في جزء الرابط بعد #: لا فهرسة ولا تسريب Referer -->
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
@@ -36,15 +37,27 @@
   footer{text-align:center;color:var(--muted);font-size:13px;margin-top:22px}
   footer a{color:var(--green)}
   [hidden]{display:none!important}
+
+  /* لَمّة: تنسيق موحد فاتحًا وداكنًا — الشعار بنفس ألوانه في الحالين */
+  @media (prefers-color-scheme:dark){
+    :root,html[data-cat]{--green:#2FBFA9;--deep:#A7E8DC;--sand:#2A2417;--gold:#E3C26A;--bg:#0B1512;--ink:#E8F2EF;--muted:#A9BDB7;--border:#26423B;--red:#FCA5A5;--red-bg:#3A1717;--ok-bg:#12362B}
+    .card,.btn-secondary,.large-text-btn,.trust,.ticket,.tier,details.optional-support{background:#12211D}
+    input,select,textarea{background:#0E1B17;color:var(--ink)}
+    .logo{background:linear-gradient(135deg,#0E7A6E,#073D37);color:#fff}
+    .btn-primary,body.large-text .large-text-btn{background:#0E7A6E;color:#fff;border-color:#0E7A6E}
+    .btn-primary:hover,.btn-primary:focus{background:#0A5F55}
+    .msg.ok{color:var(--ink)} .msg.info{color:#E3C26A} .seal{color:#E3C26A}
+    footer a{color:var(--green)}
+  }
 </style>
 </head>
 <body>
 <main>
   <div class="card">
     <div class="head">
-      <div class="logo" aria-hidden="true">ك</div>
+      <div class="logo" aria-hidden="true">ل</div>
       <h1>تأكيد الاستلام</h1>
-      <p class="tagline">تأكيد الاستلام في تطبيق الكشف</p>
+      <p class="tagline">تأكيد الاستلام في تطبيق لَمّة</p>
     </div>
 
     <p class="msg info" id="loading">جارٍ التحقق من الرابط…</p>
@@ -72,7 +85,7 @@
     <p class="note">لا تعرض هذه الصفحة مبالغ ولا أرقام هواتف ولا حسابات بنكية،
       ولا تحتاج حسابًا في التطبيق.</p>
   </div>
-  <footer>تطبيق الكشف · <a href="privacy.html">سياسة الخصوصية</a></footer>
+  <footer>تطبيق لَمّة · <a href="privacy.html">سياسة الخصوصية</a></footer>
 </main>
 <script>
 (function () {

@@ -3,13 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ملخص بعد القفل</title>
-<meta name="description" content="إغلاق موثق لفعالية في تطبيق الكشف: ما جُمع وما صُرف وما تبقى، دون أسماء أو هواتف أو إيصالات.">
+<meta name="application-name" content="Lamma">
+<title>لَمّة - ملخص بعد القفل</title>
+<meta name="description" content="إغلاق موثق لفعالية في تطبيق لَمّة: ما جُمع وما صُرف وما تبقى، دون أسماء أو هواتف أو إيصالات.">
 <!-- صفحة مشاركة قد تحمل رمز وصول في الرابط: لا فهرسة ولا تسريب Referer -->
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <meta property="og:type" content="website">
-<meta property="og:title" content="ملخص بعد القفل">
+<meta property="og:title" content="لَمّة - ملخص بعد القفل">
 <meta property="og:description" content="إغلاق موثق: ما جُمع وما صُرف وما تبقى، بأرقام مؤكدة فقط.">
 <meta property="og:locale" content="ar_SD">
 <style>
@@ -70,6 +71,18 @@
   body.large-text main{zoom:1.18}
   .large-text-btn{display:block;margin:0 auto 14px;padding:10px 22px;min-height:44px;border-radius:999px;border:1.5px solid var(--border);background:#fff;color:var(--deep);font-family:inherit;font-size:15px;font-weight:800;cursor:pointer}
   body.large-text .large-text-btn{background:var(--green);color:#fff;border-color:var(--green)}
+
+  /* لَمّة: تنسيق موحد فاتحًا وداكنًا — الشعار بنفس ألوانه في الحالين */
+  @media (prefers-color-scheme:dark){
+    :root,html[data-cat]{--green:#2FBFA9;--deep:#A7E8DC;--sand:#2A2417;--gold:#E3C26A;--bg:#0B1512;--ink:#E8F2EF;--muted:#A9BDB7;--border:#26423B;--red:#FCA5A5;--red-bg:#3A1717;--ok-bg:#12362B}
+    .card,.btn-secondary,.large-text-btn,.trust,.ticket,.tier,details.optional-support{background:#12211D}
+    input,select,textarea{background:#0E1B17;color:var(--ink)}
+    .logo{background:linear-gradient(135deg,#0E7A6E,#073D37);color:#fff}
+    .btn-primary,body.large-text .large-text-btn{background:#0E7A6E;color:#fff;border-color:#0E7A6E}
+    .btn-primary:hover,.btn-primary:focus{background:#0A5F55}
+    .msg.ok{color:var(--ink)} .msg.info{color:#E3C26A} .seal{color:#E3C26A}
+    footer a{color:var(--green)}
+  }
 </style>
 </head>
 <body>
@@ -77,8 +90,8 @@
   <button type="button" class="large-text-btn no-print" id="largeTextBtn" aria-pressed="false">خط كبير</button>
   <div class="card">
     <div class="head">
-      <div class="logo" aria-hidden="true">ك</div>
-      <h1>الكشف</h1>
+      <div class="logo" aria-hidden="true">ل</div>
+      <h1>لَمّة</h1>
       <p class="tagline">فعالياتك في مكان واحد.</p>
 
       <p class="event-title" id="eventTitle" hidden></p>
@@ -96,7 +109,7 @@
       <p class="note" id="closureNote">أرقام مؤكدة فقط. لا تظهر هنا أسماء مساهمين ولا هواتف ولا إيصالات.</p>
 
       <div class="section">
-        <h2>حصيلة الكشف</h2>
+        <h2>حصيلة الفعالية</h2>
         <div class="totals">
           <div class="stat"><b id="totalCollected">—</b><span id="totalCollectedLabel">جُمع مؤكدًا</span></div>
           <div class="stat"><b id="totalSpent">—</b><span>صُرف مؤكدًا</span></div>
@@ -123,13 +136,13 @@
       <button class="btn btn-secondary" type="button" id="printBtn" hidden>طباعة أو حفظ PDF</button>
       <a class="btn btn-primary" id="createApp" href="#" hidden>عندك مناسبة؟ أنشئ فعاليتك بقالب مشابه</a>
       <a class="btn btn-secondary" id="eventLink" href="#" hidden>صفحة الفعالية</a>
-      <a class="btn btn-primary" id="openApp" href="#" hidden>افتح في تطبيق الكشف</a>
+      <a class="btn btn-primary" id="openApp" href="#" hidden>افتح في تطبيق لَمّة</a>
       <!--
         زر التحميل: لا يوجد رابط متجر منشور بعد، فلا نضع رابطًا مخترعًا.
         بعد نشر التطبيق على Google Play ضع رابط صفحة المتجر هنا مكان
         href="#" وأزل aria-disabled وملاحظة «قريبًا».
       -->
-      <a class="btn btn-primary" id="downloadApp" href="#" aria-disabled="true">حمّل تطبيق الكشف (قريبًا على المتجر)</a>
+      <a class="btn btn-primary" id="downloadApp" href="#" aria-disabled="true">حمّل تطبيق لَمّة (قريبًا على المتجر)</a>
       <p class="note" id="shareNote" hidden>تنبيه: رابط هذه الصفحة قد يحتوي رمز وصول الفعالية، فشاركه فقط مع من تريدهم أن يروا الإغلاق.</p>
     </div>
   </div>
@@ -267,7 +280,7 @@
     if (s.state === 'awaiting_decisions') {
       var pend = pendingLine(s);
       return 'أُغلق الجمع — في إجراءات بانتظار قرار'
-        + (pend ? ': ' + pend : '') + '. لم انتهى الكشف.';
+        + (pend ? ': ' + pend : '') + '. لم تكتمل الفعالية بعد.';
     }
     if (s.state === 'closed_deficit') {
       return 'أُغلق الجمع — الصرف زاد عن الجمع. لا يزال العجز ما اتحسم.';
@@ -326,7 +339,7 @@
       { label: 'المساهمون', done: confirmed > 0,
         detail: confirmed > 0 ? fmt(confirmed) + ' مساهمة مؤكدة'
           : pending > 0 ? 'مساهمات بقيت بانتظار التأكيد' : 'لا مساهمات مؤكدة' },
-      { label: 'القائد', done: true, detail: 'أغلق الكشف ونشر ملخصه' },
+      { label: 'القائد', done: true, detail: 'أغلق الفعالية ونشر ملخصها' },
       { label: 'المستلم', done: !!(seal && seal.status === 'confirmed'),
         detail: seal && seal.status === 'confirmed' ? 'أكّد الاستلام بنفسه'
           : seal && seal.status === 'pending' ? 'بانتظار تأكيد الاستلام'
@@ -357,7 +370,7 @@
     var titleEl = $('eventTitle');
     titleEl.textContent = String(data.title || 'فعالية');
     titleEl.hidden = false;
-    document.title = 'تأكيد إغلاق — ' + titleEl.textContent;
+    document.title = 'لَمّة - تأكيد إغلاق - ' + titleEl.textContent;
 
     var metaParts = [];
     if (data.organizer_name) metaParts.push('القائد: ' + data.organizer_name);
@@ -485,7 +498,7 @@
         fmt(data.expenses_pending_count));
     }
     if (hasMoney && Number(data.budget) > 0) {
-      addRow(summary, 'هدف الكشف', fmtMoney(data.budget));
+      addRow(summary, 'هدف الجمع', fmtMoney(data.budget));
     }
     var sealText = sealLine(data.beneficiary_seal);
     if (hasMoney && sealText) addRow(summary, 'تأكيد الاستلام', sealText.replace(/^تأكيد الاستلام: /, ''));
@@ -501,7 +514,7 @@
       $('sealTitle').innerHTML = 'بانتظار تنفيذ<br>المبلغ المتبقي';
     } else if (hasMoney && data.surplus_seal && (data.surplus_seal.state === 'completed'
         || data.surplus_seal.state === 'completed_no_surplus')) {
-      $('sealTitle').innerHTML = 'اكتمل<br>الكشف';
+      $('sealTitle').innerHTML = 'اكتملت<br>الفعالية';
     }
     var contractText = contractLine(data);
     if (hasMoney && contractText) addRow(summary, 'إغلاق المساهمات والمبلغ المتبقي', contractText.replace(/^إغلاق المساهمات والمبلغ المتبقي: /, ''));
@@ -588,7 +601,7 @@
   }
   if (!configured) {
     setMsg($('error'),
-      'عرض تأكيد الإغلاق من المتصفح غير مفعّل بعد. افتح الفعالية في تطبيق الكشف لعرض إغلاقها.',
+      'عرض تأكيد الإغلاق من المتصفح غير مفعّل بعد. افتح الفعالية في تطبيق لَمّة لعرض إغلاقها.',
       'info');
     return;
   }

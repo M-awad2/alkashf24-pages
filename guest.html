@@ -3,12 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>الدخول إلى فعالية برمز — الكشف</title>
-<meta name="description" content="ادخل برمز الانضمام لعرض فعالية في تطبيق الكشف وتأكيد الحضور أو المساهمة دون حساب.">
+<meta name="application-name" content="Lamma">
+<title>الدخول إلى فعالية برمز — لَمّة</title>
+<meta name="description" content="ادخل برمز الانضمام لعرض فعالية في تطبيق لَمّة وتأكيد الحضور أو المساهمة دون حساب.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <meta property="og:type" content="website">
-<meta property="og:title" content="الدخول إلى فعالية برمز — الكشف">
+<meta property="og:title" content="الدخول إلى فعالية برمز — لَمّة">
 <meta property="og:description" content="اعرض الفعالية وأكّد حضورك أو ساهم دون حساب ودون تحميل التطبيق.">
 <meta property="og:locale" content="ar_SD">
 <style>
@@ -36,13 +37,25 @@
   footer{text-align:center;color:var(--muted);font-size:13px;margin-top:22px}
   footer a{color:var(--green)}
   [hidden]{display:none!important}
+
+  /* لَمّة: تنسيق موحد فاتحًا وداكنًا — الشعار بنفس ألوانه في الحالين */
+  @media (prefers-color-scheme:dark){
+    :root,html[data-cat]{--green:#2FBFA9;--deep:#A7E8DC;--sand:#2A2417;--gold:#E3C26A;--bg:#0B1512;--ink:#E8F2EF;--muted:#A9BDB7;--border:#26423B;--red:#FCA5A5;--red-bg:#3A1717;--ok-bg:#12362B}
+    .card,.btn-secondary,.large-text-btn,.trust,.ticket,.tier,details.optional-support{background:#12211D}
+    input,select,textarea{background:#0E1B17;color:var(--ink)}
+    .logo{background:linear-gradient(135deg,#0E7A6E,#073D37);color:#fff}
+    .btn-primary,body.large-text .large-text-btn{background:#0E7A6E;color:#fff;border-color:#0E7A6E}
+    .btn-primary:hover,.btn-primary:focus{background:#0A5F55}
+    .msg.ok{color:var(--ink)} .msg.info{color:#E3C26A} .seal{color:#E3C26A}
+    footer a{color:var(--green)}
+  }
 </style>
 </head>
 <body>
 <main>
   <div class="card">
-    <div class="logo" aria-hidden="true">ك</div>
-    <h1>الكشف</h1>
+    <div class="logo" aria-hidden="true">ل</div>
+    <h1>لَمّة</h1>
     <p class="tagline">فعالياتك في مكان واحد.</p>
     <p class="intro">معك رمز انضمام أرسله منظم فعالية؟ أدخله لعرض الفعالية وتأكيد حضورك أو المساهمة فيها، دون حساب ودون تحميل التطبيق.</p>
 
@@ -58,7 +71,7 @@
       بعد نشر التطبيق على Google Play ضع رابط صفحة المتجر هنا مكان
       href="#" وأزل aria-disabled وملاحظة «قريبًا».
     -->
-    <a class="btn btn-secondary" id="downloadApp" href="#" aria-disabled="true">حمّل تطبيق الكشف (قريبًا على المتجر)</a>
+    <a class="btn btn-secondary" id="downloadApp" href="#" aria-disabled="true">حمّل تطبيق لَمّة (قريبًا على المتجر)</a>
     <p class="note">لا نطلب رقم هاتفك ولا أي بيانات حساب في هذه الصفحة. الرمز وحده يكفي لعرض الفعالية.</p>
   </div>
 
